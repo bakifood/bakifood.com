@@ -35,6 +35,19 @@ describe('content safety', () => {
     },
   );
 
+  // Literal Markdown shown as text on the page (escaped "\#", "\*", or an unpaired "**").
+  it.each(files.map((f) => [path.relative(ROOT, f), f]))(
+    '%s body has no literal Markdown markers',
+    (_n, f) => {
+      const body = readFileSync(f, 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+      expect(body, 'escaped \\# or \\*').not.toMatch(/\\[#*]/);
+      body.split(/\r?\n/).forEach((line, i) => {
+        const pairs = line.match(/\*\*/g)?.length ?? 0;
+        expect(pairs % 2, `unpaired ** on body line ${i + 1}: ${line.slice(0, 80)}`).toBe(0);
+      });
+    },
+  );
+
   it('every content slug is safe', () => {
     for (const f of files) expect(path.basename(f, '.md')).toMatch(/^[a-z0-9-]{1,120}$/);
   });
