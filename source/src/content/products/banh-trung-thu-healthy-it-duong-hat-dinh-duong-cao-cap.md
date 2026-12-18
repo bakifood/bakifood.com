@@ -20,7 +20,7 @@ seoDescription: ""
 draft: false
 ---
 
-Bánh trung thu healthy ít đường, thơm ngon với hạt dinh dưỡng và nguyên liệu tự nhiên. Phù hợp người thích ăn uống lành mạnh, làm quà tặng và sử dụng mùa Trung Thu.
+Bánh trung thu healthy ít đường, thơm ngon với hạt dinh dưỡng và nguyên liệu chọn lọc. Phù hợp người thích ăn uống lành mạnh, làm quà tặng và sử dụng mùa Trung Thu.
 
 **Bánh trung thu healthy** là lựa chọn phù hợp cho những ai yêu thích hương vị truyền thống nhưng vẫn muốn duy trì chế độ ăn uống lành mạnh. Sản phẩm được làm từ nguyên liệu chọn lọc như hạt dinh dưỡng, trái cây sấy, mật ong, vị ít ngọt, hương vị thơm ngon.
 
