@@ -1,7 +1,7 @@
 {
   "hero": {
-    "eyebrow": "Quà tặng sức khỏe · BST Tết 2027",
-    "lead": "“Đại Việt Khai Xuân” — 15 hộp quà Tết từ bánh kẹo ít ngọt, hạt dinh dưỡng và trà. Trao lời chúc an khang bằng món quà tốt cho sức khỏe.",
+    "eyebrow": "Quà tặng ít ngọt · BST Tết 2027",
+    "lead": "“Đại Việt Khai Xuân” — 15 hộp quà Tết từ bánh kẹo ít ngọt, hạt dinh dưỡng và trà. Trao lời chúc an khang bằng món quà an lành, ít ngọt.",
     "image": "set-qua-tet-khai-hoa-phu-quy-1.jpg",
     "imageAlt": "Hộp quà Tết Khai Hoa Phú Quý của Baki bên bàn trà",
     "ctaPrimary": { "label": "Xem BST quà Tết", "href": "#bst-tet" },
@@ -17,7 +17,7 @@
     "titleEm": "Đại Việt Khai Xuân",
     "titleAfter": "2027",
     "perks": [
-      "Đa dạng mẫu mã, hương vị; nhận làm theo công thức riêng độc quyền",
+      "Đa dạng mẫu mã, hương vị; nhận làm theo công thức riêng của bạn",
       "Kiểm soát chất lượng nghiêm ngặt, không vượt ngân sách",
       "Chiết khấu hấp dẫn cho đơn doanh nghiệp"
     ],
@@ -28,11 +28,11 @@
   },
   "ribbon": [
     "An khang",
-    "Ít đường",
-    "Nguyên liệu tự nhiên",
+    "Ít ngọt",
+    "Nguyên liệu chọn lọc",
     "Thịnh vượng",
     "ISO 22000 · HACCP",
     "Giao toàn quốc",
-    "Quà tặng sức khỏe"
+    "Quà tặng an lành"
   ]
 }
