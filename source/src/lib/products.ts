@@ -48,6 +48,7 @@ export function searchText(name: string, extra = ''): string {
 /** First ~155 chars of plain text for meta description. */
 export function excerpt(markdown: string, max = 155): string {
   const text = markdown
+    .replace(/<[^>]*>/g, ' ')
     .replace(/[*_#>`[\]()-]/g, ' ')
     .replace(/&lt;|&gt;|&amp;/g, ' ')
     .replace(/\s+/g, ' ')

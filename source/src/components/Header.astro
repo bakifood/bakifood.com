@@ -4,6 +4,7 @@ import logoGreen from '../assets/brand/logo-non-slogan.svg';
 import logoWhite from '../assets/brand/logo-non-slogan-white.svg';
 import categories from '../data/categories.json';
 import { LINKS, NAV } from '../lib/site';
+import { publishedPosts } from '../lib/posts';
 
 interface Props {
   onDark?: boolean;
@@ -13,6 +14,11 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href);
 const cats = [...categories].sort((a, b) => a.order - b.order);
+// F9: "Tin tức" appears only when at least one post is published.
+const hasPosts = (await publishedPosts()).length > 0;
+const nav = hasPosts
+  ? [...NAV.slice(0, -1), { href: '/tin-tuc/', label: 'Tin tức' }, ...NAV.slice(-1)]
+  : NAV;
 ---
 
 <header class:list={['site-header', { 'site-header--on-dark': onDark }]}>
@@ -36,7 +42,7 @@ const cats = [...categories].sort((a, b) => a.order - b.order);
       )}
     </a>
     <nav class="nav" aria-label="Menu chính">
-      {NAV.map((n) => (
+      {nav.map((n) => (
         <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>
           {n.label}
         </a>
@@ -90,6 +96,7 @@ const cats = [...categories].sort((a, b) => a.order - b.order);
       </div>
       <a href="/gia-cong-san-xuat/">Gia công &amp; Sản xuất</a>
       <a href="/gioi-thieu/">Giới thiệu</a>
+      {hasPosts && <a href="/tin-tuc/">Tin tức</a>}
       <a href="/lien-he/">Liên hệ</a>
     </nav>
     <div class="drawer__cta">

@@ -1,0 +1,87 @@
+---
+// News post (F9): title, date, cover, content, share (Facebook, Zalo/other apps, copy link).
+import { Picture, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDateVi, publishedPosts } from '../../lib/posts';
+import { excerpt } from '../../lib/products';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const url = new URL(`/tin-tuc/${post.id}/`, 'https://bakifood.com').href;
+const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+const og = await getImage({ src: post.data.cover, width: 1200, format: 'jpg' });
+const description = post.data.description || excerpt(post.body ?? '') || post.data.title;
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={description}
+  image={og.src}
+  ogType="article"
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: post.data.title,
+      datePublished: post.data.date.toISOString(),
+      image: new URL(og.src, 'https://bakifood.com').href,
+      publisher: { '@type': 'Organization', name: 'Baki Food' },
+    },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Trang chủ</a>
+        </li>
+        <li>
+          <a href="/tin-tuc/">Tin tức</a>
+        </li>
+        <li aria-current="page">{post.data.title}</li>
+      </ol>
+      <h1>{post.data.title}</h1>
+      <p class="lead">
+        <time datetime={post.data.date.toISOString()}>{formatDateVi(post.data.date)}</time>
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container post">
+      <Picture
+        fallbackFormat="jpg"
+        class="post__cover"
+        src={post.data.cover}
+        alt={post.data.coverAlt}
+        formats={['avif', 'webp']}
+        widths={[480, 960, 1440]}
+        sizes="(max-width: 1000px) 100vw, 960px"
+        loading="eager"
+      />
+      <article class="prose">
+        <Content />
+      </article>
+      <div class="share">
+        <Icon name="share" /> Chia sẻ:
+        <a href={shareFb} target="_blank" rel="noopener noreferrer">
+          Facebook
+        </a>
+        <button class="btn btn--sm btn--outline" type="button" data-web-share>
+          Zalo / ứng dụng khác
+        </button>
+        <button class="btn btn--sm btn--outline" type="button" data-copy-link>
+          <Icon name="link" />
+          Sao chép link
+        </button>
+        <span class="copy-status" data-copy-status role="status"></span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

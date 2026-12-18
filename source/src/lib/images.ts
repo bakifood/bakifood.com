@@ -1,12 +1,19 @@
 import type { ImageMetadata } from 'astro';
 
-const productImages = import.meta.glob<{ default: ImageMetadata }>('../assets/products/*.jpg', {
-  eager: true,
-});
+// Imported product photos are .jpg; images uploaded through the CMS are converted to .webp.
+const productImages = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/products/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
 
-/** Product image by file name, e.g. "set-qua-tet-khai-hoa-phu-quy-1.jpg". Throws at build if missing. */
-export function productImage(file: string): ImageMetadata {
+/**
+ * Product image by file name or by any path ending in the file name (the CMS stores
+ * "/assets/products/x.webp" in banners.json). Only files inside src/assets/products are used.
+ * Throws at build if missing, so a wrong value never deploys.
+ */
+export function productImage(fileOrPath: string): ImageMetadata {
+  const file = fileOrPath.split('/').pop() ?? '';
   const mod = productImages[`../assets/products/${file}`];
-  if (!mod) throw new Error(`Image not found in src/assets/products: ${file}`);
+  if (!mod) throw new Error(`Image not found in src/assets/products: ${fileOrPath}`);
   return mod.default;
 }

@@ -308,3 +308,24 @@ qsa<HTMLButtonElement>('[data-copy-link]').forEach((b) =>
     }
   }),
 );
+
+/* ---------- Share via the OS share sheet (Zalo, Messenger...), fallback: copy link ---------- */
+qsa<HTMLButtonElement>('[data-web-share]').forEach((b) =>
+  b.addEventListener('click', async () => {
+    const status = qs('[data-copy-status]');
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url: location.href });
+      } catch {
+        // cancelled by the user
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(location.href);
+      if (status) status.textContent = 'Đã sao chép link, dán vào Zalo để gửi';
+    } catch {
+      if (status) status.textContent = 'Không sao chép được, vui lòng sao chép từ thanh địa chỉ';
+    }
+  }),
+);

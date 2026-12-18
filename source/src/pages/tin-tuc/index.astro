@@ -1,0 +1,52 @@
+---
+// News list (F9). Only built when at least one post is published.
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDateVi, publishedPosts } from '../../lib/posts';
+
+const posts = await publishedPosts();
+---
+
+<BaseLayout
+  title="Tin tức"
+  description="Tin tức, câu chuyện và mẹo dùng sản phẩm từ Baki Food."
+  noindex={posts.length === 0}
+>
+  <section class="page-hero">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Trang chủ</a>
+        </li>
+        <li aria-current="page">Tin tức</li>
+      </ol>
+      <h1>Tin tức</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container post-list">
+      {posts.length === 0 ? (
+        <p>Chưa có bài viết.</p>
+      ) : (
+        posts.map((p) => (
+          <a class="post-card" href={`/tin-tuc/${p.id}/`}>
+            <Picture
+              fallbackFormat="jpg"
+              src={p.data.cover}
+              alt={p.data.coverAlt}
+              formats={['webp']}
+              widths={[360, 720]}
+              sizes="(max-width: 700px) 100vw, 360px"
+              loading="lazy"
+            />
+            <div>
+              <time datetime={p.data.date.toISOString()}>{formatDateVi(p.data.date)}</time>
+              <h2>{p.data.title}</h2>
+              {p.data.description && <p>{p.data.description}</p>}
+            </div>
+          </a>
+        ))
+      )}
+    </div>
+  </section>
+</BaseLayout>
