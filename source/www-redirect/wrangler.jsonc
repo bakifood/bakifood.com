@@ -1,0 +1,16 @@
+// Worker "bakifood-www": 301 www.bakifood.com/* -> https://bakifood.com/* (02-ky-thuat.md 12).
+// Used instead of a Redirect Rule because the wrangler OAuth token cannot edit Rules.
+// No assets, no bindings, no secrets. Deploy by hand (CEO approval, like production):
+//   pnpm wrangler deploy --config www-redirect/wrangler.jsonc
+// The custom domain creates the www DNS record + certificate; delete any existing "www" DNS
+// record in the bakifood.com zone first, otherwise the deploy refuses the domain.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "bakifood-www",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "www.bakifood.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+}

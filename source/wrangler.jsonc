@@ -5,8 +5,8 @@
 //                      "migrations_dir": "worker/migrations" }]
 // Until DB is bound, staging/production answer 500 config_error (no unprotected sending).
 // First release (18/12/2026): contact form off (src/data/site.json contactFormEnabled=false),
-// /api/contact answers 404. www.bakifood.com -> https://bakifood.com is a Cloudflare Redirect
-// Rule (02-ky-thuat.md 12), not this Worker, so static pages never run Worker code.
+// /api/contact answers 404. www.bakifood.com -> https://bakifood.com is the separate Worker in
+// www-redirect/ (02-ky-thuat.md 12), not this one, so static pages never run Worker code.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bakifood-com",
