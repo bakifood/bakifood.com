@@ -538,6 +538,16 @@ Nhân viên ──► https://bakifood.com/admin/   (trang tĩnh: Sveltia CMS t�
 - **Worker `bakifood-cms-auth`**: mã `sveltia-cms-auth` chép vào `source/cms-auth/`, khoá phiên bản, code-reviewer soát. `ALLOWED_DOMAINS=bakifood.com,<host staging>`. Secret `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` do CEO tự dán.
 - **GitHub App** (CEO tạo dưới tài khoản của mình, devops hướng dẫn): quyền repo **Contents: Read & write**, **Metadata: Read**. Không quyền Pull requests, Workflows, Administration. Chỉ cài vào đúng repo này.
 - **Cloudflare Workers Builds** nối với repo (Cloudflare GitHub App, quyền đọc repo): nhánh production `main`; **tắt** build cho nhánh khác (giữ `preview_urls: false`); lệnh build `pnpm install --frozen-lockfile && pnpm check && pnpm build`; biến build `PUBLIC_SITE_ENV=production`, `PUBLIC_TURNSTILE_SITE_KEY`, `NODE_VERSION=26`. Bật email báo build lỗi tới hộp thư đội công nghệ/CEO chỉ định. Chỉ deploy Worker `bakifood-com`; `redirect-vn` và `cms-auth` vẫn deploy tay.
+- **Cập nhật 18/12/2026 (soát code N1, N2, N4, N5; tech-lead cập nhật ADR-003):**
+  - **N2.** Trang quản trị chạy ở origin riêng `https://cms.bakifood.com`.
+    - Worker `bakifood-cms` (`source/cms-site/`) chỉ có assets, không có code. `astro build` ghi CMS vào `source/dist-cms/`, chung repo và chung lệnh build.
+    - Origin này không có GA4, Turnstile hay script bên thứ ba. `_headers` riêng: CSP chặn thật, noindex, HSTS, không cache trang và `config.yml`.
+    - `bakifood.com/admin` và `/admin/*` trả 301 sang `https://cms.bakifood.com/` (`dist/_redirects`).
+    - Deploy tay bằng `pnpm deploy:cms`. Phải deploy lại khi đổi bản Sveltia, đổi cấu hình CMS hay đổi `categories.json`.
+    - `cms-auth`: `ALLOWED_DOMAINS=cms.bakifood.com`, tắt log theo request.
+  - **N4.** Thay cho khối `/admin/*` trong `_headers` chung ở 18.4.
+  - **N1.** Đăng nhập dùng GitHub App, cách tạo ở `docs/huong-dan-ceo-github-app.md`. Sveltia 5.7.1 luôn xin thêm scope `user` và không có tuỳ chọn bỏ; GitHub App bỏ qua scope nên không ảnh hưởng.
+  - **N5.** Nội dung nhân viên nhập chỉ dựa vào `rehype-sanitize` và `check-dist` quét bản build. Bỏ luật soát chữ nguồn trong `content-safety.test.ts` (`<script`, `\*`, `\#`, `**` lẻ) vì CMS lưu các ký tự này ở dạng thoát.
 
 ### 18.2 Đăng nhập và phân quyền
 

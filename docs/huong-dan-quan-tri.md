@@ -1,13 +1,13 @@
 # Hướng dẫn sửa nội dung website bakifood.com (dành cho nhân viên)
 
-**Địa chỉ trang quản trị:** https://bakifood.com/admin/ · Dùng máy tính (Chrome hoặc Edge). Mọi thay đổi **lên web sau khoảng 5 phút**.
+**Địa chỉ trang quản trị:** https://cms.bakifood.com · Dùng máy tính (Chrome hoặc Edge). Mọi thay đổi **lên web sau khoảng 5 phút**.
 
 **1. Chuẩn bị (làm một lần, khoảng 15 phút)**
 1. Vào https://github.com/signup tạo tài khoản GitHub miễn phí (email công ty hoặc email cá nhân).
 2. Bật bảo mật 2 lớp (bắt buộc): bấm ảnh đại diện góc phải › **Settings** › **Password and authentication** › **Enable two-factor authentication**, quét mã bằng ứng dụng Google Authenticator trên điện thoại. **Tải về và cất kỹ mã khôi phục (recovery codes).**
 3. Gửi **tên tài khoản GitHub** cho anh Thịnh. Khi nhận email mời, bấm **Accept invitation**.
 
-**2. Đăng nhập** – Mở https://bakifood.com/admin/ › **Đăng nhập bằng GitHub** › nhập mật khẩu và mã 6 số trên điện thoại. Lần đầu GitHub hỏi cấp quyền thì bấm **Authorize**. Giao diện đã là tiếng Việt.
+**2. Đăng nhập** – Mở https://cms.bakifood.com › **Đăng nhập bằng GitHub** › nhập mật khẩu và mã 6 số trên điện thoại. Lần đầu GitHub hỏi cấp quyền thì bấm **Authorize**. Giao diện đã là tiếng Việt.
 
 **3. Thêm sản phẩm** – Mục **Sản phẩm** › **Tạo mới** › điền **Tên sản phẩm**, tích **Danh mục**, bấm **Thêm ảnh** › **Duyệt tệp** (hoặc kéo ảnh thả vào), gõ **Mô tả ảnh**, điền **Quy cách**, **Thành phần**, **Mô tả chi tiết** › bấm **Lưu** (góc phải trên).
 - Ảnh: JPG, PNG hoặc WebP, **tối đa 10 MB**; ảnh tự thu nhỏ và nén. Ảnh đầu tiên là ảnh chính. Tệp khác hoặc quá nặng sẽ bị từ chối kèm thông báo đỏ.
