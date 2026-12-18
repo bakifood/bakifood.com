@@ -419,6 +419,7 @@ export function buildCmsConfig({ siteEnv = '', repo, authUrl, categories }) {
                 pattern: ['^[^\\s@<>"]+@[^\\s@<>"]+\\.[a-zA-Z]{2,}$', 'Email không hợp lệ'],
               },
               { name: 'address', label: 'Địa chỉ', widget: 'string' },
+              { name: 'factoryAddress', label: 'Địa chỉ nhà xưởng', widget: 'string' },
               { name: 'workingHours', label: 'Giờ làm việc', widget: 'string' },
               { name: 'facebook', label: 'Trang Facebook', widget: 'string', pattern: HTTPS },
               { name: 'messenger', label: 'Link Messenger', widget: 'string', pattern: HTTPS },

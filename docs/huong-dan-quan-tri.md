@@ -24,6 +24,8 @@
 
 **8. Đăng tin tức** – **Tin tức** › **Tạo mới** › **Tiêu đề**, **Ảnh đại diện**, **Mô tả ảnh đại diện**, **Nội dung** (có nút in đậm, tiêu đề, danh sách, liên kết). Chưa muốn đăng thì bật **Bản nháp**. Bấm **Lưu**. Muốn gỡ bài: bật lại **Bản nháp** rồi Lưu.
 
+**Chữ cấm và ảnh từ link** – Không viết các từ **GMP, 100%, giữ dáng, tốt nhất, số 1, hàng đầu, độc quyền, tuyệt đối**, hay câu nói về công dụng sức khoẻ (đẹp da, giảm cân, đường huyết…): web **sẽ không cập nhật** (báo lỗi khi đưa lên) cho tới khi sửa. Khi chèn ảnh vào bài, chỉ dùng **Tải lên** hoặc **Tệp dùng chung**, **không dùng "Nhập URL"** (ảnh từ trang khác có thể không hiện và không được phép dùng).
+
 **9. Sau khi lưu** – Thấy thông báo xanh "Đã lưu" là xong. Chờ **khoảng 5 phút**, mở trang web và bấm **Ctrl + F5**. **Quá 10 phút** chưa thấy thay đổi thì nhắn đội công nghệ (web vẫn giữ bản cũ, không hỏng). Không tự sửa lại nhiều lần.
 
 **Lưu ý:** Mỗi người một tài khoản, không cho người khác mượn. Dùng máy chung thì đăng xuất (biểu tượng người góc phải trên › Đăng xuất). Mất điện thoại có mã 2FA thì báo anh Thịnh ngay.

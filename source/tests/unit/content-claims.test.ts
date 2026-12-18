@@ -5,6 +5,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import categories from '../../src/data/categories.json';
+import { buildCmsConfig } from '../../scripts/lib/cms-config.mjs';
 
 const ROOT = path.resolve(__dirname, '../..');
 
@@ -78,6 +80,25 @@ describe('no unsupported advertising claims', () => {
 
   it('scans files', () => {
     expect(files.length).toBeGreaterThan(20);
+  });
+
+  it('covers every folder and file the CMS edits (posts included)', () => {
+    const PROJECT = path.resolve(ROOT, '..');
+    const config = buildCmsConfig({ categories }) as {
+      collections: { folder?: string; files?: { file: string }[] }[];
+    };
+    const targets = config.collections.flatMap((c) =>
+      c.folder ? [c.folder] : (c.files ?? []).map((x) => x.file),
+    );
+    expect(targets).toContain('source/src/content/posts');
+    const roots = ['src/content', 'src/data'].map((r) => path.join(ROOT, r));
+    for (const t of targets) {
+      const abs = path.join(PROJECT, t);
+      expect(
+        roots.some((r) => abs.startsWith(r)),
+        t,
+      ).toBe(true);
+    }
   });
 
   it.each(files.map((f) => [path.relative(ROOT, f), f]))('%s', (_n, f) => {
