@@ -21,10 +21,12 @@ const call = (p: string, init?: RequestInit, e: Record<string, string> = env) =>
   worker.fetch(new Request(BASE + p, init), e);
 
 describe('cms-auth configuration', () => {
-  it('ALLOWED_DOMAINS is set, without wildcards, and includes bakifood.com', () => {
-    const domains = env.ALLOWED_DOMAINS.split(',').map((d) => d.trim());
-    expect(domains).toContain('bakifood.com');
-    for (const d of domains) expect(d).toMatch(/^[a-z0-9.-]+$/);
+  it('ALLOWED_DOMAINS is only the CMS host (review N2)', () => {
+    expect(env.ALLOWED_DOMAINS).toBe('cms.bakifood.com');
+  });
+
+  it('no per-request logs are kept (review G3)', () => {
+    expect(wrangler.observability).toEqual({ enabled: false });
   });
 
   it('no client id or secret in wrangler.jsonc', () => {
@@ -34,8 +36,8 @@ describe('cms-auth configuration', () => {
 });
 
 describe('cms-auth worker', () => {
-  it('redirects to GitHub for bakifood.com with a CSRF state cookie', async () => {
-    const res = await call('/auth?provider=github&site_id=bakifood.com');
+  it('redirects to GitHub for cms.bakifood.com with a CSRF state cookie', async () => {
+    const res = await call('/auth?provider=github&site_id=cms.bakifood.com');
     expect(res.status).toBe(302);
     const loc = new URL(res.headers.get('Location')!);
     expect(loc.origin + loc.pathname).toBe('https://github.com/login/oauth/authorize');
@@ -48,7 +50,7 @@ describe('cms-auth worker', () => {
     expect(cookie).toMatch(/Secure/);
   });
 
-  it.each(['evil.com', 'bakifood.com.evil.com', 'xbakifood.com', ''])(
+  it.each(['evil.com', 'bakifood.com', 'cms.bakifood.com.evil.com', 'xcms.bakifood.com', ''])(
     'refuses site_id "%s"',
     async (site) => {
       const res = await call(`/auth?provider=github&site_id=${site}`);
@@ -58,7 +60,7 @@ describe('cms-auth worker', () => {
   );
 
   it('reports a missing client secret instead of redirecting', async () => {
-    const res = await call('/auth?provider=github&site_id=bakifood.com', undefined, {
+    const res = await call('/auth?provider=github&site_id=cms.bakifood.com', undefined, {
       ALLOWED_DOMAINS: env.ALLOWED_DOMAINS,
     });
     expect(await res.text()).toContain('MISCONFIGURED_CLIENT');
@@ -86,7 +88,7 @@ describe('cms-auth worker', () => {
     expect(res.headers.get('Cache-Control')).toBe('no-store');
     // The page only posts the token to an opener whose origin matches ALLOWED_DOMAINS
     expect(html).toContain('if (hasToken && trustedPatterns.length && !isTrusted(origin))');
-    expect(html).toContain('"^bakifood\\\\.com$"');
+    expect(html).toContain('"^cms\\\\.bakifood\\\\.com$"');
     const [url, init] = fetchSpy.mock.calls[0];
     expect(url).toBe('https://github.com/login/oauth/access_token');
     expect(JSON.parse(String(init!.body))).toMatchObject({

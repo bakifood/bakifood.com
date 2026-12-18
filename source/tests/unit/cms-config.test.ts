@@ -8,9 +8,11 @@ import site from '../../src/data/site.json';
 import banners from '../../src/data/banners.json';
 import {
   adminCsp,
-  adminHeaders,
-  adminIndexHtml,
+  adminRedirects,
+  BANNER_LINK_RE,
   buildCmsConfig,
+  cmsHeaders,
+  cmsIndexHtml,
   DEFAULT_AUTH_URL,
   IMAGE_TYPES,
   MAX_UPLOAD,
@@ -132,32 +134,76 @@ describe('CMS config', () => {
   });
 });
 
-describe('/admin/ page and headers', () => {
+describe('CMS host cms.bakifood.com (review N2/N4)', () => {
   const csp = adminCsp(DEFAULT_AUTH_URL);
 
-  it('CSP allows only self, GitHub and the auth Worker; no CDN, no eval', () => {
+  it('CSP allows only self, GitHub and the auth Worker; no CDN, no eval, no site scripts', () => {
     expect(csp).toContain("script-src 'self' 'wasm-unsafe-eval';");
-    expect(csp).not.toMatch(/unpkg|jsdelivr|'unsafe-eval'|script-src[^;]*unsafe-inline/);
+    expect(csp).not.toMatch(
+      /unpkg|jsdelivr|googletagmanager|challenges\.cloudflare|'unsafe-eval'|script-src[^;]*unsafe-inline/,
+    );
     expect(csp).toContain(new URL(DEFAULT_AUTH_URL).origin);
     expect(csp).toContain("frame-ancestors 'none'");
   });
 
-  it('headers replace the public CSP, add noindex, never cache the page or config', () => {
-    const h = adminHeaders(DEFAULT_AUTH_URL);
-    expect(h).toMatch(
-      /\/admin\/\*\n {2}! Content-Security-Policy-Report-Only\n {2}Content-Security-Policy: /,
-    );
+  it('own _headers: enforcing CSP, noindex, HSTS, no detach rules, page/config never cached', () => {
+    const h = cmsHeaders(DEFAULT_AUTH_URL);
+    expect(h).toMatch(/^\/\*\n {2}Content-Security-Policy: default-src 'self'/m);
+    expect(h).not.toContain('Report-Only');
+    expect(h).not.toMatch(/^ {2}!/m);
     expect(h).toContain('X-Robots-Tag: noindex, nofollow');
-    expect(h).toMatch(/\/admin\/config\.yml\n {2}Cache-Control: no-store/);
-    expect(h).toMatch(/\/admin\/\n {2}Cache-Control: no-store/);
+    expect(h).toContain('Strict-Transport-Security: max-age=86400');
+    expect(h).toMatch(/^\/config\.yml\n {2}Cache-Control: no-store/m);
+    expect(h).toMatch(/^\/\n {2}Cache-Control: no-store/m);
     // Cache-Control only on exact paths, otherwise Cloudflare joins the values
-    expect(h.match(/\/admin\/\*\n(?: {2}.*\n)*/)![0]).not.toContain('Cache-Control');
+    expect(h.match(/^\/\*\n(?: {2}.*\n)*/m)![0]).not.toContain('Cache-Control');
   });
 
-  it('index.html is noindex and has no inline script', () => {
-    const html = adminIndexHtml('/admin/_app/sveltia-cms-x.js');
+  it('public site sends /admin and /admin/* to the CMS host with 301', () => {
+    const r = adminRedirects();
+    expect(r).toMatch(/^\/admin https:\/\/cms\.bakifood\.com\/ 301$/m);
+    expect(r).toMatch(/^\/admin\/\* https:\/\/cms\.bakifood\.com\/ 301$/m);
+  });
+
+  it('index.html is noindex and has only the bundle script', () => {
+    const html = cmsIndexHtml('/_app/sveltia-cms-x.js');
     expect(html).toContain('<meta name="robots" content="noindex, nofollow" />');
-    expect(html).toMatch(/<script type="module" src="\/admin\/_app\/sveltia-cms-x\.js"><\/script>/);
-    expect(html).not.toMatch(/<script>/);
+    expect(html).toContain('href="/config.yml"');
+    expect(html).toMatch(/<script type="module" src="\/_app\/sveltia-cms-x\.js"><\/script>/);
+    expect(html.match(/<script/g)).toHaveLength(1);
+  });
+});
+
+describe('banner link pattern (review G1)', () => {
+  const re = new RegExp(BANNER_LINK_RE);
+  it('accepts a home section or a path on this site', () => {
+    for (const ok of ['#bst-tet', '/san-pham/', '/', '/san-pham/qua-tet_2027/'])
+      expect(ok).toMatch(re);
+  });
+  it('refuses other sites and odd values', () => {
+    for (const bad of [
+      '//evil.example/',
+      '///evil.example',
+      'https://evil.example/',
+      'javascript:alert(1)',
+      '/san-pham/?x=1',
+      '/San-Pham/',
+      '#',
+      '',
+      ' /san-pham/',
+    ])
+      expect(bad).not.toMatch(re);
+  });
+  it('is the pattern used by the hero button field', () => {
+    expect(JSON.stringify(config)).toContain(JSON.stringify(BANNER_LINK_RE));
+  });
+});
+
+describe('HSTS (review N3)', () => {
+  it('public site sends HSTS on every path, 1 day, no includeSubDomains yet', async () => {
+    const { readFileSync } = await import('node:fs');
+    const h = readFileSync(path.join(PROJECT, 'source/public/_headers'), 'utf8');
+    const all = h.match(/^\/\*\n((?: {2}.*\n?)*)/m)![1];
+    expect(all).toMatch(/^ {2}Strict-Transport-Security: max-age=86400$/m);
   });
 });

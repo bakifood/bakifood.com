@@ -26,13 +26,15 @@
     "build:staging": "node scripts/build-for.mjs staging",
     "build:production": "node scripts/build-for.mjs production",
     "deploy:staging": "node scripts/build-for.mjs staging && wrangler deploy --env staging",
-    "deploy:prod": "node scripts/build-for.mjs production && wrangler deploy"
+    "deploy:prod": "node scripts/build-for.mjs production && wrangler deploy",
+    "deploy:cms": "node scripts/build-for.mjs production && wrangler deploy --config cms-site/wrangler.jsonc"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource/be-vietnam-pro": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
+    "@sveltia/cms": "5.7.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.0",
     "rehype-sanitize": "^6.0.0",
@@ -42,7 +44,6 @@
     "@astrojs/check": "^0.9.12",
     "@cloudflare/vitest-plugin": "^1.11.3",
     "@eslint/js": "^10.0.1",
-    "@sveltia/cms": "5.7.1",
     "@types/node": "^26.6.12",
     "@types/sanitize-html": "^2.16.2",
     "@types/turndown": "^5.0.6",

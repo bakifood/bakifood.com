@@ -1,6 +1,7 @@
 // Fails when built HTML would break the CSP (02-ky-thuat.md 12): inline <script> other than
 // JSON-LD, <style> blocks, style="" attributes, on*="" event handlers, javascript: URLs.
-// Usage (from source/, after `astro build`): node scripts/check-dist.mjs [distDir]
+// Also checks the CMS host output (dist-cms/) and the /admin/ redirect (scripts/lib/check-admin.mjs).
+// Usage (from source/, after `astro build`): node scripts/check-dist.mjs [distDir] [cmsDistDir]
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { findCspProblems } from './lib/csp-check.mjs';
@@ -35,10 +36,12 @@ async function* htmlFiles(dir) {
     process.exit(1);
   }
   console.log(`check-dist: ${files} HTML files OK (no inline script/style, no on*=)`);
-  const admin = await findAdminProblems(dist);
+  const admin = await findAdminProblems(dist, path.resolve(process.argv[3] ?? 'dist-cms'));
   if (admin.length) {
-    console.error(`check-dist: /admin/ problems:\n  ${admin.join('\n  ')}`);
+    console.error(`check-dist: CMS host problems:\n  ${admin.join('\n  ')}`);
     process.exit(1);
   }
-  console.log('check-dist: /admin/ OK (bundle, config, CSP, noindex, not in sitemap)');
+  console.log(
+    'check-dist: cms host OK (bundle, config, own CSP + HSTS, noindex, no site scripts; /admin/ -> 301)',
+  );
 }

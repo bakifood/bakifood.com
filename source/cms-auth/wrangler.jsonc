@@ -1,4 +1,5 @@
-// Worker "bakifood-cms-auth": GitHub sign-in for Sveltia CMS at /admin/ (02-ky-thuat.md 18.1).
+// Worker "bakifood-cms-auth": GitHub App sign-in for Sveltia CMS at https://cms.bakifood.com
+// (02-ky-thuat.md 18.1, reviews N1/N2).
 // Secrets (CEO pastes them, never in git): GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET
 //   pnpm wrangler secret put GITHUB_CLIENT_ID --config cms-auth/wrangler.jsonc
 // ALLOWED_DOMAINS must never be empty: empty = tokens handed to any site (tested).
@@ -10,9 +11,10 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
-  "observability": { "enabled": true },
+  // No per-request logs (review G3): the callback URL carries the one-time code.
+  "observability": { "enabled": false },
   "vars": {
-    // Add the staging host when staging exists. No wildcards.
-    "ALLOWED_DOMAINS": "bakifood.com,bakifood-com.bakifood-com.workers.dev",
+    // Only the CMS host: the token is posted to no other site. No wildcards.
+    "ALLOWED_DOMAINS": "cms.bakifood.com",
   },
 }

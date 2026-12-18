@@ -1,0 +1,17 @@
+// Worker "bakifood-cms": https://cms.bakifood.com, the Sveltia CMS on its own origin (review N2,
+// 02-ky-thuat.md 18). Assets only, no Worker code: dist-cms/ is written by `astro build`
+// (src/integrations/sveltia-cms.mjs) with its own _headers (CSP, noindex, HSTS, no-store).
+// Deploy by hand after a production build (CEO approval, like every deploy):
+//   pnpm deploy:cms
+// Redeploy when Sveltia, the CMS config (cms-config.mjs) or categories.json change.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "bakifood-cms",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../dist-cms", "not_found_handling": "none" },
+  // Cloudflare creates the DNS record and certificate for the subdomain.
+  "routes": [{ "pattern": "cms.bakifood.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+}

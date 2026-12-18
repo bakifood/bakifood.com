@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import site from '../../src/data/site.json';
 import banners from '../../src/data/banners.json';
 import categories from '../../src/data/categories.json';
-import { PHONE_RE } from '../../scripts/lib/cms-config.mjs';
+import { BANNER_LINK_RE, PHONE_RE } from '../../scripts/lib/cms-config.mjs';
 import { normalizePhone } from '../../src/lib/contact-form';
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -50,7 +50,7 @@ describe('banners.json (Banner theo mùa)', () => {
   });
 
   it('button links stay inside the site', () => {
-    expect(banners.hero.ctaPrimary.href).toMatch(/^(#[a-z0-9-]+|\/[a-z0-9/_-]*)$/);
+    expect(banners.hero.ctaPrimary.href).toMatch(new RegExp(BANNER_LINK_RE));
     expect(banners.hero.ctaSecondary.href).toBe('zalo');
   });
 

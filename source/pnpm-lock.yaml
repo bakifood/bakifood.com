@@ -20,6 +20,9 @@ importers:
       '@fontsource/playfair-display':
         specifier: ^5.3.1
         version: 5.3.1
+      '@sveltia/cms':
+        specifier: 5.7.1
+        version: 5.7.1
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -42,9 +45,6 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
-      '@sveltia/cms':
-        specifier: 5.7.1
-        version: 5.7.1
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
