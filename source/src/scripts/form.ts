@@ -121,7 +121,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-contact-form]').forEach((f
     try {
       const token = turnstile ? await turnstile.token() : '';
       if (turnstile && !token) {
-        fail('Chưa xác minh được chống spam. Vui lòng thử lại sau giây lát hoặc gọi / nhắn Zalo.');
+        fail(); // F5 wording, with the hotline and Zalo buttons
         return;
       }
       const res = await fetch('/api/contact', {

@@ -2,7 +2,8 @@
 // - Loaded late: the script is fetched only when the form comes near the viewport or gets focus,
 //   so pages without a visible form never load it (performance, privacy).
 // - action "contact" (the Worker checks it), Managed mode, Vietnamese.
-// - token() waits for the token; reset() after every send (tokens are single use).
+// - token() waits for the token (30 s, not counting the time the interactive check is on screen);
+//   reset() after every send (tokens are single use).
 
 export interface TurnstileApi {
   render(el: HTMLElement, options: Record<string, unknown>): string;
@@ -12,11 +13,15 @@ export interface TurnstileApi {
 export interface TurnstileField {
   /** Start loading now (idempotent). */
   load(): Promise<void>;
-  /** Current token, waiting up to `timeoutMs` for one; '' when none came. */
+  /**
+   * Current token, waiting up to `timeoutMs` for one; '' when none came. The clock stops while
+   * Turnstile shows its interactive check (the visitor is busy ticking it) and restarts after.
+   */
   token(timeoutMs?: number): Promise<string>;
   reset(): void;
 }
 
+export const TOKEN_TIMEOUT_MS = 30_000;
 const SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 let apiPromise: Promise<TurnstileApi> | undefined;
 
@@ -70,6 +75,12 @@ export function createTurnstile(
   let widgetId: string | undefined;
   let current = '';
   let waiters: ((t: string) => void)[] = [];
+  let interactive = false;
+  const onInteractive = new Set<() => void>();
+  const setInteractive = (on: boolean) => {
+    interactive = on;
+    onInteractive.forEach((fn) => fn());
+  };
   let started: Promise<void> | undefined;
 
   const settle = (t: string) => {
@@ -93,6 +104,8 @@ export function createTurnstile(
             callback: (t: string) => settle(t),
             'expired-callback': () => settle(''),
             'error-callback': () => settle(''),
+            'before-interactive-callback': () => setInteractive(true),
+            'after-interactive-callback': () => setInteractive(false),
           });
         },
         () => {
@@ -101,19 +114,24 @@ export function createTurnstile(
       );
       return started;
     },
-    async token(timeoutMs = 10_000) {
+    async token(timeoutMs = TOKEN_TIMEOUT_MS) {
       if (current) return current;
       void field.load();
       return new Promise<string>((resolve) => {
-        const timer = setTimeout(() => {
-          waiters = waiters.filter((w) => w !== done);
-          resolve('');
-        }, timeoutMs);
-        const done = (t: string) => {
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const arm = () => {
           clearTimeout(timer);
+          timer = interactive ? undefined : setTimeout(() => finish(''), timeoutMs);
+        };
+        const finish = (t: string) => {
+          clearTimeout(timer);
+          waiters = waiters.filter((w) => w !== finish);
+          onInteractive.delete(arm);
           resolve(t);
         };
-        waiters.push(done);
+        waiters.push(finish);
+        onInteractive.add(arm);
+        arm();
       });
     },
     reset() {

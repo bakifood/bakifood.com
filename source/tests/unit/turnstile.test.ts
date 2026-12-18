@@ -58,6 +58,37 @@ describe('Turnstile client', () => {
     vi.useRealTimers();
   });
 
+  it('waits 30 s by default', async () => {
+    vi.useFakeTimers();
+    const t = setup();
+    let got: string | undefined;
+    void t.field.token().then((v) => (got = v));
+    await vi.advanceTimersByTimeAsync(29_000);
+    expect(got).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(got).toBe('');
+    vi.useRealTimers();
+  });
+
+  it('the clock stops while the interactive check is shown', async () => {
+    vi.useFakeTimers();
+    const t = setup();
+    await t.field.load();
+    let got: string | undefined;
+    void t.field.token(5000).then((v) => (got = v));
+    await vi.advanceTimersByTimeAsync(4000);
+    (t.options()['before-interactive-callback'] as () => void)();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(got).toBeUndefined();
+    (t.options()['after-interactive-callback'] as () => void)();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(got).toBeUndefined();
+    t.issue('tok-late');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(got).toBe('tok-late');
+    vi.useRealTimers();
+  });
+
   it('reset() drops the used token and resets the widget', async () => {
     const t = setup();
     await t.field.load();
