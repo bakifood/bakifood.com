@@ -1,5 +1,8 @@
 // The real Markdown pipeline from astro.config.mjs (G10) and the dist/ CSP checker (S4).
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { normalizeTelHref } from '../../src/lib/rehype-tel.mjs';
 import config from '../../astro.config.mjs';
 import { findCspProblems } from '../../scripts/lib/csp-check.mjs';
 
@@ -40,6 +43,28 @@ describe('Markdown pipeline (astro.config.mjs)', () => {
     expect(html).not.toMatch(/javascript:/i);
     expect(html).toContain('href="https://bakifood.com/"');
     expect(html).toContain('href="tel:0777333868"');
+  });
+});
+
+describe('tel: links (QA L1)', () => {
+  it('normalizeTelHref strips separators, keeps a leading +', () => {
+    expect(normalizeTelHref('tel:0777.333.868')).toBe('tel:0777333868');
+    expect(normalizeTelHref('tel:+84 777-333-868')).toBe('tel:+84777333868');
+    expect(normalizeTelHref('https://x/1.2')).toBe('https://x/1.2');
+  });
+  it('the Markdown pipeline outputs digit-only tel: links', async () => {
+    const html = await renderMd('[0777.333.868](tel:0777.333.868)');
+    expect(html).toContain('href="tel:0777333868"');
+  });
+  it('content files only use digit-only tel: links', () => {
+    const dir = path.resolve(__dirname, '../../src/content');
+    for (const sub of readdirSync(dir)) {
+      for (const f of readdirSync(path.join(dir, sub))) {
+        const text = readFileSync(path.join(dir, sub, f), 'utf8');
+        for (const m of text.matchAll(/tel:([^)\s"']*)/g))
+          expect(m[1], `${sub}/${f}`).toMatch(/^\+?\d+$/);
+      }
+    }
   });
 });
 

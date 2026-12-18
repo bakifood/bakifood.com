@@ -45,7 +45,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <div>
-      <h4>Sản phẩm</h4>
+      <h2 class="footer-h">Sản phẩm</h2>
       <ul>
         {cats.map((c) => (
           <li>
@@ -55,7 +55,7 @@ const year = new Date().getFullYear();
       </ul>
     </div>
     <div>
-      <h4>Chính sách</h4>
+      <h2 class="footer-h">Chính sách</h2>
       <ul>
         {POLICY_LINKS.map((p) => (
           <li>
@@ -65,7 +65,7 @@ const year = new Date().getFullYear();
       </ul>
     </div>
     <div>
-      <h4>Liên hệ</h4>
+      <h2 class="footer-h">Liên hệ</h2>
       <ul>
         <li>{site.address}</li>
         <li>
@@ -96,9 +96,7 @@ const year = new Date().getFullYear();
       )}
     </div>
   </div>
-  <div class="footer-word" aria-hidden="true">
-    Sống trọn
-  </div>
+  <div class="footer-word" aria-hidden="true"></div>
   <div class="container footer-bottom">
     <span>
       © {year} Baki Food. {site.slogan}.

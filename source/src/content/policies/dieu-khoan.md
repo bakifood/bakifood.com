@@ -62,6 +62,6 @@ Quý khách vui lòng kiểm tra thường xuyên để cập nhật những tha
 
 Trong mọi trường hợp, khách hàng đều có quyền chấm dứt giao dịch nếu đã thực hiện các biện pháp sau đây:
 
-– Thông báo cho chúng tôi về việc hủy giao dịch qua đường dây nóng [0777.333.868](tel:0777.333.868)
+– Thông báo cho chúng tôi về việc hủy giao dịch qua đường dây nóng [0777.333.868](tel:0777333868)
 
 – Trả lại hàng hoá đã nhận nhưng chưa sử dụng hoặc hưởng bất kỳ lợi ích nào từ hàng hóa đó (theo quy định của chính sách đổi trả hàng).

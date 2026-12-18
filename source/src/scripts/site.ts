@@ -216,10 +216,12 @@ qsa('[data-tet-date]').forEach((box) => {
   const target = new Date(`${box.dataset.tetDate}T00:00:00+07:00`).getTime();
   const days = Math.ceil((target - Date.now()) / 864e5);
   const out = qs('[data-tet-days]', box);
+  // After Tết the box stays invisible (keeps its space, no layout shift) until the next build
+  // drops it (index.astro renders it only before Tết).
   if (days > 0 && out) {
     out.textContent = String(days);
-    box.hidden = false;
-  } else box.hidden = true;
+    box.classList.remove('is-pending');
+  }
 });
 
 /* ---------- Lightbox ---------- */

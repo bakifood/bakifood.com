@@ -14,6 +14,16 @@ import '@fontsource/playfair-display/vietnamese-600.css';
 import '@fontsource/playfair-display/latin-600-italic.css';
 import '@fontsource/playfair-display/vietnamese-600-italic.css';
 import '../styles/global.css';
+// G8: preload the faces used above the fold, so text is laid out once instead of re-laid out
+// as each font swaps in (most of the home page main-thread time was style/layout).
+import bvpLatin400 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url';
+import bvpViet400 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url';
+import bvpLatin600 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-600-normal.woff2?url';
+import bvpViet600 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-600-normal.woff2?url';
+import pfdLatin600i from '@fontsource/playfair-display/files/playfair-display-latin-600-italic.woff2?url';
+import pfdViet600i from '@fontsource/playfair-display/files/playfair-display-vietnamese-600-italic.woff2?url';
+import pfdLatin600 from '@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff2?url';
+import pfdViet600 from '@fontsource/playfair-display/files/playfair-display-vietnamese-600-normal.woff2?url';
 import Sprite from '../components/Sprite.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -69,6 +79,18 @@ const organization = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {[
+      bvpLatin400,
+      bvpViet400,
+      bvpLatin600,
+      bvpViet600,
+      pfdLatin600,
+      pfdViet600,
+      pfdLatin600i,
+      pfdViet600i,
+    ].map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
     {(noindex || isStaging) && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Baki Food" />

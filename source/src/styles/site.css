@@ -1943,7 +1943,8 @@ textarea.input {
   grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
   gap: var(--s6);
 }
-.footer-grid h4 {
+.footer-grid h4,
+.footer-grid .footer-h {
   color: #fff;
   font-family: var(--font-body);
   font-size: 1rem;
@@ -1955,11 +1956,12 @@ textarea.input {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 4px;
+  gap: 0;
 }
+/* Touch targets >= 44px (WCAG 2.5.8 / Lighthouse target-size, QA L3). */
 .footer-grid li a {
   display: inline-flex;
-  min-height: 32px;
+  min-height: 44px;
   align-items: center;
 }
 .footer-logo {
@@ -2589,9 +2591,7 @@ textarea.input {
 @view-transition {
   navigation: auto;
 }
-body {
-  animation: pageIn 0.5s var(--ease-out) both;
-}
+/* Whole-body fade removed (TBT): it kept the entire page in an animated layer on load. */
 
 /* ---------- 20. Keyframes ---------- */
 @keyframes rise {

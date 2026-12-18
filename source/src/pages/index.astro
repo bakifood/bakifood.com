@@ -16,6 +16,8 @@ const featured = all.filter((p) => p.data.featured).slice(0, 8);
 const seasonal = inCategory(all, banners.seasonal.categorySlug);
 const hero = banners.hero;
 const heroImg = productImage(hero.image);
+// Countdown only rendered while Tết is still ahead at build time; JS fills the days.
+const showCountdown = Date.now() < new Date(`${hero.countdown.date}T00:00:00+07:00`).getTime();
 const luxImg = productImage(banners.seasonal.image);
 const storyImg = productImage('banh-tao-do-me-den-oc-cho-240g-1.jpg');
 const b2bImg = productImage('keo-nougat-viet-quat-kem-sua-baki-foods-1.jpg');
@@ -95,10 +97,12 @@ const cats = catOrder
           {hero.ctaSecondary.label}
         </a>
       </div>
-      <div class="countdown" data-tet-date={hero.countdown.date} hidden>
-        <b data-tet-days></b>
-        {hero.countdown.label}
-      </div>
+      {showCountdown && (
+        <div class="countdown is-pending" data-tet-date={hero.countdown.date}>
+          <b data-tet-days>00</b>
+          {hero.countdown.label}
+        </div>
+      )}
     </div>
     <span class="scroll-hint" aria-hidden="true"></span>
   </section>

@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import tailwindcss from '@tailwindcss/vite';
+import rehypeTel from './src/lib/rehype-tel.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 
 // PUBLIC_SITE_ENV: empty = local build only; deploys go through scripts/build-for.mjs,
@@ -39,6 +40,7 @@ export default defineConfig({
             protocols: { ...defaultSchema.protocols, href: ['http', 'https', 'mailto', 'tel'] },
           },
         ],
+        rehypeTel,
       ],
     }),
   },

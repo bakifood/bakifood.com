@@ -53,8 +53,10 @@
   width: 4px;
   height: 4px;
 }
-.countdown[hidden] {
-  display: none;
+/* Invisible until JS knows the days left, but it keeps its space so the hero does not shift
+   when it appears (CLS). Not the [hidden] attribute: Tailwind preflight forces display:none. */
+.countdown.is-pending {
+  visibility: hidden;
 }
 
 /* ---------- Seasonal block (lux) ---------- */
@@ -530,4 +532,18 @@
    without JS the <noscript> hotline/Zalo notice is shown instead. */
 .form-card[data-form-card]:not(.is-ready) form[data-contact-form] {
   display: none;
+}
+
+/* TBT: sections below the first screen are not styled/laid out until they come near the
+   viewport. contain-intrinsic-size keeps the scrollbar stable (remembers the real size). */
+main > section:not(:first-child),
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Decorative footer word drawn by CSS (not a text node): no contrast check on a deliberately
+   faint ornament (QA L3), and screen readers already skip it. */
+.footer-word::before {
+  content: 'Sống trọn';
 }
