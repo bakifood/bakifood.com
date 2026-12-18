@@ -106,6 +106,6 @@ describe('CMS upload guard (F17)', () => {
     items = [item('image/webp', 2000)];
     const ok = await clipboard.read();
     expect(ok).toHaveLength(1);
-    expect(await ok[0].getType('image/webp')).toEqual({ size: 2000, type: 'image/webp' });
+    expect(await ok[0].getType()).toEqual({ size: 2000, type: 'image/webp' });
   });
 });
