@@ -29,7 +29,7 @@ export function checkUpload(files) {
 
 /** Pasted images often have no usable file name: name them after their type. */
 const named = (f) =>
-  /.w+$/.test(f.name ?? '')
+  /\.\w+$/.test(f.name ?? '')
     ? f
     : {
         name: `anh-dan.${f.type.split('/')[1]?.replace('+xml', '') ?? ''}`,

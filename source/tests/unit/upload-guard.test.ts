@@ -83,6 +83,14 @@ describe('CMS upload guard (F17)', () => {
     expect(notify).toHaveBeenCalledTimes(2);
   });
 
+  it('pasted files keep their name; nameless ones are called after their type', () => {
+    const { listeners, notify } = guard();
+    listeners.paste(pasteEvent([file('anh-tet.gif', 'image/gif')]));
+    listeners.paste(pasteEvent([file('', 'image/gif')]));
+    expect(notify.mock.calls[0][0]).toContain('“anh-tet.gif”');
+    expect(notify.mock.calls[1][0]).toContain('“anh-dan.gif”');
+  });
+
   it('lets text and good pasted images through', () => {
     const { listeners, notify } = guard();
     for (const files of [[], [file('image.png', 'image/png')], [file('', 'image/jpeg')]]) {
