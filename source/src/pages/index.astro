@@ -49,6 +49,7 @@ const cats = catOrder
   <section class="hero-b" aria-labelledby="hero-title">
     <div class="hero-b__media">
       <Picture
+        fallbackFormat="jpg"
         src={heroImg}
         alt={hero.imageAlt}
         formats={['avif', 'webp']}
@@ -124,6 +125,7 @@ const cats = catOrder
         <span class="frame" aria-hidden="true"></span>
         <div class="pic">
           <Picture
+            fallbackFormat="jpg"
             src={luxImg}
             alt={banners.seasonal.imageAlt}
             formats={['webp']}
@@ -204,6 +206,7 @@ const cats = catOrder
             {SEASONAL_CATS.has(c.slug) && <span class="tag-season">Theo mùa</span>}
             {c.cover && (
               <Picture
+                fallbackFormat="jpg"
                 src={c.cover.src}
                 alt=""
                 formats={['webp']}
@@ -249,6 +252,7 @@ const cats = catOrder
     <div class="container story">
       <figure class="clip-reveal">
         <Picture
+          fallbackFormat="jpg"
           src={storyImg}
           alt="Bánh Táo Đỏ Mè Đen Óc Chó Baki"
           formats={['webp']}
@@ -329,6 +333,7 @@ const cats = catOrder
       <div class="b2b__top">
         <div class="b2b__media clip-reveal">
           <Picture
+            fallbackFormat="jpg"
             src={b2bImg}
             alt="Kẹo nougat Baki sản xuất theo yêu cầu"
             formats={['webp']}

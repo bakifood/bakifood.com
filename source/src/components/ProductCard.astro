@@ -25,6 +25,7 @@ const img = p.images[0];
   <div class="p-card__media">
     {p.seasonal && <span class="tag-season">Theo mùa</span>}
     <Picture
+      fallbackFormat="jpg"
       src={img.src}
       alt={img.alt}
       formats={['webp']}

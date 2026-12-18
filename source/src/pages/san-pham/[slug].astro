@@ -102,7 +102,14 @@ const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
                 aria-label={`Xem ảnh ${i + 1}`}
                 aria-current={i === 0 ? 'true' : 'false'}
               >
-                <Picture src={img.src} alt="" formats={['webp']} widths={[96, 168]} sizes="84px" />
+                <Picture
+                  fallbackFormat="jpg"
+                  src={img.src}
+                  alt=""
+                  formats={['webp']}
+                  widths={[96, 168]}
+                  sizes="84px"
+                />
               </button>
             ))}
           </div>
@@ -114,6 +121,7 @@ const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
               return (
                 <a href={full.src} data-lightbox aria-label={`Phóng to: ${img.alt}`}>
                   <Picture
+                    fallbackFormat="jpg"
                     src={img.src}
                     alt={img.alt}
                     formats={['webp']}

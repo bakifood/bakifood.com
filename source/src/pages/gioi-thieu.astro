@@ -43,6 +43,7 @@ const galleryItems = await Promise.all(
     <div class="container story">
       <figure class="clip-reveal">
         <Picture
+          fallbackFormat="jpg"
           src={storyImg}
           alt="Bánh Táo Đỏ Mè Đen Óc Chó Baki"
           formats={['webp']}
@@ -134,6 +135,7 @@ const galleryItems = await Promise.all(
           <a class="p-card reveal" href={full} data-lightbox aria-label={`Phóng to: ${alt}`}>
             <div class="p-card__media">
               <Picture
+                fallbackFormat="jpg"
                 src={src}
                 alt={alt}
                 formats={['webp']}
