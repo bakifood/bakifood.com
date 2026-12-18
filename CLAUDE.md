@@ -5,9 +5,9 @@
 - **Loại:** website
 - **Cho ai:** nội bộ công ty — Baki Food (website công khai giới thiệu sản phẩm tới khách hàng)
 - **Mục tiêu một câu:** Làm lại website giới thiệu sản phẩm Baki Food (tham khảo nội dung https://bakifood.vn/), giữ logo và nhận diện thương hiệu, UI/UX hiện đại, hiệu ứng hấp dẫn.
-- **Công nghệ:** <tech-lead điền sau khi chốt; xem docs/02-ky-thuat.md>
+- **Công nghệ:** Astro + Tailwind (trang tĩnh), Cloudflare Workers (form /api/contact, D1 chống spam, Resend gửi email), Sveltia CMS ở cms.bakifood.com. Chi tiết: docs/02-ky-thuat.md
 - **Tệp tạm, bản build:** trong thư mục dự án (`docs/tmp/`, thư mục build), đã có trong `.gitignore`
-- **Deploy / phát hành:** <link production, nơi đặt file cài — điền khi có>
+- **Deploy / phát hành:** https://bakifood.com — Workers Builds tự deploy khi có commit lên nhánh `main` (repo riêng tư bakifood/bakifood.com, root `source`). cms-auth, bakifood-cms, bakifood-www deploy tay (wrangler, CEO đồng ý).
 
 ## Bắt đầu một phiên mới
 1. Đọc `docs/nhat-ky.md`, mục "Trạng thái hiện tại".
