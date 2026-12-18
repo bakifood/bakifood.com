@@ -1,0 +1,42 @@
+---
+// "Liên hệ nhanh": shown instead of the contact form while the form is switched off.
+import Icon from './Icon.astro';
+import { LINKS, site } from '../lib/site';
+
+interface Props {
+  id?: string;
+}
+const { id = 'lien-he-nhanh' } = Astro.props;
+---
+
+<div class="form-card quick-contact reveal reveal--right" id={id}>
+  <h3>Liên hệ nhanh</h3>
+  <p>
+    Cần báo giá, đặt hàng hay tư vấn quà tặng? Nhắn Zalo hoặc gọi Baki, phản hồi trong giờ làm việc
+    ({site.workingHours}).
+  </p>
+  <div class="quick-contact__actions">
+    <a
+      class="btn btn--zalo"
+      href={LINKS.zalo}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track="click_zalo"
+      data-location="contact"
+    >
+      <span class="zalo-badge">Zalo</span>Chat Zalo {LINKS.zaloDisplay}
+    </a>
+    <a class="btn btn--primary" href={LINKS.tel} data-track="click_call" data-location="contact">
+      <Icon name="phone" />
+      Gọi {LINKS.hotline}
+    </a>
+    <a class="btn btn--outline" href={LINKS.messenger} target="_blank" rel="noopener noreferrer">
+      <Icon name="fb" />
+      Nhắn Facebook
+    </a>
+    <a class="btn btn--outline" href={LINKS.mailto}>
+      <Icon name="mail" />
+      {LINKS.email}
+    </a>
+  </div>
+</div>

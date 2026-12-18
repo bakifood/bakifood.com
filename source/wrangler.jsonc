@@ -4,6 +4,9 @@
 //   "d1_databases": [{ "binding": "DB", "database_name": "bakifood-contact", "database_id": "<id>",
 //                      "migrations_dir": "worker/migrations" }]
 // Until DB is bound, staging/production answer 500 config_error (no unprotected sending).
+// First release (18/12/2026): contact form off (src/data/site.json contactFormEnabled=false),
+// /api/contact answers 404. www.bakifood.com -> https://bakifood.com is a Cloudflare Redirect
+// Rule (02-ky-thuat.md 12), not this Worker, so static pages never run Worker code.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bakifood-com",
@@ -15,7 +18,11 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"],
   },
-  "workers_dev": false,
+  // Custom domain: Cloudflare creates the DNS record + certificate for the apex.
+  "routes": [{ "pattern": "bakifood.com", "custom_domain": true }],
+  // TODO(after bakifood.com is live): set workers_dev back to false (02-ky-thuat.md 12).
+  // Temporarily true so the site is reachable on *.workers.dev while the domain activates.
+  "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
   "triggers": { "crons": ["0 * * * *"] },

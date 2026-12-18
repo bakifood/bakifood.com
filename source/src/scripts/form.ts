@@ -57,6 +57,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-contact-form]').forEach((f
   const alertText = card?.querySelector('[data-alert-text]');
   const defaultAlert = alertText?.textContent ?? '';
   const btn = form.querySelector<HTMLButtonElement>('[type=submit]');
+  card?.classList.add('is-ready'); // S8: show the form only when this script runs
 
   form
     .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[name], textarea[name]')

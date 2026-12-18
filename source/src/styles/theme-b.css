@@ -510,3 +510,24 @@
 .bento .cat-card:nth-child(4):last-child {
   grid-column: span 2;
 }
+
+/* Quick contact block (form switched off) */
+.quick-contact p {
+  margin: 8px 0 20px;
+  color: var(--muted);
+}
+.quick-contact__actions {
+  display: grid;
+  gap: 12px;
+}
+.quick-contact__actions .btn {
+  justify-content: center;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* S8: the form only appears once its script is running (form.ts adds .is-ready);
+   without JS the <noscript> hotline/Zalo notice is shown instead. */
+.form-card[data-form-card]:not(.is-ready) form[data-contact-form] {
+  display: none;
+}

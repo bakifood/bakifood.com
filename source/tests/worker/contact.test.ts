@@ -389,3 +389,17 @@ describe('helpers', () => {
     expect(e.text).toContain('Trang gửi form: (không xác định)');
   });
 });
+
+describe('worker entry', () => {
+  it('/api/contact answers a plain 404 while the form is switched off', async () => {
+    const { default: worker } = await import('../../worker/index');
+    const { default: site } = await import('../../src/data/site.json');
+    const res = await worker.fetch(req(valid), {});
+    if (site.contactFormEnabled) expect(res.status).not.toBe(404);
+    else {
+      expect(res.status).toBe(404);
+      expect(res.headers.get('Cache-Control')).toBe('no-store');
+    }
+    expect((await worker.fetch(new Request('https://bakifood.com/api/x'), {})).status).toBe(404);
+  });
+});

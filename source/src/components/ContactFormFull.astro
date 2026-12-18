@@ -1,0 +1,186 @@
+---
+// Contact form (F5). Rendered through ContactForm.astro (only when site.contactFormEnabled). Validation rules shared with the Worker: src/lib/contact-form.ts.
+import Icon from './Icon.astro';
+import { NEEDS, type Need } from '../lib/contact-form';
+import { LINKS, site } from '../lib/site';
+
+interface Props {
+  need?: Need;
+  title?: string;
+  id?: string;
+}
+const { need = 'tu-van-san-pham', title = 'Gửi yêu cầu tư vấn', id = 'form-tu-van' } = Astro.props;
+const uid = id;
+---
+
+<div class="form-card reveal reveal--right" id={id} data-form-card>
+  <div class="form-alert" role="alert" data-form-alert>
+    <Icon name="wifi" />
+    <div class="form-alert__body">
+      <b data-alert-text>
+        Gửi chưa thành công. Vui lòng thử lại hoặc gọi {LINKS.hotline} / nhắn Zalo.
+      </b>
+      <div class="actions">
+        <a
+          class="btn btn--primary btn--sm"
+          href={LINKS.tel}
+          data-track="click_call"
+          data-location="contact"
+        >
+          <Icon name="phone" />
+          Gọi {LINKS.hotline}
+        </a>
+        <a
+          class="btn btn--zalo btn--sm"
+          href={LINKS.zalo}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="click_zalo"
+          data-location="contact"
+        >
+          <span class="zalo-badge">Zalo</span>Nhắn Zalo
+        </a>
+      </div>
+    </div>
+  </div>
+  <noscript>
+    <p class="notice">
+      Trình duyệt đang tắt JavaScript nên không gửi được form. Vui lòng gọi{' '}
+      <a href={LINKS.tel}>{LINKS.hotline}</a> hoặc nhắn{' '}
+      <a href={LINKS.zalo}>Zalo {LINKS.zaloDisplay}</a>.
+    </p>
+  </noscript>
+  <form data-contact-form novalidate action="/api/contact" method="post">
+    <h3>{title}</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label for={`${uid}-name`}>
+          Họ tên <span class="req">*</span>
+        </label>
+        <input
+          class="input"
+          id={`${uid}-name`}
+          name="name"
+          autocomplete="name"
+          maxlength="100"
+          placeholder="Nguyễn Văn A"
+          required
+        />
+        <p class="err">
+          <Icon name="alert" />
+          <span></span>
+        </p>
+      </div>
+      <div class="field">
+        <label for={`${uid}-phone`}>
+          Số điện thoại <span class="req">*</span>
+        </label>
+        <input
+          class="input"
+          id={`${uid}-phone`}
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          maxlength="20"
+          placeholder="09xx xxx xxx"
+          required
+        />
+        <p class="err">
+          <Icon name="alert" />
+          <span></span>
+        </p>
+      </div>
+      <div class="field">
+        <label for={`${uid}-email`}>Email</label>
+        <input
+          class="input"
+          id={`${uid}-email`}
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="254"
+          placeholder="ban@congty.vn"
+        />
+        <p class="err">
+          <Icon name="alert" />
+          <span></span>
+        </p>
+      </div>
+      <div class="field">
+        <label for={`${uid}-company`}>Tên công ty</label>
+        <input
+          class="input"
+          id={`${uid}-company`}
+          name="company"
+          autocomplete="organization"
+          maxlength="150"
+          placeholder="Không bắt buộc"
+        />
+        <p class="err">
+          <Icon name="alert" />
+          <span></span>
+        </p>
+      </div>
+      <fieldset class="field field--full need">
+        <legend>Nhu cầu</legend>
+        <div class="segmented">
+          {Object.entries(NEEDS).map(([value, label]) => (
+            <label>
+              <input type="radio" name="need" value={value} checked={value === need} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="field field--full">
+        <label for={`${uid}-message`}>Nội dung</label>
+        <textarea
+          class="input"
+          id={`${uid}-message`}
+          name="message"
+          maxlength="2000"
+          placeholder="Ví dụ: cần 200 set quà Tết, giao trước 20/01/2027"
+        ></textarea>
+        <p class="err">
+          <Icon name="alert" />
+          <span></span>
+        </p>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for={`${uid}-website`}>Website</label>
+        <input id={`${uid}-website`} name="website" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="field field--full">
+        <label class="consent">
+          <input type="checkbox" name="consent" required />
+          <span>
+            Tôi đồng ý cho Baki Food dùng thông tin trên để liên hệ tư vấn, theo{' '}
+            <a href="/chinh-sach/bao-mat/">Chính sách bảo mật</a>.
+          </span>
+        </label>
+        <p class="err">
+          <Icon name="alert" />
+          <span></span>
+        </p>
+      </div>
+      <button class="btn btn--primary btn--lg btn--block field--full" type="submit">
+        Gửi yêu cầu
+      </button>
+    </div>
+  </form>
+  <div class="form-success" tabindex="-1" role="status">
+    <div class="tick">
+      <Icon name="check" />
+    </div>
+    <h3>Cảm ơn anh/chị!</h3>
+    <p>Baki đã nhận yêu cầu và sẽ liên hệ trong giờ làm việc ({site.workingHours}).</p>
+    <button class="btn btn--outline" type="button" data-again>
+      Gửi yêu cầu khác
+    </button>
+  </div>
+</div>
+
+<script>
+  import '../scripts/form';
+</script>
