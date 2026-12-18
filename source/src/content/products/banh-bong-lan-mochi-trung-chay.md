@@ -58,7 +58,7 @@ Sự kết hợp giữa đường, đường tảo cùng các nguyên liệu kh�
 
 ## Trải Nghiệm Hương Vị
 
-Ngay từ miếng cắn đầu tiên, bạn sẽ cảm nhận được lớp bánh bông lan mềm ẩm thơm lừng. Khi thưởng thức sâu hơn, phần mochi dẻo dai hòa quyện cùng nhân trứng chảy béo mịn lan tỏa trong khoang miệng, tạo nên sự cân bằng hoàn hảo giữa vị ngọt, vị béo và hương thơm sữa dịu nhẹ.
+Ngay từ miếng cắn đầu tiên, bạn sẽ cảm nhận được lớp bánh bông lan mềm ẩm thơm lừng. Khi thưởng thức sâu hơn, phần mochi dẻo dai hòa quyện cùng nhân trứng chảy béo mịn lan tỏa trong khoang miệng, tạo nên sự cân bằng hài hòa giữa vị ngọt, vị béo và hương thơm sữa dịu nhẹ.
 
 ## Cách Thưởng Thức
 
