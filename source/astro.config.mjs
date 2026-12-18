@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 import rehypeTel from './src/lib/rehype-tel.mjs';
 import sveltiaCms from './src/integrations/sveltia-cms.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { loadEnv } from 'vite';
+import { contactFormBuildError } from './scripts/lib/form-guard.mjs';
 
 // PUBLIC_SITE_ENV: empty = local build only; deploys go through scripts/build-for.mjs,
 // which sets "staging" or "production". Anything else is a typo -> fail the build (G7).
@@ -17,6 +19,16 @@ const siteEnv = process.env.PUBLIC_SITE_ENV ?? fromDotEnv;
 if (!['', 'staging', 'production'].includes(siteEnv)) {
   throw new Error(`PUBLIC_SITE_ENV must be "staging", "production" or empty, got "${siteEnv}"`);
 }
+
+// Deploy builds with the contact form on need the Turnstile site key (review N7).
+const formError = contactFormBuildError({
+  siteEnv,
+  contactFormEnabled: JSON.parse(readFileSync('src/data/site.json', 'utf8')).contactFormEnabled,
+  turnstileSiteKey:
+    process.env.PUBLIC_TURNSTILE_SITE_KEY ??
+    loadEnv('production', process.cwd(), 'PUBLIC_').PUBLIC_TURNSTILE_SITE_KEY,
+});
+if (formError) throw new Error(formError);
 
 // /tin-tuc/ only goes in the sitemap when a post is published (it is noindex otherwise, F9).
 const POSTS = 'src/content/posts';
