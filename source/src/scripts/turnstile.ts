@@ -83,6 +83,15 @@ export function createTurnstile(
   };
   let started: Promise<void> | undefined;
 
+  /** The check timed out (interactive check left unanswered): answer every waiter with ''. */
+  const giveUp = () => {
+    setInteractive(false);
+    current = '';
+    const w = waiters;
+    waiters = [];
+    w.forEach((fn) => fn(''));
+  };
+
   const settle = (t: string) => {
     current = t;
     if (!t) return;
@@ -102,7 +111,12 @@ export function createTurnstile(
             language: 'vi',
             'refresh-expired': 'auto',
             callback: (t: string) => settle(t),
-            'expired-callback': () => settle(''),
+            'expired-callback': () => {
+              setInteractive(false);
+              settle('');
+            },
+            // Interactive check not answered in time: stop waiting so the form shows the F5 error.
+            'timeout-callback': giveUp,
             'error-callback': () => settle(''),
             'before-interactive-callback': () => setInteractive(true),
             'after-interactive-callback': () => setInteractive(false),
