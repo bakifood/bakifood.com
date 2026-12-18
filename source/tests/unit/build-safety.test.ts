@@ -36,6 +36,27 @@ describe('Markdown pipeline (astro.config.mjs)', () => {
     expect(html).not.toMatch(/onerror|onclick|<script|<iframe|<img/i);
   });
 
+  it('shows text saved by the CMS rich text editor as plain text (review N5)', async () => {
+    // Exactly what Sveltia CMS 5.7.1 saved when "100% tự nhiên*", "#1 bán chạy",
+    // "<script>alert(1)</script>" and "**đậm lẻ" were typed into the editor.
+    const html = await renderMd(
+      [
+        '100% tự nhiên\\*',
+        '',
+        '#1 bán chạy',
+        '',
+        '\\<script>alert(1)\\</script>',
+        '',
+        '\\*\\*đậm lẻ',
+      ].join('\n'),
+    );
+    expect(html).toContain('<p>100% tự nhiên*</p>');
+    expect(html).toContain('<p>#1 bán chạy</p>');
+    expect(html).toContain('<p>&#x3C;script>alert(1)&#x3C;/script></p>');
+    expect(html).toContain('<p>**đậm lẻ</p>');
+    expect(html).not.toMatch(/<script|<h1|<strong|<em/i);
+  });
+
   it('removes javascript: links and keeps safe ones', async () => {
     const html = await renderMd(
       '[a](javascript:alert(1)) [b](https://bakifood.com/) [c](tel:0777333868)',
