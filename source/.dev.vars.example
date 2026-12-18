@@ -1,0 +1,9 @@
+# Copy to .dev.vars for `pnpm wrangler dev` (local only, never commit .dev.vars).
+# ENV=development: missing keys are skipped; without RESEND_API_KEY the API answers a fake 200.
+ENV=development
+ALLOWED_ORIGINS=http://localhost:8787,http://127.0.0.1:8787
+ALLOWED_HOSTNAMES=localhost
+# Optional (leave empty in dev mode). Turnstile test secret: 1x0000000000000000000000000000000AA
+RESEND_API_KEY=
+TURNSTILE_SECRET_KEY=
+IP_HASH_SALT=
