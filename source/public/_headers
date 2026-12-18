@@ -1,6 +1,10 @@
-# Security headers for static assets (02-ky-thuat.md 12). HSTS only after 2 weeks of stable production.
+# Security headers for static assets (02-ky-thuat.md 12).
+# HSTS (review N3) starts at 1 day. TODO(2 weeks after launch, all OK): max-age=31536000.
+# No includeSubDomains yet: add it in that same step, after checking every DNS name of bakifood.com
+# answers on HTTPS (www and cms are Workers; mail is DNS only).
 # CSP starts as Report-Only (first release, no staging round yet); switch to enforcing once the console is clean.
 /*
+  Strict-Transport-Security: max-age=86400
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY

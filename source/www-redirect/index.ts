@@ -11,6 +11,8 @@ export function redirectToApex(request: Request): Response {
     headers: {
       Location: CANONICAL_ORIGIN + url.pathname + url.search,
       'Cache-Control': 'public, max-age=86400',
+      // Review N3. TODO(2 weeks after launch): max-age=31536000, same as public/_headers.
+      'Strict-Transport-Security': 'max-age=86400',
     },
   });
 }

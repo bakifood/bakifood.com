@@ -23,6 +23,7 @@ describe('www redirect Worker', () => {
     const res = await go(from);
     expect(res.status).toBe(301);
     expect(res.headers.get('Location')).toBe(to);
+    expect(res.headers.get('Strict-Transport-Security')).toBe('max-age=86400');
   });
 
   it('HEAD and POST also go to the apex', async () => {
