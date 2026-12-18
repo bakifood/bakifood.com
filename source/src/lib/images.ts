@@ -10,3 +10,14 @@ export function productImage(file: string): ImageMetadata {
   if (!mod) throw new Error(`Image not found in src/assets/products: ${file}`);
   return mod.default;
 }
+
+const partnerImages = import.meta.glob<{ default: ImageMetadata }>('../assets/partners/*.png', {
+  eager: true,
+});
+
+/** Partner logo by file name (src/data/partners.json). Throws at build if missing. */
+export function partnerImage(file: string): ImageMetadata {
+  const mod = partnerImages[`../assets/partners/${file}`];
+  if (!mod) throw new Error(`Image not found in src/assets/partners: ${file}`);
+  return mod.default;
+}
