@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { productImage } from '../lib/images';
+import { site } from '../lib/site';
 
 const img = productImage('keo-nougat-viet-quat-kem-sua-baki-foods-1.jpg');
 const services = [
@@ -20,7 +21,7 @@ const services = [
   {
     icon: 'leaf',
     title: 'Nghiên cứu công thức',
-    text: 'Phát triển hương vị, giảm đường, nguyên liệu tự nhiên.',
+    text: 'Phát triển hương vị, giảm đường, chọn lọc nguyên liệu.',
   },
   {
     icon: 'shield',
@@ -32,7 +33,7 @@ const services = [
 
 <BaseLayout
   title="Gia công & Sản xuất"
-  description="Baki Food nhận gia công bánh Trung Thu, bánh kẹo Tết, bánh healthy và quà tặng doanh nghiệp theo công thức riêng, đạt HACCP, GMP, ISO 22000."
+  description="Baki Food nhận gia công bánh Trung Thu, bánh kẹo Tết, bánh healthy và quà tặng doanh nghiệp theo công thức riêng, quy trình theo ISO 22000 và HACCP."
 >
   <section class="section b2b" aria-labelledby="gc-title">
     <div class="container">
@@ -51,6 +52,9 @@ const services = [
           <p>
             Gia công bánh Trung Thu, bánh kẹo Tết, bánh healthy, hạt và quà doanh nghiệp theo công
             thức riêng. Thiết kế bao bì, hỗ trợ xây dựng thương hiệu, linh hoạt quy mô đặt hàng.
+          </p>
+          <p>
+            <b>Nhà xưởng:</b> {site.factoryAddress}
           </p>
           <div class="hero-cta">
             <a class="btn btn--primary btn--lg" href="#form-tu-van">
@@ -96,11 +100,11 @@ const services = [
         </div>
         <div class="stat reveal">
           <b>ISO 22000</b>
-          <span>HACCP · GMP</span>
+          <span>HACCP</span>
         </div>
         <div class="stat reveal">
-          <b>100%</b>
-          <span>Nguyên liệu tự nhiên</span>
+          <b>2018</b>
+          <span>Năm thành lập</span>
         </div>
       </div>
       <ol class="steps">
@@ -117,7 +121,7 @@ const services = [
         <li class="step reveal">
           <span class="num">3</span>
           <h3>Sản xuất &amp; đóng gói</h3>
-          <p>Theo HACCP, GMP, ISO 22000; túi zip, hộp giấy hay bao bì thiết kế riêng.</p>
+          <p>Theo ISO 22000 và HACCP; túi zip, hộp giấy hay bao bì thiết kế riêng.</p>
         </li>
         <li class="step reveal">
           <span class="num">4</span>
@@ -139,7 +143,7 @@ const services = [
           việc.
         </p>
       </div>
-      <ContactForm need="hop-tac-gia-cong" />
+      <ContactForm id="form-tu-van" need="hop-tac-gia-cong" />
     </div>
   </section>
 </BaseLayout>

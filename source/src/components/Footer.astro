@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import logoSloganWhite from '../assets/brand/logo-main-white.svg';
+import logoSlogan from '../assets/brand/logo-main.svg';
 import categories from '../data/categories.json';
 import { LINKS, POLICY_LINKS, site } from '../lib/site';
 
@@ -13,10 +13,10 @@ const year = new Date().getFullYear();
     <div>
       <img
         class="footer-logo"
-        src={logoSloganWhite.src}
+        src={logoSlogan.src}
         alt={`Baki Food — ${site.slogan}`}
-        width={logoSloganWhite.width}
-        height={logoSloganWhite.height}
+        width={logoSlogan.width}
+        height={logoSlogan.height}
         loading="lazy"
       />
       <p>
@@ -67,7 +67,8 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="footer-h">Liên hệ</h2>
       <ul>
-        <li>{site.address}</li>
+        <li>Văn phòng: {site.address}</li>
+        <li>Nhà xưởng: {site.factoryAddress}</li>
         <li>
           <a href={LINKS.tel} data-track="click_call" data-location="footer">
             Hotline: {LINKS.hotline}

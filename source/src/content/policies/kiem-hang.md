@@ -1,7 +1,7 @@
 ---
 title: Chính sách kiểm hàng
 order: 3
-updated: 2026-12-02
+updated: 2026-12-18
 sourceUrl: https://bakifood.vn/chinh-sach-kiem-hang/
 changes:
   - type: bỏ
@@ -13,9 +13,13 @@ changes:
     before: 0777 333 888
     after: 0777.333.868
     reason: Sửa số hotline sai (F8, Q9).
+  - type: sửa
+    before: dịch vụ giao hàng tốt nhất
+    after: dịch vụ giao hàng chu đáo
+    reason: Bỏ từ ngữ tuyệt đối không có căn cứ (soát quảng cáo B6).
 ---
 
--   Bakifood luôn hướng tới việc cung cấp dịch vụ giao hàng tốt nhất cho tất cả các đơn hàng của bạn.
+-   Bakifood luôn hướng tới việc cung cấp dịch vụ giao hàng chu đáo cho tất cả các đơn hàng của bạn.
 -   Bakifood có hỗ trợ đồng kiểm khi nhận hàng. Quý khách có thể kiểm tra sản phẩm trước khi thanh toán. Ngoài ra, Bakifood vẫn áp dụng chính sách đổi trả trong vòng 07 ngày theo quy định.
 -   Trường hợp Quý Khách từ chối nhận hàng, Bakifood sẽ thu thêm chi phí hoàn hàng, tương đương với phí ship của đơn hàng Quý khách đã đặt.
 
