@@ -40,14 +40,55 @@ export const BANNED: [RegExp, string][] = [
   [W('độc hại'), '"không ... độc hại" implies other additives'],
   [W('(bổ máu|dưỡng huyết|đẹp da|giảm cân|tích mỡ|đường huyết|tim mạch|trí não)'), 'health effect'],
   [W('(mẹ bầu|người ăn kiêng|tốt cho sức kh(ỏe|oẻ))'), 'health effect / sensitive audience'],
+  // Hotfix content-legal (18/12/2026, CEO: "remove anything at risk"): health/lifestyle framing and
+  // nutrient-content claims the company has no lab basis for. Ordinary food may not imply health effects.
+  [W('healthy'), '"healthy": health framing'],
+  [W('lành (mạnh|thật)'), '"lành mạnh": health framing'],
+  [W('eat[\\s-]*clean'), '"eat clean": diet framing'],
+  [W('ăn kiêng'), '"ăn kiêng": diet framing'],
+  [W('(tập luyện|thể thao)'), 'sports/fitness audience'],
+  [W('sức kh(ỏe|oẻ)'), '"sức khỏe" in advertising copy'],
+  [W('(chất xơ|omega|vitamin|canxi|khoáng chất|dưỡng chất|protein)'), 'nutrient claim'],
+  [W('(ít|giảm) đường'), '"ít đường": nutrient-content claim (use "ít ngọt" for taste)'],
+  [W('không (sử dụng |dùng |có |chứa )?chất bảo quản'), '"không chất bảo quản": unverified claim'],
+  [W('tạo ngọt nhân tạo'), '"không chất tạo ngọt nhân tạo": unverified claim'],
+  [W('tinh luyện'), '"đường tinh luyện": unverified claim'],
+  [
+    /(?<![\p{L}\p{N}])(?<!giá trị )dinh dưỡng(?![\p{L}\p{N}])/iu,
+    '"dinh dưỡng" outside the nutrition table',
+  ],
+  [W('bổ sung'), '"bổ sung": supplement framing'],
+  [W('(tự nhiên|thiên nhiên)'), '"tự nhiên": unverified natural claim'],
+  [
+    /2018[\s\S]{0,120}năm thành lập|năm thành lập[\s\S]{0,120}2018|thành lập (từ |vào |năm )*2018/iu,
+    '2018 is the start-up year; the company was founded in 2020',
+  ],
 ];
+
+/**
+ * Intentional exceptions, removed before matching:
+ * - the registered legal name "Công ty Cổ phần Thực phẩm Sức khỏe Baker Baking Food" (site.json
+ *   legalName, policy pages) cannot be changed by copywriting;
+ * - URLs (lab-report PDF links) and lowercase kebab-case tokens with 3+ parts: slugs, oldSlugs,
+ *   category slugs and image file names keep old words like "healthy" so links and 301s do not
+ *   break. Short tokens such as "omega-3" are still checked.
+ * "Giá trị dinh dưỡng trong 100g" (mandatory label data) is allowed by the lookbehind above.
+ */
+export function stripExceptions(text: string): string {
+  return text
+    .replace(/thực phẩm sức kh(ỏe|oẻ) baker baking/giu, ' ')
+    .replace(/https?:\/\/[^\s)"'<>]+/gu, ' ')
+    .replace(/(?<![\p{L}\p{N}])[a-z0-9]+(?:-[a-z0-9]+){2,}(?![\p{L}\p{N}])/gu, ' ');
+}
 
 /** User-facing text only: drop <style> blocks, style="" attributes and CSS-like `n%` in class lists. */
 export function visibleText(src: string): string {
-  return src
-    .normalize('NFC')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/\sstyle=(?:"[^"]*"|'[^']*'|\{[^}]*\})/gi, ' ');
+  return stripExceptions(
+    src
+      .normalize('NFC')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/\sstyle=(?:"[^"]*"|'[^']*'|\{[^}]*\})/gi, ' '),
+  );
 }
 
 export function findClaims(src: string): string[] {
@@ -64,6 +105,54 @@ describe('claims matcher', () => {
     expect(findClaims('<div style="width: 100%">x</div>')).toEqual([]);
     expect(findClaims('<style>.a { width: 100%; }</style><p>Ít ngọt</p>')).toEqual([]);
     expect(findClaims('thống nhất, đồng nhất, số 10, 100g, Dáng thon')).toEqual([]);
+  });
+
+  it('catches health and nutrient claims', () => {
+    for (const s of [
+      'Bánh quy & kẹo healthy',
+      'Bánh Healthy Biscotti',
+      'lối sống lành mạnh',
+      'thực đơn Eat Clean',
+      'người theo chế độ ăn kiêng',
+      'giàu chất xơ',
+      'chất béo Omega-3',
+      'omega-3',
+      'có canxi và vitamin E',
+      'Bánh trung thu ít đường',
+      'không chất bảo quản',
+      'không chất tạo ngọt nhân tạo',
+      'không sử dụng đường tinh luyện hóa học',
+      'hạt dinh dưỡng',
+      'bữa ăn nhẹ dinh dưỡng',
+      'Sức khỏe bắt nguồn từ thực phẩm',
+      'lời chúc sức khoẻ',
+      'người tập luyện thể thao',
+      'Vị ngọt thanh từ thiên nhiên',
+      'Thành Phần Tự Nhiên',
+      '<b>2018</b>\n<span>Năm thành lập</span>',
+      'thành lập năm 2018',
+    ]) {
+      expect(findClaims(s), s).not.toEqual([]);
+    }
+  });
+
+  it('allows intentional exceptions', () => {
+    for (const s of [
+      'Công ty Cổ phần Thực phẩm Sức khỏe Baker Baking Food',
+      'Công Ty Cổ phần thực phẩm sức khỏe Baker Baking Food cam kết',
+      '**Giá trị dinh dưỡng trong 100g:**',
+      'categories:\n  - banh-quy-keo-healthy',
+      '  - src: ../../assets/products/banh-healthy-biscotti-mix-vi-eat-clean-1.jpg',
+      '"slug": "banh-quy-keo-healthy"',
+      "  'banh-quy-keo-healthy',",
+      '[Phiếu kiểm nghiệm](https://bakifood.vn/wp-content/uploads/2026/05/KN-Healthy-Biscotti.pdf)',
+      'chất bảo quản (INS 200, INS 266)',
+      '<b>2018</b><span>Năm khởi nghiệp</span>',
+      'thành lập năm 2020',
+      'Bánh quy & kẹo ít ngọt',
+    ]) {
+      expect(findClaims(s), s).toEqual([]);
+    }
   });
 });
 
