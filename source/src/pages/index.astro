@@ -1,0 +1,487 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import categories from '../data/categories.json';
+import banners from '../data/banners.json';
+import { LINKS, site } from '../lib/site';
+import { inCategory, publishedSorted } from '../lib/products';
+import { productImage } from '../lib/images';
+
+const all = publishedSorted(await getCollection('products'));
+const featured = all.filter((p) => p.data.featured).slice(0, 8);
+const seasonal = inCategory(all, banners.seasonal.categorySlug);
+const hero = banners.hero;
+const heroImg = productImage(hero.image);
+const luxImg = productImage(banners.seasonal.image);
+const storyImg = productImage('banh-tao-do-me-den-oc-cho-240g-1.jpg');
+const b2bImg = productImage('keo-nougat-viet-quat-kem-sua-baki-foods-1.jpg');
+
+// Category bento: seasonal collection first (big tile), then the rest.
+const catOrder = [
+  'bst-set-qua-tet',
+  'banh-trung-thu',
+  'banh-quy-keo-healthy',
+  'san-pham-banh-keo-tet',
+];
+const SEASONAL_CATS = new Set(['bst-set-qua-tet', 'banh-trung-thu', 'san-pham-banh-keo-tet']);
+const cats = catOrder
+  .map((slug) => categories.find((c) => c.slug === slug))
+  .filter((c): c is (typeof categories)[number] => !!c)
+  .map((c) => {
+    const items = inCategory(all, c.slug);
+    return { ...c, count: items.length, cover: items[0]?.data.images[0] };
+  })
+  .filter((c) => c.count > 0);
+---
+
+<BaseLayout
+  title={`Baki Food — Quà tặng sức khỏe | ${site.slogan}`}
+  description="Baki Food: set quà Tết Đại Việt Khai Xuân 2027, bánh Trung Thu ít đường, bánh kẹo healthy từ nguyên liệu tự nhiên và gia công quà tặng doanh nghiệp."
+  headerOnDark
+>
+  <!-- HERO -->
+  <section class="hero-b" aria-labelledby="hero-title">
+    <div class="hero-b__media">
+      <Picture
+        src={heroImg}
+        alt={hero.imageAlt}
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1600, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="sparkles" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="container">
+      <span class="eyebrow">{hero.eyebrow}</span>
+      <h1 id="hero-title">
+        <span class="line">
+          <span>Ăn ngon -</span>
+        </span>
+        <span class="line">
+          <span>
+            <em>Dáng thon</em> -
+          </span>
+        </span>
+        <span class="line">
+          <span>Sống trọn</span>
+        </span>
+      </h1>
+      <p class="lead">{hero.lead}</p>
+      <div class="hero-cta">
+        <a class="btn btn--primary btn--lg" href={hero.ctaPrimary.href}>
+          {hero.ctaPrimary.label} <Icon name="arrow" />
+        </a>
+        <a
+          class="btn btn--outline btn--lg"
+          href={LINKS.zalo}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="click_zalo"
+          data-location="header"
+        >
+          {hero.ctaSecondary.label}
+        </a>
+      </div>
+      <div class="countdown" data-tet-date={hero.countdown.date} hidden>
+        <b data-tet-days></b>
+        {hero.countdown.label}
+      </div>
+    </div>
+    <span class="scroll-hint" aria-hidden="true"></span>
+  </section>
+
+  <div class="ribbon" aria-label="Cam kết của Baki">
+    <div class="marquee">
+      <div class="marquee__track">
+        {banners.ribbon.map((r) => (
+          <span>{r}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- SEASONAL (Tết) -->
+  <section class="section lux" id="bst-tet" aria-labelledby="tet-title">
+    <div class="container lux__grid">
+      <div class="lux__media reveal reveal--zoom">
+        <span class="frame" aria-hidden="true"></span>
+        <div class="pic">
+          <Picture
+            src={luxImg}
+            alt={banners.seasonal.imageAlt}
+            formats={['webp']}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 960px) 88vw, 45vw"
+            data-parallax-y
+          />
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow reveal">{banners.seasonal.eyebrow}</span>
+        <h2 id="tet-title" class="reveal">
+          {banners.seasonal.title} <em>{banners.seasonal.titleEm}</em> {banners.seasonal.titleAfter}
+        </h2>
+        <ul class="perks" data-stagger>
+          {banners.seasonal.perks.map((p) => (
+            <li class="reveal">
+              <Icon name="check" />
+              {p}
+            </li>
+          ))}
+        </ul>
+        <div class="carousel reveal">
+          <div
+            class="carousel__track"
+            tabindex="0"
+            aria-label="Danh sách set quà Tết, kéo ngang để xem thêm"
+          >
+            {seasonal.map((p) => (
+              <ProductCard product={p} sizes="(max-width: 640px) 72vw, 260px" />
+            ))}
+          </div>
+          <div class="carousel__footer">
+            <div class="carousel__bar">
+              <i></i>
+            </div>
+            <div class="carousel__nav">
+              <button type="button" data-dir="-1" aria-label="Xem set trước">
+                <Icon name="arrow-l" />
+              </button>
+              <button type="button" data-dir="1" aria-label="Xem set tiếp">
+                <Icon name="arrow" />
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="season__actions reveal">
+          <a
+            class="btn btn--primary btn--lg"
+            href={LINKS.zalo}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="click_zalo"
+            data-location="header"
+          >
+            {banners.seasonal.ctaLabel}
+          </a>
+          <a class="btn btn--outline btn--lg" href="#lien-he">
+            Quà tặng doanh nghiệp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" aria-labelledby="cat-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="ornament reveal">Bộ sưu tập</span>
+        <h2 id="cat-title" class="reveal">
+          Mỗi món là một <span class="hl">lời chúc sức khỏe</span>
+        </h2>
+      </div>
+      <div class="bento" data-stagger>
+        {cats.map((c, i) => (
+          <a class="cat-card reveal reveal--zoom" href={`/danh-muc/${c.slug}/`}>
+            {SEASONAL_CATS.has(c.slug) && <span class="tag-season">Theo mùa</span>}
+            {c.cover && (
+              <Picture
+                src={c.cover.src}
+                alt=""
+                formats={['webp']}
+                widths={i === 0 ? [640, 960, 1280] : [360, 540, 720]}
+                sizes={i === 0 ? '(max-width: 960px) 100vw, 50vw' : '(max-width: 960px) 50vw, 25vw'}
+              />
+            )}
+            <span class="go">
+              <Icon name="arrow" />
+            </span>
+            <h3>{c.name}</h3>
+            <p class="count">{c.count} sản phẩm</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="section section--soft" aria-labelledby="feat-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">Được yêu thích</span>
+          <h2 id="feat-title" class="reveal">
+            Sản phẩm <span class="hl">nổi bật</span>
+          </h2>
+        </div>
+        <a class="link-arrow reveal" href="/san-pham/">
+          Xem tất cả sản phẩm <Icon name="arrow" />
+        </a>
+      </div>
+      <div class="grid-products" data-stagger>
+        {featured.map((p) => (
+          <ProductCard product={p} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY + PROMISES -->
+  <section class="section" id="gioi-thieu" aria-labelledby="story-title">
+    <div class="container story">
+      <figure class="clip-reveal">
+        <Picture
+          src={storyImg}
+          alt="Bánh Táo Đỏ Mè Đen Óc Chó Baki"
+          formats={['webp']}
+          widths={[480, 720, 960]}
+          sizes="(max-width: 960px) 100vw, 50vw"
+        />
+        <span class="badge-round">
+          <span>Từ 2020</span>
+        </span>
+      </figure>
+      <div>
+        <span class="eyebrow reveal">Câu chuyện Baki</span>
+        <h2 id="story-title" class="reveal">
+          Sức khỏe bắt nguồn từ <span class="hl">thực phẩm</span>
+        </h2>
+        <p class="lead reveal">
+          Baki ra đời để mang đến những món healthy food giúp bạn sống lành mạnh mà vẫn giữ trọn
+          hương vị thơm ngon và sự tiện lợi.
+        </p>
+        <p class="reveal">
+          Mỗi sản phẩm được chế biến từ nguyên liệu tự nhiên. Quy trình khép kín, tuân thủ ISO và
+          HACCP từ chọn nguyên liệu, chế biến, kiểm soát vệ sinh đến đóng gói — để mỗi món quà đến
+          tay bạn đều an toàn, ổn định và đồng nhất.
+        </p>
+        <div class="num-list" data-stagger>
+          <div class="reveal">
+            <b data-count="100" data-prefix="+">
+              +100
+            </b>
+            <span>Đối tác lâu năm</span>
+          </div>
+          <div class="reveal">
+            <b data-count="200" data-prefix="+">
+              +200
+            </b>
+            <span>Loại bánh kẹo đã sản xuất</span>
+          </div>
+          <div class="reveal">
+            <b>100%</b>
+            <span>Nguyên liệu tự nhiên</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container mt-section">
+      <div class="promises" data-stagger>
+        <div class="promise reveal">
+          <i>
+            <Icon name="shield" />
+          </i>
+          <h3>Đảm bảo chất lượng</h3>
+          <p>Kiểm định nghiêm ngặt, nguồn gốc xuất xứ rõ ràng, an toàn cho sức khỏe.</p>
+        </div>
+        <div class="promise reveal">
+          <i>
+            <Icon name="truck" />
+          </i>
+          <h3>Vận chuyển toàn quốc</h3>
+          <p>Giao nhanh, đúng hẹn, nguyên vẹn khi đến tay khách hàng.</p>
+        </div>
+        <div class="promise reveal">
+          <i>
+            <Icon name="refresh" />
+          </i>
+          <h3>Đổi trả rõ ràng</h3>
+          <p>
+            Đổi trả trong 07 ngày theo{' '}
+            <a href="/chinh-sach/doi-tra-hoan-tien/">chính sách đổi trả</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B -->
+  <section class="section b2b" id="gia-cong" aria-labelledby="b2b-title">
+    <div class="container">
+      <div class="b2b__top">
+        <div class="b2b__media clip-reveal">
+          <Picture
+            src={b2bImg}
+            alt="Kẹo nougat Baki sản xuất theo yêu cầu"
+            formats={['webp']}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 960px) 100vw, 50vw"
+            class="parallax-img"
+            data-parallax-y
+          />
+        </div>
+        <div>
+          <span class="eyebrow reveal">Gia công &amp; Sản xuất · OEM/ODM</span>
+          <h2 id="b2b-title" class="reveal">
+            Quà tặng doanh nghiệp mang <em>dấu ấn riêng</em>
+          </h2>
+          <p class="reveal">
+            Gia công bánh Trung Thu, bánh kẹo Tết, bánh healthy, hạt và quà doanh nghiệp theo công
+            thức riêng. Thiết kế bao bì, hỗ trợ xây dựng thương hiệu, linh hoạt quy mô đặt hàng.
+          </p>
+          <div class="hero-cta reveal">
+            <a class="btn btn--primary btn--lg" href="/gia-cong-san-xuat/#form-tu-van">
+              Nhận tư vấn gia công
+            </a>
+            <a class="btn btn--ghost-light btn--lg" href="/gia-cong-san-xuat/">
+              Xem năng lực sản xuất
+            </a>
+          </div>
+        </div>
+      </div>
+      <ol class="steps mt-section">
+        <li class="step reveal">
+          <span class="num">1</span>
+          <h3>Tư vấn yêu cầu</h3>
+          <p>Công thức, hương vị, bao bì, số lượng — giải pháp hợp thị trường và ngân sách.</p>
+        </li>
+        <li class="step reveal">
+          <span class="num">2</span>
+          <h3>Nhận mẫu thử</h3>
+          <p>Gửi mẫu, điều chỉnh kết cấu, hương vị đến khi đạt chuẩn mong muốn.</p>
+        </li>
+        <li class="step reveal">
+          <span class="num">3</span>
+          <h3>Sản xuất &amp; đóng gói</h3>
+          <p>Theo HACCP, GMP, ISO 22000; túi zip, hộp giấy hay bao bì thiết kế riêng.</p>
+        </li>
+        <li class="step reveal">
+          <span class="num">4</span>
+          <h3>Giao hàng &amp; hỗ trợ</h3>
+          <p>Đúng tiến độ, đồng hành về bảo quản, phân phối lâu dài.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="section section--soft partners certs" aria-labelledby="trust-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="ornament reveal">Uy tín</span>
+        <h2 id="trust-title" class="reveal">
+          Được tin tưởng bởi <span class="hl">100+ đối tác</span>
+        </h2>
+      </div>
+    </div>
+    <div class="marquee">
+      <div class="marquee__track">
+        <div class="cert">
+          <i>ISO</i>
+          <div>
+            <b>ISO 22000:2018</b>
+            <span>Quản lý an toàn thực phẩm</span>
+          </div>
+        </div>
+        <div class="cert">
+          <i>HACCP</i>
+          <div>
+            <b>HACCP</b>
+            <span>Phân tích mối nguy, điểm kiểm soát</span>
+          </div>
+        </div>
+        <div class="cert">
+          <i>GMP</i>
+          <div>
+            <b>GMP</b>
+            <span>Thực hành sản xuất tốt</span>
+          </div>
+        </div>
+        <div class="cert">
+          <i>100%</i>
+          <div>
+            <b>Nguyên liệu tự nhiên</b>
+            <span>Chọn lọc kỹ lưỡng</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="lien-he" aria-labelledby="contact-title">
+    <div class="container contact">
+      <div>
+        <span class="eyebrow reveal">Liên hệ - Hợp tác</span>
+        <h2 id="contact-title" class="reveal">
+          Cần báo giá quà Tết cho <span class="hl">doanh nghiệp</span>?
+        </h2>
+        <p class="lead reveal">
+          Gửi số lượng và ngân sách, Baki gợi ý set quà phù hợp trong giờ làm việc.
+        </p>
+        <div class="channels" data-stagger>
+          <a
+            class="channel reveal"
+            href={LINKS.zalo}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="click_zalo"
+            data-location="contact"
+          >
+            <i class="channel__i--zalo">Zalo</i>
+            <div>
+              <b>Chat Zalo OA</b>
+              <span>{LINKS.zaloDisplay} · Báo giá, đặt hàng</span>
+            </div>
+            <Icon name="arrow" class="arrow" />
+          </a>
+          <a
+            class="channel reveal"
+            href={LINKS.tel}
+            data-track="click_call"
+            data-location="contact"
+          >
+            <i class="channel__i--tel">
+              <Icon name="phone" />
+            </i>
+            <div>
+              <b>Hotline {LINKS.hotline}</b>
+              <span>{site.workingHours}</span>
+            </div>
+            <Icon name="arrow" class="arrow" />
+          </a>
+          <a
+            class="channel reveal"
+            href={LINKS.messenger}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="channel__i--fb">
+              <Icon name="fb" />
+            </i>
+            <div>
+              <b>Nhắn Facebook</b>
+              <span>facebook.com/bakifood.vn</span>
+            </div>
+            <Icon name="arrow" class="arrow" />
+          </a>
+        </div>
+      </div>
+      <ContactForm need="qua-tang-doanh-nghiep" />
+    </div>
+  </section>
+</BaseLayout>

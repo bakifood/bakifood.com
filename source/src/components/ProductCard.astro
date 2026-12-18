@@ -1,0 +1,59 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import categories from '../data/categories.json';
+import { LINKS } from '../lib/site';
+import { searchText } from '../lib/products';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+  eager?: boolean;
+  sizes?: string;
+}
+const {
+  product,
+  eager = false,
+  sizes = '(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 300px',
+} = Astro.props;
+const p = product.data;
+const cat = categories.find((c) => c.slug === p.categories[0]);
+const img = p.images[0];
+---
+
+<article class="p-card reveal" data-search={searchText(p.name, p.subtitle ?? '')}>
+  <div class="p-card__media">
+    {p.seasonal && <span class="tag-season">Theo mùa</span>}
+    <Picture
+      src={img.src}
+      alt={img.alt}
+      formats={['webp']}
+      widths={[240, 360, 480, 720]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <div class="p-card__quick">
+      <a
+        class="btn btn--zalo btn--sm btn--block"
+        href={LINKS.zalo}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="click_zalo"
+        data-location="product"
+      >
+        <span class="zalo-badge">Zalo</span>Hỏi giá nhanh
+      </a>
+    </div>
+  </div>
+  <div class="p-card__body">
+    <span class="p-card__cat">{cat?.name}</span>
+    <h3 class="p-card__name">
+      <a href={`/san-pham/${product.id}/`}>{p.name}</a>
+    </h3>
+    {p.spec && <span class="p-card__sub">{p.spec}</span>}
+    <span class="p-card__price">
+      Xem chi tiết <Icon name="arrow" />
+    </span>
+  </div>
+</article>

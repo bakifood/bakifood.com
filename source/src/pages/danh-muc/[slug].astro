@@ -1,0 +1,60 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductList from '../../components/ProductList.astro';
+import categories from '../../data/categories.json';
+import { inCategory, publishedSorted } from '../../lib/products';
+
+export const getStaticPaths = (async () => {
+  const all = publishedSorted(await getCollection('products'));
+  return categories
+    .filter((c) => inCategory(all, c.slug).length > 0)
+    .map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
+}) satisfies GetStaticPaths;
+
+const { category } = Astro.props;
+const all = publishedSorted(await getCollection('products'));
+const products = inCategory(all, category.slug);
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://bakifood.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Sản phẩm', item: 'https://bakifood.com/san-pham/' },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: category.name,
+      item: `https://bakifood.com/danh-muc/${category.slug}/`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={category.name}
+  description={
+    category.description ||
+    `${category.name} của Baki Food: ${products.length} sản phẩm. Liên hệ Zalo hoặc hotline để nhận báo giá.`
+  }
+  schema={[breadcrumb]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Trang chủ</a>
+        </li>
+        <li>
+          <a href="/san-pham/">Sản phẩm</a>
+        </li>
+        <li aria-current="page">{category.name}</li>
+      </ol>
+      <h1>{category.name}</h1>
+      {category.description && <p class="lead">{category.description}</p>}
+    </div>
+  </section>
+  <ProductList products={products} all={all} current={category.slug} label={category.name} />
+  <div class="list-end"></div>
+</BaseLayout>

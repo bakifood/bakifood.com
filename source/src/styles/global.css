@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@import './site.css';
+@import './theme-b.css';
+
+/* Tailwind tokens mirror the design system (04-thiet-ke.md 5.1) for utility classes. */
+@theme {
+  --color-brand: #80bd41;
+  --color-leaf-700: #4d7a22;
+  --color-choco: #2b1d14;
+  --color-red: #9e2a2b;
+  --color-gold: #c9a45c;
+  --font-head: 'Playfair Display', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+}

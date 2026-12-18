@@ -1,0 +1,119 @@
+---
+// Listing used by /san-pham/ and /danh-muc/<slug>/: search box, category chips
+// (plain links, work without JS), pre-rendered cards, empty state, B2B band.
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import ProductCard from './ProductCard.astro';
+import categories from '../data/categories.json';
+import iconSvg from '../assets/brand/icon.svg';
+import { LINKS } from '../lib/site';
+
+interface Props {
+  products: CollectionEntry<'products'>[];
+  all: CollectionEntry<'products'>[];
+  current?: string;
+  label: string;
+}
+const { products, all, current, label } = Astro.props;
+const cats = [...categories]
+  .sort((a, b) => a.order - b.order)
+  .map((c) => ({ ...c, count: all.filter((p) => p.data.categories.includes(c.slug)).length }))
+  .filter((c) => c.count > 0);
+---
+
+<div class="toolbar">
+  <div class="container">
+    <div class="search" data-search-box id="tim">
+      <Icon name="search" />
+      <label class="sr-only" for="q">
+        Tìm sản phẩm
+      </label>
+      <input
+        class="input"
+        id="q"
+        type="search"
+        placeholder="Tìm sản phẩm… (gõ không dấu cũng được)"
+        autocomplete="off"
+        maxlength="100"
+      />
+      <button class="icon-btn clear" type="button" aria-label="Xoá từ khoá">
+        <Icon name="x" />
+      </button>
+    </div>
+    <nav class="chips" aria-label="Lọc theo danh mục">
+      <a
+        class="chip-btn"
+        href="/san-pham/"
+        aria-current={!current ? 'page' : undefined}
+        aria-pressed={!current ? 'true' : 'false'}
+      >
+        Tất cả <small>{all.length}</small>
+      </a>
+      {cats.map((c) => (
+        <a
+          class="chip-btn"
+          href={`/danh-muc/${c.slug}/`}
+          aria-current={current === c.slug ? 'page' : undefined}
+          aria-pressed={current === c.slug ? 'true' : 'false'}
+        >
+          {c.name} <small>{c.count}</small>
+        </a>
+      ))}
+    </nav>
+  </div>
+</div>
+
+<div class="container">
+  <p class="result-meta" aria-live="polite">
+    <span>
+      Hiển thị <span data-count-label>{products.length}</span> sản phẩm trong “{label}”
+    </span>
+  </p>
+  <div class="grid-products" data-grid>
+    {products.map((p, i) => (
+      <ProductCard product={p} eager={i < 4} />
+    ))}
+  </div>
+  <div class="state" data-empty hidden>
+    <div class="state__art">
+      <img src={iconSvg.src} alt="" width="52" height="68" />
+    </div>
+    <h2>Không tìm thấy sản phẩm</h2>
+    <p>
+      Không có sản phẩm nào khớp “<span data-query-label></span>”. Anh/chị thử từ khoá khác hoặc hỏi
+      Baki qua Zalo.
+    </p>
+    <div class="actions">
+      <a class="btn btn--outline" href="/san-pham/">
+        Xem tất cả sản phẩm
+      </a>
+      <a
+        class="btn btn--zalo"
+        href={LINKS.zalo}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="click_zalo"
+        data-location="product"
+      >
+        <span class="zalo-badge">Zalo</span>Hỏi Baki qua Zalo
+      </a>
+      <a class="btn btn--primary" href={LINKS.tel} data-track="click_call" data-location="product">
+        <Icon name="phone" />
+        Gọi {LINKS.hotline}
+      </a>
+    </div>
+  </div>
+  <div class="b2b-band reveal">
+    <div>
+      <h2>Đặt số lượng lớn, in logo doanh nghiệp?</h2>
+      <p>Baki nhận làm quà tặng doanh nghiệp và gia công theo yêu cầu.</p>
+    </div>
+    <a class="btn btn--primary btn--lg" href="/gia-cong-san-xuat/#form-tu-van">
+      Nhận tư vấn
+    </a>
+  </div>
+</div>
+
+<script>
+  import '../scripts/search';
+</script>

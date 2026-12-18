@@ -1,0 +1,155 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { productImage } from '../lib/images';
+import { site } from '../lib/site';
+
+const storyImg = productImage('banh-tao-do-me-den-oc-cho-240g-1.jpg');
+const gallery = [
+  ['set-qua-tet-khai-gio-loc-vang-1.jpg', 'Giỏ quà Tết Khai Giỏ Lộc Vàng'],
+  ['banh-trung-thu-hat-sen-tao-do-1.jpg', 'Bánh Trung Thu Hạt Sen Táo Đỏ'],
+  ['keo-nougat-cam-vang-baki-foods-1.jpg', 'Kẹo Nougat Cam Vàng'],
+  ['bo-dau-phong-1.jpg', 'Bơ Đậu Phộng Baki'],
+  ['bagel-chips-bo-toi-baki-foods-1.jpg', 'Bagel Chips Bơ Tỏi'],
+  ['set-qua-tet-khai-hoa-phu-quy-1.jpg', 'Hộp quà Tết Khai Hoa Phú Quý'],
+] as const;
+const galleryItems = await Promise.all(
+  gallery.map(async ([file, alt]) => {
+    const src = productImage(file);
+    const full = await getImage({ src, width: 1600, format: 'webp' });
+    return { src, alt, full: full.src };
+  }),
+);
+---
+
+<BaseLayout
+  title="Giới thiệu"
+  description={`Baki Food (${site.legalName}): bánh kẹo healthy, quà tặng sức khỏe từ nguyên liệu tự nhiên, quy trình ISO, HACCP.`}
+>
+  <section class="page-hero">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Trang chủ</a>
+        </li>
+        <li aria-current="page">Giới thiệu</li>
+      </ol>
+      <h1>Về Baki Food</h1>
+      <p class="lead">Quà tặng sức khỏe · {site.slogan}</p>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="story-title">
+    <div class="container story">
+      <figure class="clip-reveal">
+        <Picture
+          src={storyImg}
+          alt="Bánh Táo Đỏ Mè Đen Óc Chó Baki"
+          formats={['webp']}
+          widths={[480, 720, 960]}
+          sizes="(max-width: 960px) 100vw, 50vw"
+          loading="eager"
+        />
+        <span class="badge-round">
+          <span>Từ 2020</span>
+        </span>
+      </figure>
+      <div>
+        <span class="eyebrow reveal">Câu chuyện Baki</span>
+        <h2 id="story-title" class="reveal">
+          Sức khỏe bắt nguồn từ <span class="hl">thực phẩm</span>
+        </h2>
+        <p class="lead reveal">
+          Baki ra đời để mang đến những món healthy food giúp bạn sống lành mạnh mà vẫn giữ trọn
+          hương vị thơm ngon và sự tiện lợi.
+        </p>
+        <p class="reveal">
+          Mỗi sản phẩm được chế biến từ nguyên liệu tự nhiên. Quy trình khép kín, tuân thủ ISO và
+          HACCP từ chọn nguyên liệu, chế biến, kiểm soát vệ sinh đến đóng gói — để mỗi món quà đến
+          tay bạn đều an toàn, ổn định và đồng nhất.
+        </p>
+        <div class="num-list" data-stagger>
+          <div class="reveal">
+            <b data-count="100" data-prefix="+">
+              +100
+            </b>
+            <span>Đối tác lâu năm</span>
+          </div>
+          <div class="reveal">
+            <b data-count="200" data-prefix="+">
+              +200
+            </b>
+            <span>Loại bánh kẹo đã sản xuất</span>
+          </div>
+          <div class="reveal">
+            <b>100%</b>
+            <span>Nguyên liệu tự nhiên</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--soft" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="ornament reveal">Giá trị cốt lõi</span>
+        <h2 id="values-title" class="reveal">
+          Ngon thật, <span class="hl">lành thật</span>
+        </h2>
+      </div>
+      <div class="values" data-stagger>
+        <div class="promise reveal">
+          <i>
+            <Icon name="leaf" />
+          </i>
+          <h3>Nguyên liệu tự nhiên</h3>
+          <p>Chọn lọc kỹ lưỡng, ít đường, hợp lối sống lành mạnh.</p>
+        </div>
+        <div class="promise reveal">
+          <i>
+            <Icon name="shield" />
+          </i>
+          <h3>Chất lượng ổn định</h3>
+          <p>Quy trình khép kín theo ISO 22000, HACCP, GMP.</p>
+        </div>
+        <div class="promise reveal">
+          <i>
+            <Icon name="gift" />
+          </i>
+          <h3>Quà tặng ý nghĩa</h3>
+          <p>Mỗi món là một lời chúc sức khỏe gửi người thân, đối tác.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="gallery-title">
+          Hình ảnh <span class="hl">sản phẩm</span>
+        </h2>
+      </div>
+      <div class="grid-products" data-stagger>
+        {galleryItems.map(({ src, alt, full }) => (
+          <a class="p-card reveal" href={full} data-lightbox aria-label={`Phóng to: ${alt}`}>
+            <div class="p-card__media">
+              <Picture
+                src={src}
+                alt={alt}
+                formats={['webp']}
+                widths={[360, 540, 720]}
+                sizes="(max-width: 640px) 50vw, 300px"
+              />
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+    <button type="button" aria-label="Đóng">
+      <Icon name="x" />
+    </button>
+    <img alt="" />
+  </div>
+</BaseLayout>

@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { LINKS, site } from '../lib/site';
+
+// Google Maps embed by address (no API key). Loaded lazily, only on this page (02 section 6).
+const mapSrc =
+  site.mapEmbedUrl ||
+  `https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`;
+const mapLink =
+  site.mapLink ||
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
+---
+
+<BaseLayout
+  title="Liên hệ"
+  description={`Liên hệ Baki Food: hotline ${LINKS.hotline}, Zalo ${LINKS.zaloDisplay}, email ${site.email}. ${site.address}.`}
+>
+  <section class="page-hero">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Trang chủ</a>
+        </li>
+        <li aria-current="page">Liên hệ</li>
+      </ol>
+      <h1>Liên hệ Baki Food</h1>
+      <p class="lead">
+        Đặt hàng, nhận báo giá quà Tết hay hợp tác gia công: Baki phản hồi trong giờ làm việc.
+      </p>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="contact-title">
+    <div class="container contact">
+      <div>
+        <h2 id="contact-title" class="sr-only">
+          Kênh liên hệ
+        </h2>
+        <div class="channels" data-stagger>
+          <a
+            class="channel reveal"
+            href={LINKS.zalo}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="click_zalo"
+            data-location="contact"
+          >
+            <i class="channel__i--zalo">Zalo</i>
+            <div>
+              <b>Chat Zalo OA</b>
+              <span>{LINKS.zaloDisplay} · Báo giá, đặt hàng</span>
+            </div>
+            <Icon name="arrow" class="arrow" />
+          </a>
+          <a
+            class="channel reveal"
+            href={LINKS.tel}
+            data-track="click_call"
+            data-location="contact"
+          >
+            <i class="channel__i--tel">
+              <Icon name="phone" />
+            </i>
+            <div>
+              <b>Hotline {LINKS.hotline}</b>
+              <span>{site.workingHours}</span>
+            </div>
+            <Icon name="arrow" class="arrow" />
+          </a>
+          <a class="channel reveal" href={LINKS.mailto}>
+            <i class="channel__i--map">
+              <Icon name="mail" />
+            </i>
+            <div>
+              <b>Email</b>
+              <span>{site.email}</span>
+            </div>
+            <Icon name="arrow" class="arrow" />
+          </a>
+          <a
+            class="channel reveal"
+            href={LINKS.messenger}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="channel__i--fb">
+              <Icon name="fb" />
+            </i>
+            <div>
+              <b>Nhắn Facebook</b>
+              <span>facebook.com/bakifood.vn</span>
+            </div>
+            <Icon name="arrow" class="arrow" />
+          </a>
+          <a class="channel reveal" href={mapLink} target="_blank" rel="noopener noreferrer">
+            <i class="channel__i--map">
+              <Icon name="map" />
+            </i>
+            <div>
+              <b>Địa chỉ</b>
+              <span>{site.address}</span>
+            </div>
+            <Icon name="arrow" class="arrow" />
+          </a>
+        </div>
+        <iframe
+          class="map-embed reveal"
+          src={mapSrc}
+          title={`Bản đồ: ${site.address}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

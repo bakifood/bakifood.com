@@ -1,0 +1,53 @@
+---
+// Desktop: 2 round buttons. Mobile: fixed bottom dock (CEO decision 18/12/2026).
+// On product detail the dock reads "Liên hệ báo giá | Gọi đặt hàng".
+import Icon from './Icon.astro';
+import { LINKS } from '../lib/site';
+
+interface Props {
+  variant?: 'default' | 'product';
+}
+const { variant = 'default' } = Astro.props;
+const loc = variant === 'product' ? 'product' : 'floating';
+---
+
+<div class="fab">
+  <a
+    class="fab-zalo"
+    href={LINKS.zalo}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Đặt qua Zalo ${LINKS.zaloDisplay}`}
+    data-track="click_zalo"
+    data-location="floating"
+  >
+    Zalo<span class="tip">Đặt qua Zalo · {LINKS.zaloDisplay}</span>
+  </a>
+  <a
+    class="fab-call"
+    href={LINKS.tel}
+    aria-label={`Gọi ${LINKS.hotline}`}
+    data-track="click_call"
+    data-location="floating"
+  >
+    <Icon name="phone" />
+    <span class="tip">Gọi {LINKS.hotline}</span>
+  </a>
+</div>
+<div class="dock">
+  <a
+    class="btn btn--zalo"
+    href={LINKS.zalo}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-track="click_zalo"
+    data-location={loc}
+  >
+    <span class="zalo-badge">Zalo</span>
+    {variant === 'product' ? 'Liên hệ báo giá' : 'Chat Zalo'}
+  </a>
+  <a class="btn btn--primary" href={LINKS.tel} data-track="click_call" data-location={loc}>
+    <Icon name="phone" />
+    {variant === 'product' ? 'Gọi đặt hàng' : 'Gọi ngay'}
+  </a>
+</div>

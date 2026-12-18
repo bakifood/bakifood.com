@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import iconSvg from '../assets/brand/icon.svg';
+import { LINKS } from '../lib/site';
+import { publishedSorted } from '../lib/products';
+
+const featured = publishedSorted(await getCollection('products'))
+  .filter((p) => p.data.featured)
+  .slice(0, 4);
+---
+
+<BaseLayout title="Không tìm thấy trang" noindex>
+  <section class="section notfound">
+    <div class="container">
+      <div class="state">
+        <div class="state__art">
+          <img src={iconSvg.src} alt="" width="52" height="68" />
+        </div>
+        <h1>Không tìm thấy trang</h1>
+        <p>Trang anh/chị tìm không còn hoặc đã đổi địa chỉ. Mời xem sản phẩm hoặc liên hệ Baki.</p>
+        <form class="search" action="/san-pham/" method="get" role="search">
+          <Icon name="search" />
+          <label class="sr-only" for="q404">
+            Tìm sản phẩm
+          </label>
+          <input
+            class="input"
+            id="q404"
+            name="q"
+            type="search"
+            placeholder="Tìm sản phẩm…"
+            maxlength="100"
+          />
+        </form>
+        <div class="actions">
+          <a class="btn btn--primary" href="/">
+            Về trang chủ
+          </a>
+          <a class="btn btn--outline" href="/san-pham/">
+            Xem sản phẩm
+          </a>
+          <a
+            class="btn btn--zalo"
+            href={LINKS.zalo}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="click_zalo"
+            data-location="404"
+          >
+            <span class="zalo-badge">Zalo</span>Nhắn Zalo
+          </a>
+          <a class="btn btn--outline" href={LINKS.tel} data-track="click_call" data-location="404">
+            <Icon name="phone" />
+            Gọi {LINKS.hotline}
+          </a>
+        </div>
+      </div>
+      <div class="grid-products mt-section">
+        {featured.map((p) => (
+          <ProductCard product={p} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,112 @@
+---
+import Icon from './Icon.astro';
+import logoGreen from '../assets/brand/logo-non-slogan.svg';
+import logoWhite from '../assets/brand/logo-non-slogan-white.svg';
+import categories from '../data/categories.json';
+import { LINKS, NAV } from '../lib/site';
+
+interface Props {
+  onDark?: boolean;
+}
+const { onDark = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href);
+const cats = [...categories].sort((a, b) => a.order - b.order);
+---
+
+<header class:list={['site-header', { 'site-header--on-dark': onDark }]}>
+  <div class="container">
+    <a class="logo" href="/" aria-label="Baki Food — Trang chủ">
+      <img
+        class="logo-dark"
+        src={logoGreen.src}
+        alt="Baki Food"
+        width={logoGreen.width}
+        height={logoGreen.height}
+      />
+      {onDark && (
+        <img
+          class="logo-light"
+          src={logoWhite.src}
+          alt="Baki Food"
+          width={logoWhite.width}
+          height={logoWhite.height}
+        />
+      )}
+    </a>
+    <nav class="nav" aria-label="Menu chính">
+      {NAV.map((n) => (
+        <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>
+          {n.label}
+        </a>
+      ))}
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="/san-pham/#tim" aria-label="Tìm sản phẩm">
+        <Icon name="search" />
+      </a>
+      <a
+        class="btn btn--primary btn--sm"
+        href={LINKS.zalo}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="click_zalo"
+        data-location="header"
+      >
+        Liên hệ đặt hàng
+      </a>
+      <button
+        class="icon-btn menu-btn"
+        type="button"
+        aria-label="Mở menu"
+        aria-expanded="false"
+        aria-controls="drawer"
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="drawer__scrim" data-close-menu></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer__top">
+      <img src={logoGreen.src} alt="Baki Food" width={logoGreen.width} height={logoGreen.height} />
+      <button class="icon-btn" type="button" data-close-menu aria-label="Đóng menu">
+        <Icon name="x" />
+      </button>
+    </div>
+    <nav aria-label="Menu điện thoại">
+      <a href="/">Trang chủ</a>
+      <a href="/san-pham/">
+        Sản phẩm <Icon name="arrow" />
+      </a>
+      <div class="sub">
+        {cats.map((c) => (
+          <a href={`/danh-muc/${c.slug}/`}>{c.name}</a>
+        ))}
+      </div>
+      <a href="/gia-cong-san-xuat/">Gia công &amp; Sản xuất</a>
+      <a href="/gioi-thieu/">Giới thiệu</a>
+      <a href="/lien-he/">Liên hệ</a>
+    </nav>
+    <div class="drawer__cta">
+      <a
+        class="btn btn--zalo"
+        href={LINKS.zalo}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="click_zalo"
+        data-location="header"
+      >
+        <span class="zalo-badge">Zalo</span>Chat Zalo đặt hàng
+      </a>
+      <a class="btn btn--outline" href={LINKS.tel} data-track="click_call" data-location="header">
+        <Icon name="phone" />
+        Gọi {LINKS.hotline}
+      </a>
+    </div>
+  </div>
+</div>

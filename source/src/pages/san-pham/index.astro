@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductList from '../../components/ProductList.astro';
+import { publishedSorted } from '../../lib/products';
+
+const all = publishedSorted(await getCollection('products'));
+---
+
+<BaseLayout
+  title="Tất cả sản phẩm"
+  description="Bánh kẹo healthy, set quà Tết, bánh Trung Thu, hạt dinh dưỡng và trà của Baki Food. Liên hệ Zalo hoặc hotline để nhận báo giá."
+>
+  <section class="page-hero">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Trang chủ</a>
+        </li>
+        <li aria-current="page">Sản phẩm</li>
+      </ol>
+      <h1>Tất cả sản phẩm</h1>
+      <p class="lead">Quà tặng sức khỏe từ nguyên liệu tự nhiên. Giá: liên hệ để nhận báo giá.</p>
+    </div>
+  </section>
+  <ProductList products={all} all={all} label="Tất cả sản phẩm" />
+  <div class="list-end"></div>
+</BaseLayout>

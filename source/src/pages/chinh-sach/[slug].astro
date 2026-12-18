@@ -1,0 +1,53 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { POLICY_LINKS } from '../../lib/site';
+import { excerpt } from '../../lib/products';
+
+export const getStaticPaths = (async () => {
+  const policies = await getCollection('policies');
+  return policies.map((p) => ({ params: { slug: p.id }, props: { policy: p } }));
+}) satisfies GetStaticPaths;
+
+const { policy } = Astro.props;
+const { Content } = await render(policy);
+const updated = policy.data.updated.toLocaleDateString('vi-VN', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+});
+---
+
+<BaseLayout title={policy.data.title} description={excerpt(policy.body ?? '') || policy.data.title}>
+  <section class="page-hero">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Trang chủ</a>
+        </li>
+        <li>Chính sách</li>
+        <li aria-current="page">{policy.data.title}</li>
+      </ol>
+      <h1>{policy.data.title}</h1>
+      <p class="lead">Cập nhật: {updated}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container policy-layout">
+      <nav class="policy-nav" aria-label="Các chính sách">
+        {POLICY_LINKS.map((l) => (
+          <a
+            href={`/chinh-sach/${l.slug}/`}
+            aria-current={l.slug === policy.id ? 'page' : undefined}
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,108 @@
+---
+import Icon from './Icon.astro';
+import logoSloganWhite from '../assets/brand/logo-main-white.svg';
+import categories from '../data/categories.json';
+import { LINKS, POLICY_LINKS, site } from '../lib/site';
+
+const cats = [...categories].sort((a, b) => a.order - b.order);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <img
+        class="footer-logo"
+        src={logoSloganWhite.src}
+        alt={`Baki Food — ${site.slogan}`}
+        width={logoSloganWhite.width}
+        height={logoSloganWhite.height}
+        loading="lazy"
+      />
+      <p>
+        <b>{site.legalName.toUpperCase()}</b>
+        <br />
+        MST/ĐKKD: {site.taxId} · cấp lần đầu 15/09/2020
+      </p>
+      <div class="socials">
+        <a href={LINKS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <Icon name="fb" />
+        </a>
+        <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <Icon name="ig" />
+        </a>
+        <a
+          class="zalo-text"
+          href={LINKS.zalo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Zalo"
+          data-track="click_zalo"
+          data-location="footer"
+        >
+          Zalo
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>Sản phẩm</h4>
+      <ul>
+        {cats.map((c) => (
+          <li>
+            <a href={`/danh-muc/${c.slug}/`}>{c.name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h4>Chính sách</h4>
+      <ul>
+        {POLICY_LINKS.map((p) => (
+          <li>
+            <a href={`/chinh-sach/${p.slug}/`}>{p.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h4>Liên hệ</h4>
+      <ul>
+        <li>{site.address}</li>
+        <li>
+          <a href={LINKS.tel} data-track="click_call" data-location="footer">
+            Hotline: {LINKS.hotline}
+          </a>
+        </li>
+        <li>
+          <a
+            href={LINKS.zalo}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="click_zalo"
+            data-location="footer"
+          >
+            Zalo: {LINKS.zaloDisplay}
+          </a>
+        </li>
+        <li>
+          <a href={LINKS.mailto}>{LINKS.email}</a>
+        </li>
+        <li>{site.workingHours}</li>
+      </ul>
+      {site.bctUrl && (
+        <a class="bct" href={site.bctUrl} target="_blank" rel="noopener noreferrer">
+          ĐÃ THÔNG BÁO BỘ CÔNG THƯƠNG
+        </a>
+      )}
+    </div>
+  </div>
+  <div class="footer-word" aria-hidden="true">
+    Sống trọn
+  </div>
+  <div class="container footer-bottom">
+    <span>
+      © {year} Baki Food. {site.slogan}.
+    </span>
+    <span>bakifood.com</span>
+  </div>
+</footer>

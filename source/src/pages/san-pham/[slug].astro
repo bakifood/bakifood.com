@@ -1,0 +1,288 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import categories from '../../data/categories.json';
+import { LINKS } from '../../lib/site';
+import { excerpt, publishedSorted, relatedProducts } from '../../lib/products';
+
+export const getStaticPaths = (async () => {
+  const all = publishedSorted(await getCollection('products'));
+  return all.map((p) => ({ params: { slug: p.id }, props: { product: p } }));
+}) satisfies GetStaticPaths;
+
+const { product } = Astro.props;
+const p = product.data;
+const all = publishedSorted(await getCollection('products'));
+const related = relatedProducts(product, all, 4);
+const { Content } = await render(product);
+const cat = categories.find((c) => c.slug === p.categories[0]);
+const description = p.seoDescription || excerpt(product.body ?? '') || `${p.name} - Baki Food`;
+const og = await getImage({ src: p.images[0].src, width: 1200, format: 'jpg' });
+const url = `https://bakifood.com/san-pham/${product.id}/`;
+const facts = [
+  { label: 'Quy cách', value: p.spec },
+  { label: 'Danh mục', value: cat?.name },
+  {
+    label: 'Mùa',
+    value: p.seasonal === 'tet' ? 'Tết' : p.seasonal === 'trung-thu' ? 'Trung Thu' : undefined,
+  },
+].filter((f) => f.value);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    description,
+    image: [new URL(og.src, 'https://bakifood.com').href],
+    brand: { '@type': 'Brand', name: 'Baki Food' },
+    url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://bakifood.com/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Sản phẩm',
+        item: 'https://bakifood.com/san-pham/',
+      },
+      ...(cat
+        ? [
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: cat.name,
+              item: `https://bakifood.com/danh-muc/${cat.slug}/`,
+            },
+          ]
+        : []),
+      { '@type': 'ListItem', position: cat ? 4 : 3, name: p.name, item: url },
+    ],
+  },
+];
+const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+---
+
+<BaseLayout
+  title={p.name}
+  description={description}
+  image={og.src}
+  schema={schema}
+  dock="product"
+  ogType="product"
+>
+  <div class="container">
+    <ol class="crumbs">
+      <li>
+        <a href="/">Trang chủ</a>
+      </li>
+      <li>
+        <a href="/san-pham/">Sản phẩm</a>
+      </li>
+      {cat && (
+        <li>
+          <a href={`/danh-muc/${cat.slug}/`}>{cat.name}</a>
+        </li>
+      )}
+      <li aria-current="page">{p.name}</li>
+    </ol>
+    <div class="pd">
+      <div class="gallery">
+        {p.images.length > 1 && (
+          <div class="gallery__thumbs">
+            {p.images.map((img, i) => (
+              <button
+                type="button"
+                aria-label={`Xem ảnh ${i + 1}`}
+                aria-current={i === 0 ? 'true' : 'false'}
+              >
+                <Picture src={img.src} alt="" formats={['webp']} widths={[96, 168]} sizes="84px" />
+              </button>
+            ))}
+          </div>
+        )}
+        <div class="gallery__main">
+          <div class="gallery__track">
+            {p.images.map(async (img, i) => {
+              const full = await getImage({ src: img.src, width: 1600, format: 'webp' });
+              return (
+                <a href={full.src} data-lightbox aria-label={`Phóng to: ${img.alt}`}>
+                  <Picture
+                    src={img.src}
+                    alt={img.alt}
+                    formats={['webp']}
+                    widths={[480, 720, 960, 1200]}
+                    sizes="(max-width: 960px) 100vw, 50vw"
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={i === 0 ? 'high' : undefined}
+                  />
+                </a>
+              );
+            })}
+          </div>
+          <span class="zoom-hint">
+            <Icon name="zoom" />
+            Rê chuột để phóng to · bấm để xem lớn
+          </span>
+        </div>
+        {p.images.length > 1 && (
+          <div class="gallery__dots" aria-hidden="true">
+            {p.images.map((_, i) => (
+              <i class:list={{ on: i === 0 }}></i>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="pd__info">
+        <div class="highlights">
+          {cat && (
+            <a class="chip" href={`/danh-muc/${cat.slug}/`}>
+              {cat.name}
+            </a>
+          )}
+          {p.seasonal && <span class="chip">Theo mùa</span>}
+        </div>
+        <h1>{p.name}</h1>
+        {p.subtitle && <p class="pd__sub">{p.subtitle}</p>}
+        {facts.length > 0 && (
+          <div class="facts">
+            {facts.map((f) => (
+              <div class="fact">
+                <span>{f.label}</span>
+                <b>{f.value}</b>
+              </div>
+            ))}
+          </div>
+        )}
+        <div class="price-note">
+          <Icon name="gift" />
+          <div>
+            <b>Giá: liên hệ để nhận báo giá</b>
+            <br />
+            Báo giá theo số lượng, có chiết khấu cho đơn doanh nghiệp.
+          </div>
+        </div>
+        <div class="buy">
+          <a
+            class="btn btn--primary btn--lg"
+            href={LINKS.zalo}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="click_zalo"
+            data-location="product"
+          >
+            Liên hệ báo giá<small>Đặt qua Zalo · {LINKS.zaloDisplay}</small>
+          </a>
+          <div class="row">
+            <a
+              class="btn btn--outline"
+              href={LINKS.tel}
+              data-track="click_call"
+              data-location="product"
+            >
+              <Icon name="phone" />
+              Gọi đặt hàng
+            </a>
+            <a class="btn btn--fb" href={LINKS.messenger} target="_blank" rel="noopener noreferrer">
+              <Icon name="fb" />
+              Nhắn Facebook
+            </a>
+          </div>
+        </div>
+        <div class="acc">
+          <details open>
+            <summary>Mô tả</summary>
+            <div class="content desc">
+              <Content />
+            </div>
+          </details>
+          {p.ingredients && (
+            <details>
+              <summary>Thành phần</summary>
+              <div class="content">
+                <p>{p.ingredients}</p>
+              </div>
+            </details>
+          )}
+          {p.benefits && (
+            <details>
+              <summary>Công dụng</summary>
+              <div class="content">
+                <p>{p.benefits}</p>
+              </div>
+            </details>
+          )}
+          {(p.spec || p.storage) && (
+            <details>
+              <summary>Quy cách &amp; bảo quản</summary>
+              <div class="content">
+                {p.spec && (
+                  <p>
+                    <b>Quy cách:</b> {p.spec}
+                  </p>
+                )}
+                {p.storage && (
+                  <p>
+                    <b>Bảo quản:</b> {p.storage}
+                  </p>
+                )}
+              </div>
+            </details>
+          )}
+        </div>
+        <div class="share">
+          <Icon name="share" /> Chia sẻ:
+          <a href={shareFb} target="_blank" rel="noopener noreferrer">
+            Facebook
+          </a>
+          <button class="btn btn--sm btn--outline" type="button" data-copy-link>
+            <Icon name="link" />
+            Sao chép link
+          </button>
+          <span class="copy-status" data-copy-status role="status"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--soft" aria-labelledby="related-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="related-title">
+          Sản phẩm <span class="hl">tương tự</span>
+        </h2>
+        <a class="link-arrow" href={cat ? `/danh-muc/${cat.slug}/` : '/san-pham/'}>
+          Xem thêm <Icon name="arrow" />
+        </a>
+      </div>
+      <div class="grid-products" data-stagger>
+        {related.map((r) => (
+          <ProductCard product={r} />
+        ))}
+      </div>
+      <div class="b2b-band reveal">
+        <div>
+          <h2>Đặt số lượng lớn, in logo doanh nghiệp?</h2>
+          <p>Baki nhận làm quà tặng doanh nghiệp và gia công theo yêu cầu.</p>
+        </div>
+        <a class="btn btn--primary btn--lg" href="/gia-cong-san-xuat/#form-tu-van">
+          Nhận tư vấn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+    <button type="button" aria-label="Đóng">
+      <Icon name="x" />
+    </button>
+    <img alt="" />
+  </div>
+</BaseLayout>

@@ -1,0 +1,144 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { productImage } from '../lib/images';
+
+const img = productImage('keo-nougat-viet-quat-kem-sua-baki-foods-1.jpg');
+const services = [
+  {
+    icon: 'gift',
+    title: 'Quà tặng doanh nghiệp',
+    text: 'Set quà Tết, Trung Thu theo ngân sách, in logo, thiệp riêng.',
+  },
+  {
+    icon: 'factory',
+    title: 'Gia công OEM/ODM',
+    text: 'Bánh Trung Thu, bánh kẹo Tết, bánh healthy, hạt theo công thức riêng.',
+  },
+  {
+    icon: 'leaf',
+    title: 'Nghiên cứu công thức',
+    text: 'Phát triển hương vị, giảm đường, nguyên liệu tự nhiên.',
+  },
+  {
+    icon: 'shield',
+    title: 'Bao bì & thương hiệu',
+    text: 'Thiết kế bao bì, túi zip, hộp giấy; hỗ trợ xây dựng thương hiệu.',
+  },
+];
+---
+
+<BaseLayout
+  title="Gia công & Sản xuất"
+  description="Baki Food nhận gia công bánh Trung Thu, bánh kẹo Tết, bánh healthy và quà tặng doanh nghiệp theo công thức riêng, đạt HACCP, GMP, ISO 22000."
+>
+  <section class="section b2b" aria-labelledby="gc-title">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Trang chủ</a>
+        </li>
+        <li aria-current="page">Gia công &amp; Sản xuất</li>
+      </ol>
+      <div class="b2b__top">
+        <div>
+          <span class="eyebrow">Gia công &amp; Sản xuất · OEM/ODM</span>
+          <h1 id="gc-title">
+            Quà tặng doanh nghiệp mang <em>dấu ấn riêng</em>
+          </h1>
+          <p>
+            Gia công bánh Trung Thu, bánh kẹo Tết, bánh healthy, hạt và quà doanh nghiệp theo công
+            thức riêng. Thiết kế bao bì, hỗ trợ xây dựng thương hiệu, linh hoạt quy mô đặt hàng.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn--primary btn--lg" href="#form-tu-van">
+              Nhận tư vấn
+            </a>
+          </div>
+        </div>
+        <div class="b2b__media clip-reveal">
+          <Picture
+            src={img}
+            alt="Kẹo nougat Baki sản xuất theo yêu cầu"
+            formats={['webp']}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 960px) 100vw, 50vw"
+            loading="eager"
+          />
+        </div>
+      </div>
+      <div class="services mt-section" data-stagger>
+        {services.map((s) => (
+          <div class="promise reveal">
+            <i>
+              <Icon name={s.icon} />
+            </i>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="stats" data-stagger>
+        <div class="stat reveal">
+          <b data-count="100" data-prefix="+">
+            +100
+          </b>
+          <span>Đối tác lâu năm</span>
+        </div>
+        <div class="stat reveal">
+          <b data-count="200" data-prefix="+">
+            +200
+          </b>
+          <span>Loại bánh kẹo đã sản xuất</span>
+        </div>
+        <div class="stat reveal">
+          <b>ISO 22000</b>
+          <span>HACCP · GMP</span>
+        </div>
+        <div class="stat reveal">
+          <b>100%</b>
+          <span>Nguyên liệu tự nhiên</span>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="num">1</span>
+          <h3>Tư vấn yêu cầu</h3>
+          <p>Công thức, hương vị, bao bì, số lượng — giải pháp hợp thị trường và ngân sách.</p>
+        </li>
+        <li class="step reveal">
+          <span class="num">2</span>
+          <h3>Nhận mẫu thử</h3>
+          <p>Gửi mẫu, điều chỉnh kết cấu, hương vị đến khi đạt chuẩn mong muốn.</p>
+        </li>
+        <li class="step reveal">
+          <span class="num">3</span>
+          <h3>Sản xuất &amp; đóng gói</h3>
+          <p>Theo HACCP, GMP, ISO 22000; túi zip, hộp giấy hay bao bì thiết kế riêng.</p>
+        </li>
+        <li class="step reveal">
+          <span class="num">4</span>
+          <h3>Giao hàng &amp; hỗ trợ</h3>
+          <p>Đúng tiến độ, đồng hành về bảo quản, phân phối lâu dài.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="gc-form-title">
+    <div class="container contact">
+      <div>
+        <span class="eyebrow reveal">Liên hệ hợp tác</span>
+        <h2 id="gc-form-title" class="reveal">
+          Gửi yêu cầu <span class="hl">gia công</span>
+        </h2>
+        <p class="lead reveal">
+          Cho Baki biết sản phẩm, số lượng và thời gian mong muốn. Baki liên hệ lại trong giờ làm
+          việc.
+        </p>
+      </div>
+      <ContactForm need="hop-tac-gia-cong" title="Nhận tư vấn gia công" />
+    </div>
+  </section>
+</BaseLayout>
