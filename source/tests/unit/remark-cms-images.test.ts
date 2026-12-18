@@ -14,8 +14,18 @@ describe('remark-cms-images', () => {
       '/assets/products/../x.jpg',
       '/assets/other/x.jpg',
       '/favicon.svg',
+      '/assets/products/..\\..\\x.jpg',
+      '/assets/products/..',
+      '/assets/products/.hidden.jpg',
+      '/assets/products/a b.jpg',
     ])
       expect(cmsImageUrl(u)).toBe(u);
+  });
+  it('stops the build on an odd /assets/ image path', () => {
+    for (const url of ['/assets/products/../x.jpg', '/assets/products/..\\..\\x.jpg']) {
+      const tree = { type: 'root', children: [{ type: 'image', url }] };
+      expect(() => remarkCmsImages()(tree)).toThrow(/not allowed/);
+    }
   });
   it('rewrites image nodes anywhere in the tree, not links', () => {
     const tree = {
