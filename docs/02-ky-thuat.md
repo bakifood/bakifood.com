@@ -520,7 +520,8 @@ Lý do chọn và các phương án: `adr/003-trang-quan-tri-sveltia-cms.md`. Ph
 ### 18.1 Thành phần
 
 ```
-Nhân viên ──► https://bakifood.com/admin/   (trang tĩnh: Sveltia CMS tự host, cấu hình config.yml)
+Nhân viên ──► https://cms.bakifood.com   (Worker "bakifood-cms", chỉ assets: Sveltia CMS tự host + config.yml)
+                 │ (bakifood.com/admin/* → 301 sang đây)
                  │ đăng nhập
                  ├─► Worker "bakifood-cms-auth" (GitHub App authenticator) ─► github.com (đăng nhập + 2FA)
                  │ đọc/ghi nội dung, ảnh (token của chính nhân viên, chỉ repo này)
@@ -533,11 +534,11 @@ Nhân viên ──► https://bakifood.com/admin/   (trang tĩnh: Sveltia CMS t�
                      bakifood.com cập nhật (khoảng 2–5 phút)     không deploy, web giữ bản cũ, email báo đội công nghệ
 ```
 
-- **Sveltia CMS**: gói npm `@sveltia/cms` (5.11.x), chép file JS vào `public/admin/` lúc build (không lấy từ CDN). `public/admin/index.html` chỉ có thẻ `<script src="./sveltia-cms.js">`.
-- **`config.yml`** sinh lúc build theo môi trường bởi `scripts/write-cms-config.mjs`: production → `branch: main`; staging → `branch: cms-test` (nhánh riêng để QA thử, không đụng `main`, `dev`).
-- **Worker `bakifood-cms-auth`**: mã `sveltia-cms-auth` chép vào `source/cms-auth/`, khoá phiên bản, code-reviewer soát. `ALLOWED_DOMAINS=bakifood.com,<host staging>`. Secret `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` do CEO tự dán.
+- **Sveltia CMS**: gói npm `@sveltia/cms` (khoá 5.7.1), `astro build` gói bằng Vite vào `source/dist-cms/` (không lấy từ CDN; integration `src/integrations/sveltia-cms.mjs`). `index.html` chỉ có một thẻ script trỏ tới bundle. Deploy tay bằng `pnpm deploy:cms`.
+- **`config.yml`** sinh lúc build bởi `scripts/lib/cms-config.mjs`: production → `branch: main`. Build staging ra `branch: cms-test`, nhưng **hiện chưa có CMS staging**: chưa có Worker staging cho CMS và `ALLOWED_DOMAINS` chỉ có `cms.bakifood.com`, nên bản staging không đăng nhập được.
+- **Worker `bakifood-cms-auth`**: mã `sveltia-cms-auth` chép vào `source/cms-auth/`, khoá phiên bản, code-reviewer soát. `ALLOWED_DOMAINS=cms.bakifood.com` (chỉ host CMS). Tắt log theo request. Secret `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` do CEO tự dán.
 - **GitHub App** (CEO tạo dưới tài khoản của mình, devops hướng dẫn): quyền repo **Contents: Read & write**, **Metadata: Read**. Không quyền Pull requests, Workflows, Administration. Chỉ cài vào đúng repo này.
-- **Cloudflare Workers Builds** nối với repo (Cloudflare GitHub App, quyền đọc repo): nhánh production `main`; **tắt** build cho nhánh khác (giữ `preview_urls: false`); lệnh build `pnpm install --frozen-lockfile && pnpm check && pnpm build`; biến build `PUBLIC_SITE_ENV=production`, `PUBLIC_TURNSTILE_SITE_KEY`, `NODE_VERSION=26`. Bật email báo build lỗi tới hộp thư đội công nghệ/CEO chỉ định. Chỉ deploy Worker `bakifood-com`; `redirect-vn` và `cms-auth` vẫn deploy tay.
+- **Cloudflare Workers Builds** nối với repo (Cloudflare GitHub App, quyền đọc repo): nhánh production `main`; **tắt** build cho nhánh khác (giữ `preview_urls: false`); lệnh build `pnpm install --frozen-lockfile && pnpm check && pnpm build`; biến build `PUBLIC_SITE_ENV=production`, `PUBLIC_TURNSTILE_SITE_KEY`, `NODE_VERSION=26`. Bật email báo build lỗi tới hộp thư đội công nghệ/CEO chỉ định. Chỉ deploy Worker `bakifood-com`; `redirect-vn`, `cms-auth`, `bakifood-cms` (trang quản trị) và `bakifood-www` vẫn deploy tay.
 - **Cập nhật 18/12/2026 (soát code N1, N2, N4, N5; tech-lead cập nhật ADR-003):**
   - **N2.** Trang quản trị chạy ở origin riêng `https://cms.bakifood.com`.
     - Worker `bakifood-cms` (`source/cms-site/`) chỉ có assets, không có code. `astro build` ghi CMS vào `source/dist-cms/`, chung repo và chung lệnh build.
