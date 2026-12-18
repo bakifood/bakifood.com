@@ -21,7 +21,7 @@ draft: false
 
 Bánh Trung Thu Dưa Lưới Cam Vàng mang đến hương vị trái cây tươi mới với phần nhân dưa lưới mềm mịn, ngọt dịu. Lớp vỏ mật hoa dừa mềm thơm bao bọc bên ngoài, tạo nên sự hòa quyện hài hòa và dễ thưởng thức.
 
-Cam sấy được điểm xuyết trong nhân, bổ sung vị chua ngọt nhẹ và hương thơm tự nhiên, giúp cân bằng vị ngọt của dưa lưới. Sự kết hợp giữa hai loại trái cây tạo nên một chiếc bánh Trung Thu hiện đại, trẻ trung và đầy cuốn hút.
+Cam sấy được điểm xuyết trong nhân, thêm vị chua ngọt nhẹ và hương thơm dịu, giúp cân bằng vị ngọt của dưa lưới. Sự kết hợp giữa hai loại trái cây tạo nên một chiếc bánh Trung Thu hiện đại, trẻ trung và đầy cuốn hút.
 
 Bánh phù hợp để thưởng thức cùng trà, sẻ chia trong những dịp sum họp hoặc góp mặt trong các hộp quà Trung Thu dành tặng người thân, khách hàng và đối tác.
 

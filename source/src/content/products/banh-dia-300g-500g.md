@@ -26,7 +26,7 @@ draft: false
   
 -   **Thiết kế tinh xảo:** Hoa văn trống đồng và hoa sen mang đậm bản sắc Việt, lên form cực kỳ sang trọng.
 
-Mua ngay **bánh trung thu 300g** từ Baki Food. Thức quà ít ngọt, healthy từ hạt dinh dưỡng, sang trọng cho mùa Tết Đoàn Viên.
+Mua ngay **bánh trung thu 300g** từ Baki Food. Thức quà ít ngọt từ các loại hạt, sang trọng cho mùa Tết Đoàn Viên.
   
 
 ## Bánh Trung Thu 300g – Hương Vị Truyền Thống, Ít Ngọt
