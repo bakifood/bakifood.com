@@ -11,6 +11,7 @@ const mapSrc =
 const mapLink =
   site.mapLink ||
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
+const factoryMapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.factoryAddress)}`;
 ---
 
 <BaseLayout
@@ -98,8 +99,18 @@ const mapLink =
               <Icon name="map" />
             </i>
             <div>
-              <b>Địa chỉ</b>
+              <b>Văn phòng</b>
               <span>{site.address}</span>
+            </div>
+            <Icon name="arrow" class="arrow" />
+          </a>
+          <a class="channel reveal" href={factoryMapLink} target="_blank" rel="noopener noreferrer">
+            <i class="channel__i--map">
+              <Icon name="factory" />
+            </i>
+            <div>
+              <b>Nhà xưởng</b>
+              <span>{site.factoryAddress}</span>
             </div>
             <Icon name="arrow" class="arrow" />
           </a>

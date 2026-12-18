@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { productImage } from '../lib/images';
+import { site } from '../lib/site';
 
 const img = productImage('keo-nougat-viet-quat-kem-sua-baki-foods-1.jpg');
 const services = [
@@ -51,6 +52,9 @@ const services = [
           <p>
             Gia công bánh Trung Thu, bánh kẹo Tết, bánh healthy, hạt và quà doanh nghiệp theo công
             thức riêng. Thiết kế bao bì, hỗ trợ xây dựng thương hiệu, linh hoạt quy mô đặt hàng.
+          </p>
+          <p>
+            <b>Nhà xưởng:</b> {site.factoryAddress}
           </p>
           <div class="hero-cta">
             <a class="btn btn--primary btn--lg" href="#form-tu-van">

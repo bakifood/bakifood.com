@@ -28,6 +28,9 @@ describe('contact', () => {
     expect(site.zalo).toBe('0777122468');
     expect(site.email).toBe('bakerbakingfood@gmail.com');
     expect(site.messenger).toBe('https://m.me/bakifood.vn');
+    expect(site.factoryAddress).toBe(
+      'Cụm Công Nghiệp Lại Yên, Xã Sơn Đồng, Thành phố Hà Nội, Việt Nam',
+    );
   });
 });
 

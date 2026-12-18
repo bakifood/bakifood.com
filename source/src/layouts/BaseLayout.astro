@@ -67,6 +67,11 @@ const organization = {
   email: site.email,
   telephone: LINKS.tel.replace('tel:', ''),
   address: { '@type': 'PostalAddress', streetAddress: site.address, addressCountry: 'VN' },
+  location: {
+    '@type': 'Place',
+    name: 'Nhà xưởng Baki Food',
+    address: { '@type': 'PostalAddress', streetAddress: site.factoryAddress, addressCountry: 'VN' },
+  },
   sameAs: [site.facebook, site.instagram],
 };
 ---
