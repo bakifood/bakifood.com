@@ -60,22 +60,26 @@
 }
 
 /* ---------- Seasonal block (lux) ---------- */
+/* Light cream with a faint apricot-blossom pattern, red accents (CEO-approved mockup 18/12/2026). */
 .lux {
-  background:
-    radial-gradient(900px 500px at 15% 0%, #7a2324, transparent 60%),
-    linear-gradient(160deg, #5e1718, #2b1d14 70%);
-  color: rgba(255, 255, 255, 0.86);
+  background-color: var(--cream);
+  background-image: url('/pattern-mai.svg');
+  color: var(--body);
+  border-block: 1px solid var(--line);
   overflow: clip;
 }
 .lux h2 {
-  color: #fff;
+  color: var(--ink);
   font-size: var(--fs-h2);
 }
 .lux h2 em {
-  color: var(--gold);
+  color: var(--red);
 }
 .lux .eyebrow {
-  color: var(--gold);
+  color: var(--red);
+}
+.lux .eyebrow::before {
+  background: var(--red);
 }
 .lux__grid > * {
   min-width: 0;
@@ -93,7 +97,7 @@
 .lux__media .frame {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(201, 164, 92, 0.55);
+  border: 1px solid var(--line-strong);
   border-radius: 50% 50% var(--r-md) var(--r-md);
   transform: translate(18px, 18px);
 }
@@ -110,30 +114,31 @@
   margin-top: -10%;
 }
 .lux .carousel__nav button {
-  background: transparent;
-  border-color: rgba(201, 164, 92, 0.5);
-  color: #fff;
+  background: var(--cream-50);
+  border-color: var(--line-strong);
+  color: var(--ink);
 }
 .lux .carousel__nav button:hover {
-  background: var(--gold);
-  color: var(--choco);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
 }
 .lux .carousel__bar {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--line-strong);
 }
 .lux .carousel__bar i {
-  background: var(--gold);
+  background: var(--green-ink);
 }
 .lux .p-card {
-  background: #fffdf8;
-  border: 0;
+  background: var(--cream-50);
+  border: 1px solid var(--line);
 }
 .lux .btn--outline {
-  border-color: rgba(201, 164, 92, 0.7);
-  --fg-btn: #fff;
+  border-color: var(--ink);
+  --fg-btn: var(--ink);
 }
 .lux .btn--outline:hover {
-  --bg-btn: rgba(201, 164, 92, 0.15);
+  --bg-btn: var(--cream-50);
 }
 .lux .perks {
   list-style: none;
@@ -147,7 +152,7 @@
   gap: 10px;
 }
 .lux .perks .icon {
-  color: var(--gold);
+  color: var(--leaf-700);
   margin-top: 3px;
 }
 .carousel__footer {
@@ -232,11 +237,9 @@
 }
 
 /* ---------- B2B ---------- */
+.b2b h1,
 .b2b h2 {
   font-size: var(--fs-h2);
-}
-.b2b h2 em {
-  color: var(--gold);
 }
 .b2b__media img.parallax-img {
   height: 120%;
@@ -249,6 +252,46 @@
 /* ---------- Certifications / partners ---------- */
 .certs .marquee:first-of-type {
   margin-bottom: 40px;
+}
+/* Partner logos: even warm-white tiles, original colours (CEO-approved mockup 18/12/2026). */
+.partners .marquee--partners {
+  --gap: 16px;
+  --speed: 48s;
+}
+.partner-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 168px;
+  height: 84px;
+  padding: 12px 18px;
+  border-radius: var(--r-md);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.partner-tile img {
+  max-width: 100%;
+  max-height: 52px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+[data-theme='b'] .b2b .btn--outline {
+  border-color: var(--ink);
+  --fg-btn: var(--ink);
+}
+[data-theme='b'] .b2b .btn--outline:hover {
+  --bg-btn: var(--cream-50);
+}
+@media (max-width: 640px) {
+  .partner-tile {
+    width: 132px;
+    height: 68px;
+    padding: 10px 14px;
+  }
+  .partner-tile img {
+    max-height: 40px;
+  }
 }
 
 /* ---------- Contact ---------- */
@@ -418,6 +461,18 @@
   background: rgba(201, 164, 92, 0.18);
   color: var(--gold);
 }
+/* Light b2b block: service cards on warm white (CEO-approved mockup 18/12/2026). */
+[data-theme='b'] .services .promise {
+  background: var(--cream-50);
+  border-color: var(--line);
+}
+[data-theme='b'] .services .promise p {
+  color: var(--muted);
+}
+[data-theme='b'] .services .promise i {
+  background: var(--leaf-100);
+  color: var(--green-ink);
+}
 .values {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -501,6 +556,9 @@
 }
 .site-footer p b {
   color: #fff;
+}
+[data-theme='b'] .site-footer p b {
+  color: var(--ink);
 }
 .lightbox img:not([src]) {
   display: none;

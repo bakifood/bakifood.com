@@ -91,7 +91,11 @@
   --choco: #2b1d14;
   --red: #9e2a2b;
   --gold: #c9a45c; /* chỉ trên nền tối hoặc trang trí */
-  --gold-ink: #8a6a2a; /* chữ vàng trên nền kem 4,7:1 */
+  --gold-ink: #7a5c22; /* chữ vàng trên mọi sắc kem >= 4,5:1 */
+  --cream-50: #fffdf8; /* thẻ, ô trắng ấm */
+  --sand: #efe3cc; /* footer, dải tư vấn — kem đậm nhất */
+  --line-strong: #dccbae; /* viền khối, viền nút trên nền kem */
+  --green-ink: var(--leaf-800); /* chữ/link xanh trên nền kem (5,9–7,1:1) */
   --font-head: 'Playfair Display', Georgia, serif;
   --head-weight: 600;
   --shadow-md: 0 8px 28px -8px rgba(43, 29, 20, 0.22);
@@ -1626,25 +1630,55 @@ textarea {
   margin: 0;
   color: rgba(255, 255, 255, 0.78);
 }
+/* Theme B: light cream block with a faint leaf pattern (CEO-approved mockup 18/12/2026). */
 [data-theme='b'] .b2b {
-  background: var(--choco);
+  background-color: var(--cream);
+  background-image: url('/pattern-leaf.svg');
+  color: var(--body);
+  border-block: 1px solid var(--line);
+}
+[data-theme='b'] .b2b h1,
+[data-theme='b'] .b2b h2,
+[data-theme='b'] .b2b h3 {
+  color: var(--ink);
+}
+[data-theme='b'] .b2b h1 em,
+[data-theme='b'] .b2b h2 em {
+  color: var(--green-ink);
 }
 [data-theme='b'] .b2b .eyebrow {
-  color: var(--gold);
+  color: var(--green-ink);
+}
+[data-theme='b'] .b2b .eyebrow::before {
+  background: var(--brand);
+}
+[data-theme='b'] .b2b ul.ticks .icon {
+  color: var(--leaf-700);
+}
+[data-theme='b'] .stat {
+  background: var(--cream-50);
+  border: 1px solid var(--line);
 }
 [data-theme='b'] .stat b {
-  color: var(--gold);
+  color: var(--green-ink);
 }
-[data-theme='b'] .step .num {
-  background: var(--choco);
-  border-color: var(--gold);
-}
-[data-theme='b'] .step.is-on .num {
-  background: var(--gold);
-  color: var(--choco);
+[data-theme='b'] .steps::before {
+  background: var(--line-strong);
 }
 [data-theme='b'] .steps::after {
-  background: var(--gold);
+  background: var(--brand);
+}
+[data-theme='b'] .step .num {
+  background: var(--cream-50);
+  border-color: var(--brand);
+  color: var(--ink);
+}
+[data-theme='b'] .step.is-on .num {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+[data-theme='b'] .step p {
+  color: var(--muted);
 }
 
 /* ---------- 13. Chứng nhận ---------- */
@@ -1683,11 +1717,13 @@ textarea {
   color: var(--muted);
 }
 [data-theme='b'] .cert {
-  background: #fffdf8;
+  background: var(--cream-50);
+  border-color: var(--line);
 }
 [data-theme='b'] .cert i {
-  background: var(--choco);
-  color: var(--gold);
+  background: var(--brand);
+  color: var(--on-brand);
+  box-shadow: 0 0 0 4px var(--leaf-100);
 }
 
 /* ---------- 14. Liên hệ + form ---------- */
@@ -2021,11 +2057,63 @@ textarea.input {
   white-space: nowrap;
   user-select: none;
 }
+/* Theme B footer: deep cream, cookie-edge top, green logo (CEO-approved mockup 18/12/2026). */
 [data-theme='b'] .site-footer {
-  background: #1e140d;
+  background: var(--sand);
+  color: var(--body);
+  padding-top: calc(var(--s9) + 8px);
+}
+[data-theme='b'] .site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 16px;
+  background: radial-gradient(circle at 14px 0, var(--bg) 13px, transparent 14px) repeat-x;
+  background-size: 28px 16px;
+}
+[data-theme='b'] .site-footer a {
+  color: var(--ink);
+}
+[data-theme='b'] .site-footer a:hover {
+  color: var(--green-ink);
+}
+[data-theme='b'] .footer-grid .footer-h {
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+[data-theme='b'] .footer-grid .footer-h::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-top: 8px;
+  background: var(--brand);
+  border-radius: 2px;
+}
+[data-theme='b'] .socials a {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: var(--cream-50);
+}
+[data-theme='b'] .socials a:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+[data-theme='b'] .bct {
+  border: 1px solid var(--line-strong);
+}
+[data-theme='b'] .footer-bottom {
+  border-top-color: var(--line-strong);
+  color: var(--muted);
 }
 [data-theme='b'] .footer-word {
-  color: rgba(201, 164, 92, 0.09);
+  color: var(--brand);
+  opacity: 0.16;
   font-style: italic;
 }
 
@@ -2285,6 +2373,14 @@ textarea.input {
 }
 .b2b-band p {
   margin: 0;
+}
+[data-theme='b'] .b2b-band {
+  background: var(--sand);
+  color: var(--body);
+  border: 1px solid var(--line-strong);
+}
+[data-theme='b'] .b2b-band h2 {
+  color: var(--ink);
 }
 .p-card.is-entering {
   animation: cardIn 0.5s var(--ease-out) both;

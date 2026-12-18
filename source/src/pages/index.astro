@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ProductCard from '../components/ProductCard.astro';
@@ -9,7 +9,8 @@ import categories from '../data/categories.json';
 import banners from '../data/banners.json';
 import { LINKS, site } from '../lib/site';
 import { inCategory, publishedSorted } from '../lib/products';
-import { productImage } from '../lib/images';
+import { partnerImage, productImage } from '../lib/images';
+import partners from '../data/partners.json';
 
 const all = publishedSorted(await getCollection('products'));
 const featured = all.filter((p) => p.data.featured).slice(0, 8);
@@ -21,6 +22,10 @@ const showCountdown = Date.now() < new Date(`${hero.countdown.date}T00:00:00+07:
 const luxImg = productImage(banners.seasonal.image);
 const storyImg = productImage('banh-tao-do-me-den-oc-cho-240g-1.jpg');
 const b2bImg = productImage('keo-nougat-viet-quat-kem-sua-baki-foods-1.jpg');
+// Partner logos: two rows scrolling in opposite directions.
+const partnerLogos = partners.map((p) => ({ ...p, img: partnerImage(p.file) }));
+const half = Math.ceil(partnerLogos.length / 2);
+const partnerRows = [partnerLogos.slice(0, half), partnerLogos.slice(half)];
 
 // Category bento: seasonal collection first (big tile), then the rest.
 const catOrder = [
@@ -351,7 +356,7 @@ const cats = catOrder
             <a class="btn btn--primary btn--lg" href="/gia-cong-san-xuat/#form-tu-van">
               Nhận tư vấn gia công
             </a>
-            <a class="btn btn--ghost-light btn--lg" href="/gia-cong-san-xuat/">
+            <a class="btn btn--outline btn--lg" href="/gia-cong-san-xuat/">
               Xem năng lực sản xuất
             </a>
           </div>
@@ -408,8 +413,49 @@ const cats = catOrder
             <span>Phân tích mối nguy, điểm kiểm soát</span>
           </div>
         </div>
+        <div class="cert">
+          <i>2018</i>
+          <div>
+            <b>Từ năm 2018</b>
+            <span>Năm thành lập</span>
+          </div>
+        </div>
+        <div class="cert">
+          <i>+200</i>
+          <div>
+            <b>Loại bánh kẹo</b>
+            <span>Đã sản xuất</span>
+          </div>
+        </div>
+        <div class="cert">
+          <i>
+            <Icon name="truck" />
+          </i>
+          <div>
+            <b>Giao toàn quốc</b>
+            <span>Đóng gói cẩn thận</span>
+          </div>
+        </div>
       </div>
     </div>
+    {partnerRows.map((row, i) => (
+      <div class:list={['marquee', 'marquee--partners', { 'marquee--reverse': i === 1 }]}>
+        <div class="marquee__track">
+          {row.map((p) => (
+            <span class="partner-tile">
+              <Image
+                src={p.img}
+                alt={p.name}
+                height={52}
+                densities={[1, 2]}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
   </section>
 
   <!-- CONTACT -->
