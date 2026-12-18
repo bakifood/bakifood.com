@@ -1,5 +1,7 @@
 ---
-// Contact form (F5). Rendered through ContactForm.astro (only when site.contactFormEnabled). Validation rules shared with the Worker: src/lib/contact-form.ts.
+// "Liên hệ tư vấn" form (F5). Rendered through ContactForm.astro (only when
+// site.contactFormEnabled). Validation rules shared with the Worker: src/lib/contact-form.ts.
+// Turnstile (action "contact") is loaded by src/scripts/form.ts only when the form is near.
 import Icon from './Icon.astro';
 import { NEEDS, type Need } from '../lib/contact-form';
 import { LINKS, site } from '../lib/site';
@@ -8,8 +10,16 @@ interface Props {
   need?: Need;
   title?: string;
   id?: string;
+  /** Product name prefilled in "Sản phẩm quan tâm" (product page). */
+  product?: string;
 }
-const { need = 'tu-van-san-pham', title = 'Gửi yêu cầu tư vấn', id = 'form-tu-van' } = Astro.props;
+const {
+  need = 'tu-van-san-pham',
+  title = 'Liên hệ tư vấn',
+  id = 'form-tu-van',
+  product = '',
+} = Astro.props;
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const uid = id;
 ---
 
@@ -91,30 +101,18 @@ const uid = id;
           <span></span>
         </p>
       </div>
-      <div class="field">
+      <div class="field field--full">
         <label for={`${uid}-email`}>Email</label>
         <input
           class="input"
           id={`${uid}-email`}
           name="email"
-          type="email"
+          type="text"
+          inputmode="email"
+          spellcheck="false"
+          autocapitalize="off"
           autocomplete="email"
           maxlength="254"
-          placeholder="ban@congty.vn"
-        />
-        <p class="err">
-          <Icon name="alert" />
-          <span></span>
-        </p>
-      </div>
-      <div class="field">
-        <label for={`${uid}-company`}>Tên công ty</label>
-        <input
-          class="input"
-          id={`${uid}-company`}
-          name="company"
-          autocomplete="organization"
-          maxlength="150"
           placeholder="Không bắt buộc"
         />
         <p class="err">
@@ -134,13 +132,59 @@ const uid = id;
         </div>
       </fieldset>
       <div class="field field--full">
-        <label for={`${uid}-message`}>Nội dung</label>
+        <label for={`${uid}-products`}>Sản phẩm quan tâm</label>
+        <input
+          class="input"
+          id={`${uid}-products`}
+          name="products"
+          maxlength="300"
+          value={product}
+          placeholder="Ví dụ: Set quà Tết Khai Hoa Phú Quý, bánh táo đỏ"
+        />
+        <p class="err">
+          <Icon name="alert" />
+          <span></span>
+        </p>
+      </div>
+      <div class="field">
+        <label for={`${uid}-quantity`}>Số lượng</label>
+        <input
+          class="input"
+          id={`${uid}-quantity`}
+          name="quantity"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="20"
+          placeholder="Ví dụ: 200"
+        />
+        <p class="err">
+          <Icon name="alert" />
+          <span></span>
+        </p>
+      </div>
+      <div class="field">
+        <label for={`${uid}-address`}>Địa chỉ / khu vực giao</label>
+        <input
+          class="input"
+          id={`${uid}-address`}
+          name="address"
+          autocomplete="address-level1"
+          maxlength="200"
+          placeholder="Ví dụ: Cầu Giấy, Hà Nội"
+        />
+        <p class="err">
+          <Icon name="alert" />
+          <span></span>
+        </p>
+      </div>
+      <div class="field field--full">
+        <label for={`${uid}-message`}>Nội dung / ghi chú</label>
         <textarea
           class="input"
           id={`${uid}-message`}
           name="message"
           maxlength="2000"
-          placeholder="Ví dụ: cần 200 set quà Tết, giao trước 20/01/2027"
+          placeholder="Ví dụ: cần giao trước 20/01/2027, in logo công ty"
         ></textarea>
         <p class="err">
           <Icon name="alert" />
@@ -164,8 +208,9 @@ const uid = id;
           <span></span>
         </p>
       </div>
+      {turnstileKey && <div class="field field--full turnstile" data-turnstile={turnstileKey} />}
       <button class="btn btn--primary btn--lg btn--block field--full" type="submit">
-        Gửi yêu cầu
+        Gửi yêu cầu tư vấn
       </button>
     </div>
   </form>

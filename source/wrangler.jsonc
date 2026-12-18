@@ -4,6 +4,8 @@
 //   "d1_databases": [{ "binding": "DB", "database_name": "bakifood-contact", "database_id": "<id>",
 //                      "migrations_dir": "worker/migrations" }]
 // Until DB is bound, staging/production answer 500 config_error (no unprotected sending).
+// Recipients are the secret CONTACT_TO (comma separated, each address validated), never vars:
+//   pnpm wrangler secret put CONTACT_TO   (staging: --env staging, a test mailbox)
 // First release (18/12/2026): contact form off (src/data/site.json contactFormEnabled=false),
 // /api/contact answers 404. www.bakifood.com -> https://bakifood.com is the separate Worker in
 // www-redirect/ (02-ky-thuat.md 12), not this one, so static pages never run Worker code.
@@ -28,7 +30,6 @@
   "triggers": { "crons": ["0 * * * *"] },
   "vars": {
     "ENV": "production",
-    "CONTACT_TO": "bakerbakingfood@gmail.com",
     "ALLOWED_ORIGINS": "https://bakifood.com",
     "ALLOWED_HOSTNAMES": "bakifood.com",
     "RATE_LIMIT_MAX": "10",
@@ -41,10 +42,9 @@
       "workers_dev": true,
       "triggers": { "crons": ["0 * * * *"] },
       // Fill in once known (T7): ALLOWED_ORIGINS / ALLOWED_HOSTNAMES = the *.workers.dev address,
-      // CONTACT_TO = a test mailbox (not the company inbox). Empty values -> 500 config_error.
+      // Empty values -> 500 config_error.
       "vars": {
         "ENV": "staging",
-        "CONTACT_TO": "",
         "ALLOWED_ORIGINS": "",
         "ALLOWED_HOSTNAMES": "",
         "RATE_LIMIT_MAX": "10",

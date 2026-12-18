@@ -3,6 +3,9 @@
 ENV=development
 ALLOWED_ORIGINS=http://localhost:8787,http://127.0.0.1:8787
 ALLOWED_HOSTNAMES=localhost
+# Recipients (secret in staging/production): comma separated, each must be a valid address.
+# Example only, use your own test mailbox:
+CONTACT_TO=ban-hang@example.com,quan-ly@example.com
 # Optional (leave empty in dev mode). Turnstile test secret: 1x0000000000000000000000000000000AA
 RESEND_API_KEY=
 TURNSTILE_SECRET_KEY=

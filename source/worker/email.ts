@@ -11,10 +11,26 @@ export function vnDateTime(nowMs: number): string {
   return `${p(d.getUTCDate())}/${p(d.getUTCMonth() + 1)}/${d.getUTCFullYear()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
 }
 
-export function buildEmail(data: ContactInput, to: string, nowMs: number) {
+/** 100000 -> "100.000" (Vietnamese thousands separator). */
+export const groupThousands = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+/** CONTACT_TO secret: comma separated addresses. Null when empty or any address is invalid. */
+export function parseRecipients(value: string | undefined): string[] | null {
+  const list = (value ?? '')
+    .split(',')
+    .map((a) => a.trim())
+    .filter(Boolean);
+  if (!list.length || list.length > 10 || !list.every(isValidEmail)) return null;
+  return [...new Set(list.map((a) => a.toLowerCase()))];
+}
+
+export function buildEmail(data: ContactInput, to: string[], nowMs: number) {
   const need = NEEDS[data.need];
   const or = (s: string) => s || EMPTY;
-  const subject = `[Bakifood.com] ${need} - ${data.name}`.slice(0, 150);
+  const subject = ['[Bakifood] Tư vấn', need, data.products]
+    .filter(Boolean)
+    .join(' – ')
+    .slice(0, 150);
   const text = [
     'Thông tin dưới đây do khách tự nhập trên website, chưa được xác minh. Không mở link lạ trong nội dung.',
     '',
@@ -22,14 +38,16 @@ export function buildEmail(data: ContactInput, to: string, nowMs: number) {
     `Họ tên: ${data.name}`,
     `Số điện thoại: ${data.phone}`,
     `Email: ${or(data.email)}`,
-    `Tên công ty: ${or(data.company)}`,
+    `Sản phẩm quan tâm: ${or(data.products)}`,
+    `Số lượng: ${data.quantity === null ? EMPTY : groupThousands(data.quantity)}`,
+    `Địa chỉ / khu vực giao: ${or(data.address)}`,
     `Nội dung: ${or(data.message)}`,
     `Trang gửi form: ${data.page || '(không xác định)'}`,
     `Thời gian gửi: ${vnDateTime(nowMs)}`,
   ].join('\n');
   const email: { from: string; to: string[]; subject: string; text: string; reply_to?: string } = {
     from: FROM,
-    to: [to],
+    to,
     subject,
     text,
   };

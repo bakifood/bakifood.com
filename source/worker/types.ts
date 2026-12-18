@@ -20,6 +20,7 @@ export interface Env {
   DB?: D1Database;
   /** "production" | "staging" | "development" */
   ENV?: string;
+  /** Secret: comma separated recipient addresses (never in wrangler.jsonc / git). */
   CONTACT_TO?: string;
   /** Comma separated exact origins, e.g. "https://bakifood.com". */
   ALLOWED_ORIGINS?: string;

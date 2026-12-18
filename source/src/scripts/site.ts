@@ -329,3 +329,21 @@ qsa<HTMLButtonElement>('[data-web-share]').forEach((b) =>
     }
   }),
 );
+
+/* ---------- "Nhận tư vấn" dialog on product pages ---------- */
+{
+  const dialog = qs<HTMLDialogElement>('[data-consult-dialog]');
+  if (dialog) {
+    qsa<HTMLButtonElement>('[data-consult-open]').forEach((b) =>
+      b.addEventListener('click', () => {
+        dialog.showModal();
+        dialog.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
+      }),
+    );
+    qs('[data-consult-close]', dialog)?.addEventListener('click', () => dialog.close());
+    // Click on the backdrop closes it.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+}

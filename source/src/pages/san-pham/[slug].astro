@@ -5,8 +5,9 @@ import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import ContactFormFull from '../../components/ContactFormFull.astro';
 import categories from '../../data/categories.json';
-import { LINKS } from '../../lib/site';
+import { LINKS, site } from '../../lib/site';
 import { excerpt, publishedSorted, relatedProducts } from '../../lib/products';
 
 export const getStaticPaths = (async () => {
@@ -202,6 +203,17 @@ const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
               <Icon name="fb" />
               Nhắn Facebook
             </a>
+            {site.contactFormEnabled && (
+              <button
+                class="btn btn--outline row__full"
+                type="button"
+                data-consult-open
+                aria-haspopup="dialog"
+              >
+                <Icon name="mail" />
+                Nhận tư vấn
+              </button>
+            )}
           </div>
         </div>
         <div class="acc">
@@ -286,6 +298,15 @@ const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
       </div>
     </div>
   </section>
+
+  {site.contactFormEnabled && (
+    <dialog class="consult-dialog" data-consult-dialog aria-label="Liên hệ tư vấn">
+      <button class="consult-dialog__close" type="button" data-consult-close aria-label="Đóng">
+        <Icon name="x" />
+      </button>
+      <ContactFormFull id="form-tu-van-sp" product={p.name} title={`Nhận tư vấn: ${p.name}`} />
+    </dialog>
+  )}
 
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
     <button type="button" aria-label="Đóng">

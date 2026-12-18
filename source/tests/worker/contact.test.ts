@@ -13,8 +13,10 @@ const valid = {
   name: 'Nguyễn Văn A',
   phone: '0777 333 868',
   email: 'a@example.com',
-  company: 'Công ty B',
-  need: 'hop-tac-gia-cong',
+  need: 'dat-qua-so-luong',
+  products: 'Set quà Tết Khai Hoa Phú Quý',
+  quantity: '1.000',
+  address: 'Cầu Giấy, Hà Nội',
   message: 'Xin báo giá',
   consent: true,
   page: '/lien-he/',
@@ -89,7 +91,7 @@ function setup(over: Partial<Env> = {}, verify: (token: string) => Verify = defa
   const env: Env = {
     ENV: 'production',
     DB: testEnv.DB,
-    CONTACT_TO: 'bakerbakingfood@gmail.com',
+    CONTACT_TO: 'sales@example.com, Boss@Example.com',
     ALLOWED_ORIGINS: ORIGIN,
     ALLOWED_HOSTNAMES: 'bakifood.com',
     RATE_LIMIT_MAX: '10',
@@ -116,10 +118,12 @@ describe('POST /api/contact (workerd + D1)', () => {
     expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
     expect(sent).toHaveLength(1);
     expect(sent[0].body).toMatchObject({
-      to: ['bakerbakingfood@gmail.com'],
+      to: ['sales@example.com', 'boss@example.com'],
       reply_to: 'a@example.com',
-      subject: '[Bakifood.com] Hợp tác gia công - Nguyễn Văn A',
+      subject: '[Bakifood] Tư vấn – Đặt quà – mua số lượng – Set quà Tết Khai Hoa Phú Quý',
     });
+    expect(sent[0].body.text).toContain('Số lượng: 1.000');
+    expect(sent[0].body.text).toContain('Địa chỉ / khu vực giao: Cầu Giấy, Hà Nội');
     expect(sent[0].body.html).toBeUndefined();
     expect(sent[0].headers.get('Idempotency-Key')).toBe(await sha256Hex('tok'));
     expect(logs).toEqual(['ok']);
@@ -176,6 +180,24 @@ describe('POST /api/contact (workerd + D1)', () => {
       ok: false,
       errors: { phone: 'invalid', consent: 'required' },
     });
+  });
+
+  it('rejects quantity outside 1..100 000 and non-ASCII email domains', async () => {
+    const { env, deps, sent } = setup();
+    for (const [over, errors] of [
+      [{ quantity: '0' }, { quantity: 'invalid' }],
+      [{ quantity: '100001' }, { quantity: 'invalid' }],
+      [{ quantity: '2,5' }, { quantity: 'invalid' }],
+      [{ quantity: -3 }, { quantity: 'invalid' }],
+      [{ email: 'ban@bánh.vn' }, { email: 'invalid' }],
+      [{ email: 'bán@banh.vn' }, { email: 'invalid' }],
+      [{ need: 'qua-tang-doanh-nghiep' }, { need: 'invalid' }],
+    ] as const) {
+      const res = await handleContact(req({ ...valid, ...over }), env, deps);
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ ok: false, errors });
+    }
+    expect(sent).toHaveLength(0);
   });
 
   it('honeypot: fake 200, no Turnstile, no email, no D1 row', async () => {
@@ -315,9 +337,13 @@ describe('POST /api/contact (workerd + D1)', () => {
     }
   });
 
-  it('config guard: staging with empty CONTACT_TO or ALLOWED_ORIGINS is a config error', async () => {
+  it('config guard: staging with empty/invalid CONTACT_TO or ALLOWED_ORIGINS is a config error', async () => {
     for (const over of [
       { CONTACT_TO: '' },
+      { CONTACT_TO: ' , ' },
+      { CONTACT_TO: 'sales@example.com, not-an-email' },
+      { CONTACT_TO: 'sales@example.com\nBcc: x@evil.com' },
+      { CONTACT_TO: 'ban@bánh.vn' },
       { ALLOWED_ORIGINS: '' },
       { TURNSTILE_SECRET_KEY: '' },
     ]) {
@@ -360,14 +386,16 @@ describe('helpers', () => {
         name: 'X'.repeat(200),
         phone: '0777333868',
         email: '',
-        company: '',
         need: 'tu-van-san-pham',
+        products: '',
+        quantity: null,
+        address: '',
         message: '',
         consent: true,
         page: '',
         website: '',
       },
-      'to@x.vn',
+      ['to@x.vn'],
       0,
     );
     expect(e.subject.length).toBeLessThanOrEqual(150);
@@ -380,11 +408,15 @@ describe('helpers', () => {
       'Họ tên',
       'Số điện thoại',
       'Email',
-      'Tên công ty',
+      'Sản phẩm quan tâm',
+      'Số lượng',
+      'Địa chỉ / khu vực giao',
       'Nội dung',
       'Trang gửi form',
       'Thời gian gửi',
     ]);
+    expect(e.subject).toBe('[Bakifood] Tư vấn – Tư vấn sản phẩm');
+    expect(e.text).toContain('Số lượng: (không nhập)');
     expect(e.text).toContain('Email: (không nhập)');
     expect(e.text).toContain('Trang gửi form: (không xác định)');
   });

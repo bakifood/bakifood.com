@@ -5,7 +5,7 @@
 // skipped; with no RESEND_API_KEY the Worker answers 200 without sending (log "dev_fake").
 // Outside development a missing key is a config error (500), never a fake success.
 import { validateContact, type ContactErrors } from '../src/lib/contact-form';
-import { buildEmail, sendResend } from './email';
+import { buildEmail, parseRecipients, sendResend } from './email';
 import { ipBlock, sha256Hex, takeDailySlot, takeRateSlot, vnDay } from './ratelimit';
 import type { Deps, Env } from './types';
 
@@ -83,7 +83,7 @@ export function configError(env: Env): boolean {
   if (env.ENV === 'development') return false;
   const missing =
     !env.DB ||
-    !env.CONTACT_TO ||
+    !parseRecipients(env.CONTACT_TO) ||
     !list(env.ALLOWED_ORIGINS).length ||
     !env.RESEND_API_KEY ||
     !env.TURNSTILE_SECRET_KEY ||
@@ -195,7 +195,13 @@ export async function handleContact(request: Request, env: Env, deps: Deps): Pro
     deps.log('config_error');
     return json(500, { ok: false });
   }
-  const email = buildEmail(data, env.CONTACT_TO ?? '', now);
+  const to = parseRecipients(env.CONTACT_TO);
+  if (!to) {
+    // Only reachable in development (configError() checks the list elsewhere).
+    deps.log('config_error');
+    return json(500, { ok: false });
+  }
+  const email = buildEmail(data, to, now);
   const idem = await sha256Hex(token || `${now}-${data.phone}`);
   const status = await sendResend(deps.fetch, env.RESEND_API_KEY, email, idem);
   if (status < 200 || status >= 300) {

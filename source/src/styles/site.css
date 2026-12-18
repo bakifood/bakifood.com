@@ -2433,6 +2433,48 @@ textarea.input {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
+.buy .row__full {
+  grid-column: 1 / -1;
+}
+/* "Nhận tư vấn" dialog on product pages (contact form, F5) */
+.consult-dialog {
+  margin: auto;
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-xl, 24px);
+  background: transparent;
+  overflow: auto;
+}
+.consult-dialog::backdrop {
+  background: rgb(20 14 8 / 0.55);
+}
+.js .consult-dialog .form-card.reveal {
+  margin: 0;
+  opacity: 1;
+  transform: none;
+}
+.consult-dialog__close {
+  position: sticky;
+  top: 8px;
+  float: right;
+  margin: 8px 8px -48px 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
+.turnstile {
+  min-height: 65px;
+}
 .buy .btn--primary {
   flex-direction: column;
   gap: 2px;
