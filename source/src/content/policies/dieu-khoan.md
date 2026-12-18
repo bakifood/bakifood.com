@@ -1,7 +1,7 @@
 ---
 title: Điều khoản
 order: 5
-updated: 2026-12-02
+updated: 2026-12-18
 sourceUrl: https://bakifood.vn/dieu-khoan/
 changes:
   - type: bỏ
@@ -20,6 +20,14 @@ changes:
     before: " Thông tin của quý khách trong quá trình thanh toán sẽ được mã hóa để đảm bảo an toàn. Sau khi quý khách hoàn thành quá trình đặt hàng, quý khách sẽ thoát khỏi chế độ an toàn."
     after: ""
     reason: Nói về thanh toán trên web; web mới không có thanh toán (F8).
+  - type: sửa
+    before: cung cấp thông tin giá cả chính xác nhất
+    after: cung cấp thông tin giá cả chính xác
+    reason: Bỏ từ ngữ tuyệt đối không có căn cứ (soát quảng cáo B6).
+  - type: sửa
+    before: các biện pháp tốt nhất
+    after: các biện pháp phù hợp
+    reason: Bỏ từ ngữ tuyệt đối không có căn cứ (soát quảng cáo B6).
 ---
 
 Khi quý khách truy cập vào trang web của chúng tôi có nghĩa là quý khách đồng ý với các điều khoản này. Trang web có quyền thay đổi, chỉnh sửa, thêm hoặc lược bỏ bất kỳ phần nào trong Quy định và Điều kiện sử dụng, vào bất cứ lúc nào. Các thay đổi có hiệu lực ngay khi được đăng trên trang web mà không cần thông báo trước. Và khi quý khách tiếp tục sử dụng trang web, sau khi các thay đổi về quy định và điều kiện được đăng tải, có nghĩa là quý khách chấp nhận với những thay đổi đó.
@@ -40,7 +48,7 @@ Quý khách vui lòng kiểm tra thường xuyên để cập nhật những tha
 
 – Chúng tôi có quyền từ chối hoặc hủy đơn hàng của quý khách vì bất kỳ lý do gì vào bất kỳ lúc nào. Chúng tôi có thể hỏi thêm về số điện thoại và địa chỉ trước khi nhận đơn hàng.
 
-– Chúng tôi cam kết sẽ cung cấp thông tin giá cả chính xác nhất cho người tiêu dùng. Tuy nhiên, đôi lúc vẫn có sai sót xảy ra, ví dụ như trường hợp giá sản phẩm không hiển thị chính xác trên trang web hoặc sai giá, tùy theo từng trường hợp chúng tôi sẽ liên hệ hướng dẫn hoặc thông báo hủy đơn hàng đó cho quý khách. Chúng tôi cũng có quyền từ chối hoặc hủy bỏ bất kỳ đơn hàng nào dù đơn hàng đó đã hay chưa được xác nhận hoặc đã bị thanh toán.
+– Chúng tôi cam kết sẽ cung cấp thông tin giá cả chính xác cho người tiêu dùng. Tuy nhiên, đôi lúc vẫn có sai sót xảy ra, ví dụ như trường hợp giá sản phẩm không hiển thị chính xác trên trang web hoặc sai giá, tùy theo từng trường hợp chúng tôi sẽ liên hệ hướng dẫn hoặc thông báo hủy đơn hàng đó cho quý khách. Chúng tôi cũng có quyền từ chối hoặc hủy bỏ bất kỳ đơn hàng nào dù đơn hàng đó đã hay chưa được xác nhận hoặc đã bị thanh toán.
 
 **3\. Thương hiệu và bản quyền**
 
@@ -52,7 +60,7 @@ Quý khách vui lòng kiểm tra thường xuyên để cập nhật những tha
 
 **5\. Quy định về bảo mật**
 
-– Trang web của chúng tôi coi trọng việc bảo mật thông tin và sử dụng các biện pháp tốt nhất bảo vệ thông tin và việc thanh toán của quý khách.
+– Trang web của chúng tôi coi trọng việc bảo mật thông tin và sử dụng các biện pháp phù hợp để bảo vệ thông tin và việc thanh toán của quý khách.
 
 – Quý khách không được sử dụng bất kỳ chương trình, công cụ hay hình thức nào khác để can thiệp vào hệ thống hay làm thay đổi cấu trúc dữ liệu. Trang web cũng nghiêm cấm việc phát tán, truyền bá hay cổ vũ cho bất kỳ hoạt động nào nhằm can thiệp, phá hoại hay xâm nhập vào dữ liệu của hệ thống. Cá nhân hay tổ chức vi phạm sẽ bị tước bỏ mọi quyền lợi cũng như sẽ bị truy tố trước pháp luật nếu cần thiết.
 

@@ -1,13 +1,21 @@
 ---
 title: Chính sách bảo mật
 order: 7
-updated: 2026-12-02
+updated: 2026-12-18
 sourceUrl: https://bakifood.vn/chinh-sach-bao-mat/
 changes:
   - type: sửa
     before: khi đăng ký/mua hàng
     after: khi mua hàng
     reason: Bỏ ý đăng ký tài khoản; web mới không có tài khoản (F8).
+  - type: sửa
+    before: được cam kết bảo mật tuyệt đối theo
+    after: được cam kết bảo mật theo
+    reason: Bỏ từ ngữ tuyệt đối không có căn cứ (soát quảng cáo B6).
+  - type: sửa
+    before: Bảo mật tuyệt đối mọi thông tin giao dịch
+    after: Bảo mật mọi thông tin giao dịch
+    reason: Bỏ từ ngữ tuyệt đối không có căn cứ (soát quảng cáo B6).
 ---
 
 1\. Mục đích thu thập và sử dụng thông tin cá nhân
@@ -56,13 +64,13 @@ Khách hàng có quyền gửi khiếu nại về nội dung bảo mật thông 
 
 ## 7\. Cơ chế tiếp nhận và giải quyết khiếu nại liên quan đến việc thông tin cá nhân khách hàng:
 
-Thông tin cá nhân của khách hàng được cam kết bảo mật tuyệt đối theo chính sách bảo vệ thông tin cá nhân. Việc thu thập và sử dụng thông tin của mỗi khách hàng chỉ được thực hiện khi có sự đồng ý của khách hàng đó trừ những trường hợp pháp luật có quy định khác.
+Thông tin cá nhân của khách hàng được cam kết bảo mật theo chính sách bảo vệ thông tin cá nhân. Việc thu thập và sử dụng thông tin của mỗi khách hàng chỉ được thực hiện khi có sự đồng ý của khách hàng đó trừ những trường hợp pháp luật có quy định khác.
 
 Không sử dụng, không chuyển giao, cung cấp hay tiết lộ cho bên thứ 3 nào về thông tin cá nhân của khách hàng khi không có sự cho phép đồng ý từ khách hàng.
 
 Trong trường hợp máy chủ lưu trữ thông tin bị hacker tấn công dẫn đến mất mát dữ liệu cá nhân khách hàng, chúng tôi sẽ có trách nhiệm thông báo vụ việc cho cơ quan chức năng điều tra xử lý kịp thời và thông báo cho khách hàng được biết.
 
-Bảo mật tuyệt đối mọi thông tin giao dịch trực tuyến của khách hàng bao gồm thông tin hóa đơn kế toán chứng từ số hóa
+Bảo mật mọi thông tin giao dịch trực tuyến của khách hàng bao gồm thông tin hóa đơn kế toán chứng từ số hóa
 
 Ban quản lý yêu cầu các cá nhân khi mua hàng phải cung cấp đầy đủ thông tin cá nhân có liên quan như: Họ và tên, địa chỉ liên lạc, email, điện thoại,…., và chịu trách nhiệm về tính pháp lý của những thông tin trên. Ban quản lý không chịu trách nhiệm cũng như không giải quyết mọi khiếu nại có liên quan đến quyền lợi của thành viên đó nếu xét thấy tất cả thông tin cá nhân của thành viên đó cung cấp khi đăng ký ban đầu là không chính xác.
 
