@@ -36,7 +36,7 @@ Bánh được sản xuất từ các nguyên liệu chọn lọc gồm:
 -   Màu thực phẩm
 -   Axit chanh
 -   Bột nở
--   Chất bảo quản INS266, INS200
+-   Chất bảo quản INS281, INS200
 
 ## Điểm Nổi Bật Của Bánh Bông Lan Mochi Trứng Chảy
 

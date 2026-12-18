@@ -9,7 +9,7 @@ images:
     alt: Bánh trung thu Sầu Riêng Lưu Sa Hạnh Nhân - ảnh 2
   - src: ../../assets/products/banh-trung-thu-sau-rieng-luu-sa-hanh-nhan-3.jpg
     alt: Bánh trung thu Sầu Riêng Lưu Sa Hạnh Nhân - ảnh 3
-ingredients: Nhân sầu riêng (54,7%), bột mì, mật ong, nhân lava sầu riêng (5,3%), dầu thực vật, hạnh nhân lát (3,3%), trứng gà, bột mì nguyên cám, bột củ dền, bột vani, chất tạo màu thực phẩm, chất tạo xốp [INS 500(ii), INS 450(i)] và chất bảo quản (INS 200, INS 266).
+ingredients: Nhân sầu riêng (54,7%), bột mì, mật ong, nhân lava sầu riêng (5,3%), dầu thực vật, hạnh nhân lát (3,3%), trứng gà, bột mì nguyên cám, bột củ dền, bột vani, chất tạo màu thực phẩm, chất tạo xốp [INS 500(ii), INS 450(i)] và chất bảo quản (INS 200, INS 281).
 seasonal: trung-thu
 featured: false
 order: 500
@@ -28,7 +28,7 @@ Bao bọc bên ngoài là lớp vỏ mềm, thơm nhẹ hương mật ong, đư�
 Không chỉ nổi bật bởi hương vị, bánh còn gây ấn tượng với phần nhân đầy đặn và mặt cắt hấp dẫn. Đây là lựa chọn phù hợp để thưởng thức cùng trà, sẻ chia trong những buổi sum họp hoặc kết hợp trong các hộp quà Trung Thu dành tặng người thân, khách hàng và đối tác.
 
 **Thành phần:**  
-Nhân sầu riêng (54,7%), bột mì, mật ong, nhân lava sầu riêng (5,3%), dầu thực vật, hạnh nhân lát (3,3%), trứng gà, bột mì nguyên cám, bột củ dền, bột vani, chất tạo màu thực phẩm, chất tạo xốp \[INS 500(ii), INS 450(i)\] và chất bảo quản (INS 200, INS 266).
+Nhân sầu riêng (54,7%), bột mì, mật ong, nhân lava sầu riêng (5,3%), dầu thực vật, hạnh nhân lát (3,3%), trứng gà, bột mì nguyên cám, bột củ dền, bột vani, chất tạo màu thực phẩm, chất tạo xốp \[INS 500(ii), INS 450(i)\] và chất bảo quản (INS 200, INS 281).
 
 **Giá trị dinh dưỡng trong 100g:**
 

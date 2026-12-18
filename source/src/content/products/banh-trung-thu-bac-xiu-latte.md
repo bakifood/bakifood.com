@@ -9,7 +9,7 @@ images:
     alt: Bánh trung thu Bạc Xỉu Latte - ảnh 2
   - src: ../../assets/products/banh-trung-thu-bac-xiu-latte-3.jpg
     alt: Bánh trung thu Bạc Xỉu Latte - ảnh 3
-ingredients: Nhân cà phê (58,7%), bột mì, mật ong, dầu thực vật, nhân lava kem sữa (4,7%), trứng gà, bột mì nguyên cám, bột cacao, bột vani, chất tạo xốp [INS 500(ii), INS 450(i)] và chất bảo quản (INS 200, INS 266).
+ingredients: Nhân cà phê (58,7%), bột mì, mật ong, dầu thực vật, nhân lava kem sữa (4,7%), trứng gà, bột mì nguyên cám, bột cacao, bột vani, chất tạo xốp [INS 500(ii), INS 450(i)] và chất bảo quản (INS 200, INS 281).
 seasonal: trung-thu
 featured: false
 order: 470
@@ -26,7 +26,7 @@ Bánh Trung Thu Bạc Xỉu Latte là sự kết hợp mới lạ giữa hương
 Với hương vị trẻ trung, dễ thưởng thức, Bạc Xỉu Latte phù hợp dùng cùng trà hoặc cà phê, sẻ chia trong những buổi sum họp và góp mặt trong các hộp quà Trung Thu dành tặng người thân, khách hàng, đối tác.
 
 **Thành phần:**  
-Nhân cà phê (58,7%), bột mì, mật ong, dầu thực vật, nhân lava kem sữa (4,7%), trứng gà, bột mì nguyên cám, bột cacao, bột vani, chất tạo xốp \[INS 500(ii), INS 450(i)\] và chất bảo quản (INS 200, INS 266).
+Nhân cà phê (58,7%), bột mì, mật ong, dầu thực vật, nhân lava kem sữa (4,7%), trứng gà, bột mì nguyên cám, bột cacao, bột vani, chất tạo xốp \[INS 500(ii), INS 450(i)\] và chất bảo quản (INS 200, INS 281).
 
 **Giá trị dinh dưỡng trong 100g:**  
 Năng lượng 396 kcal • Chất đạm 6,4g • Chất béo 14g • Carbohydrate 61g • Natri 101,6mg

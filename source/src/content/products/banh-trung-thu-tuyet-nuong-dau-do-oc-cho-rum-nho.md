@@ -9,7 +9,7 @@ images:
     alt: Bánh trung thu Tuyết Nướng Đậu Đỏ Óc Chó Rum Nho - ảnh 2
   - src: ../../assets/products/banh-trung-thu-tuyet-nuong-dau-do-oc-cho-rum-nho-3.jpg
     alt: Bánh trung thu Tuyết Nướng Đậu Đỏ Óc Chó Rum Nho - ảnh 3
-ingredients: Nhân đậu đỏ (49,3%) gồm đậu đỏ, đường, mạch nha, dầu thực vật và chất bảo quản (INS 200, INS 266); vỏ bánh đào sơn gồm đậu trắng, đậu thận Nhật Bản, đường, dầu thực vật, trứng gà, dầu nhũ hóa, trehalose, siro điều vị, muối, chất tạo ngọt [INS 965(i), INS 420(i)], chất làm dày (INS 1442), chất bảo quản (INS 202), chất điều chỉnh độ acid (INS 330), chất tạo màu hỗn hợp và hương liệu thực phẩm tổng hợp; nhân óc chó (2,7%) và nho khô (1,3%).
+ingredients: Nhân đậu đỏ (49,3%) gồm đậu đỏ, đường, mạch nha, dầu thực vật và chất bảo quản (INS 200, INS 281); vỏ bánh đào sơn gồm đậu trắng, đậu thận Nhật Bản, đường, dầu thực vật, trứng gà, dầu nhũ hóa, trehalose, siro điều vị, muối, chất tạo ngọt [INS 965(i), INS 420(i)], chất làm dày (INS 1442), chất bảo quản (INS 202), chất điều chỉnh độ acid (INS 330), chất tạo màu hỗn hợp và hương liệu thực phẩm tổng hợp; nhân óc chó (2,7%) và nho khô (1,3%).
 seasonal: trung-thu
 featured: false
 order: 460
@@ -28,7 +28,7 @@ Bánh Trung Thu Tuyết Nướng Đậu Đỏ Óc Chó Rum Nho mang đến sự 
 Với hương vị tinh tế cùng kết cấu đa tầng, bánh phù hợp dùng cùng trà, sẻ chia trong những dịp sum họp hoặc góp mặt trong các hộp quà Trung Thu dành tặng người thân, khách hàng và đối tác.
 
 **Thành phần:**  
-Nhân đậu đỏ (49,3%) gồm đậu đỏ, đường, mạch nha, dầu thực vật và chất bảo quản (INS 200, INS 266); vỏ bánh đào sơn gồm đậu trắng, đậu thận Nhật Bản, đường, dầu thực vật, trứng gà, dầu nhũ hóa, trehalose, siro điều vị, muối, chất tạo ngọt \[INS 965(i), INS 420(i)\], chất làm dày (INS 1442), chất bảo quản (INS 202), chất điều chỉnh độ acid (INS 330), chất tạo màu hỗn hợp và hương liệu thực phẩm tổng hợp; nhân óc chó (2,7%) và nho khô (1,3%).
+Nhân đậu đỏ (49,3%) gồm đậu đỏ, đường, mạch nha, dầu thực vật và chất bảo quản (INS 200, INS 281); vỏ bánh đào sơn gồm đậu trắng, đậu thận Nhật Bản, đường, dầu thực vật, trứng gà, dầu nhũ hóa, trehalose, siro điều vị, muối, chất tạo ngọt \[INS 965(i), INS 420(i)\], chất làm dày (INS 1442), chất bảo quản (INS 202), chất điều chỉnh độ acid (INS 330), chất tạo màu hỗn hợp và hương liệu thực phẩm tổng hợp; nhân óc chó (2,7%) và nho khô (1,3%).
 
 **Giá trị dinh dưỡng trong 100g:**  
 Năng lượng 357 kcal • Chất đạm 6,5g • Chất béo 7,7g • Carbohydrate 65,3g • Natri 63mg

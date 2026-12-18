@@ -9,7 +9,7 @@ images:
     alt: Bánh trung thu Dưa Lưới Cam Vàng - ảnh 2
   - src: ../../assets/products/banh-trung-thu-dua-luoi-cam-vang-3.jpg
     alt: Bánh trung thu Dưa Lưới Cam Vàng - ảnh 3
-ingredients: Nhân dưa lưới (60%), bột mì, mật hoa dừa, dầu thực vật, cam sấy (3,3%), bột mì nguyên cám, bột cà rốt, bột vani, chất tạo màu thực phẩm, chất tạo xốp [INS 500(ii), INS 450(i)] và chất bảo quản (INS 200, INS 266).
+ingredients: Nhân dưa lưới (60%), bột mì, mật hoa dừa, dầu thực vật, cam sấy (3,3%), bột mì nguyên cám, bột cà rốt, bột vani, chất tạo màu thực phẩm, chất tạo xốp [INS 500(ii), INS 450(i)] và chất bảo quản (INS 200, INS 281).
 seasonal: trung-thu
 featured: false
 order: 380
@@ -26,7 +26,7 @@ Cam sấy được điểm xuyết trong nhân, thêm vị chua ngọt nhẹ và
 Bánh phù hợp để thưởng thức cùng trà, sẻ chia trong những dịp sum họp hoặc góp mặt trong các hộp quà Trung Thu dành tặng người thân, khách hàng và đối tác.
 
 **Thành phần:**  
-Nhân dưa lưới (60%), bột mì, mật hoa dừa, dầu thực vật, cam sấy (3,3%), bột mì nguyên cám, bột cà rốt, bột vani, chất tạo màu thực phẩm, chất tạo xốp \[INS 500(ii), INS 450(i)\] và chất bảo quản (INS 200, INS 266).
+Nhân dưa lưới (60%), bột mì, mật hoa dừa, dầu thực vật, cam sấy (3,3%), bột mì nguyên cám, bột cà rốt, bột vani, chất tạo màu thực phẩm, chất tạo xốp \[INS 500(ii), INS 450(i)\] và chất bảo quản (INS 200, INS 281).
 
 **Giá trị dinh dưỡng trong 100g:**  
 Năng lượng 369 kcal • Chất đạm 5,1g • Chất béo 7,2g • Carbohydrate 70,9g • Natri 45mg

@@ -9,7 +9,7 @@ images:
     alt: Bánh trung thu Trà Xanh Lưu Sa Hạt Điều - ảnh 2
   - src: ../../assets/products/banh-trung-thu-tra-xanh-luu-sa-hat-dieu-3.jpg
     alt: Bánh trung thu Trà Xanh Lưu Sa Hạt Điều - ảnh 3
-ingredients: Nhân trà xanh (55,3%), bột mì, mật ong, dầu thực vật, nhân lava matcha (4%), hạt điều (4%), trứng gà, bột mì nguyên cám, bột trà xanh, bột vani, chất tạo màu thực phẩm, chất tạo xốp [INS 500(ii), INS 450(i)] và chất bảo quản (INS 200, INS 266).
+ingredients: Nhân trà xanh (55,3%), bột mì, mật ong, dầu thực vật, nhân lava matcha (4%), hạt điều (4%), trứng gà, bột mì nguyên cám, bột trà xanh, bột vani, chất tạo màu thực phẩm, chất tạo xốp [INS 500(ii), INS 450(i)] và chất bảo quản (INS 200, INS 281).
 seasonal: trung-thu
 featured: false
 order: 430
@@ -26,7 +26,7 @@ Bánh Trung Thu Trà Xanh Lưu Sa Hạt Điều mang đến sự hòa quyện gi
 Với hương vị hài hòa cùng kết cấu đa tầng, bánh phù hợp để thưởng thức cùng trà, sẻ chia trong những dịp sum họp hoặc góp mặt trong các hộp quà Trung Thu dành tặng người thân, khách hàng và đối tác.
 
 **Thành phần:**  
-Nhân trà xanh (55,3%), bột mì, mật ong, dầu thực vật, nhân lava matcha (4%), hạt điều (4%), trứng gà, bột mì nguyên cám, bột trà xanh, bột vani, chất tạo màu thực phẩm, chất tạo xốp \[INS 500(ii), INS 450(i)\] và chất bảo quản (INS 200, INS 266).
+Nhân trà xanh (55,3%), bột mì, mật ong, dầu thực vật, nhân lava matcha (4%), hạt điều (4%), trứng gà, bột mì nguyên cám, bột trà xanh, bột vani, chất tạo màu thực phẩm, chất tạo xốp \[INS 500(ii), INS 450(i)\] và chất bảo quản (INS 200, INS 281).
 
 **Giá trị dinh dưỡng trong 100g:**  
 Năng lượng 380 kcal • Chất đạm 6g • Chất béo 12,1g • Carbohydrate 61,7g • Natri 33mg

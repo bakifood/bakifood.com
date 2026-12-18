@@ -9,7 +9,7 @@ images:
     alt: Bánh trung thu Đậu Xanh Trứng Muối Hoàng Kim - ảnh 2
   - src: ../../assets/products/banh-trung-thu-dau-xanh-trung-muoi-hoang-kim-3.jpg
     alt: Bánh trung thu Đậu Xanh Trứng Muối Hoàng Kim - ảnh 3
-ingredients: Nhân đậu xanh (56,7%), bột mì, mật ong, trứng vịt muối (5,3%), dầu thực vật, trứng gà (2%), bột mì nguyên cám, bột củ dền, sữa đặc, bơ, bột trứng muối (0,2%), bột vani, chất tạo màu thực phẩm, chất tạo xốp [INS 500(ii), INS 450(i)] và chất bảo quản (INS 200, INS 266).
+ingredients: Nhân đậu xanh (56,7%), bột mì, mật ong, trứng vịt muối (5,3%), dầu thực vật, trứng gà (2%), bột mì nguyên cám, bột củ dền, sữa đặc, bơ, bột trứng muối (0,2%), bột vani, chất tạo màu thực phẩm, chất tạo xốp [INS 500(ii), INS 450(i)] và chất bảo quản (INS 200, INS 281).
 seasonal: trung-thu
 featured: false
 order: 490
@@ -28,7 +28,7 @@ Phần nhân đậu xanh chiếm 56,7%, mang vị ngọt dịu và kết cấu m
 Mỗi miếng bánh là sự đan xen giữa vị bùi của đậu xanh, vị béo mặn đặc trưng của trứng muối và hương thơm nhẹ từ lớp vỏ. Với màu sắc bắt mắt cùng hương vị dễ thưởng thức, bánh phù hợp dùng trong những buổi sum họp hoặc lựa chọn cho hộp quà Trung Thu gửi tặng người thân, khách hàng và đối tác.
 
 **Thành phần:**  
-Nhân đậu xanh (56,7%), bột mì, mật ong, trứng vịt muối (5,3%), dầu thực vật, trứng gà (2%), bột mì nguyên cám, bột củ dền, sữa đặc, bơ, bột trứng muối (0,2%), bột vani, chất tạo màu thực phẩm, chất tạo xốp \[INS 500(ii), INS 450(i)\] và chất bảo quản (INS 200, INS 266).
+Nhân đậu xanh (56,7%), bột mì, mật ong, trứng vịt muối (5,3%), dầu thực vật, trứng gà (2%), bột mì nguyên cám, bột củ dền, sữa đặc, bơ, bột trứng muối (0,2%), bột vani, chất tạo màu thực phẩm, chất tạo xốp \[INS 500(ii), INS 450(i)\] và chất bảo quản (INS 200, INS 281).
 
 **Giá trị dinh dưỡng trong 100g:**  
 Năng lượng 380 kcal • Chất đạm 7,8g • Chất béo 12,6g • Carbohydrate 59,1g • Natri 123,4mg

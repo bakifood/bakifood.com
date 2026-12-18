@@ -9,7 +9,7 @@ images:
     alt: Bánh trung thu Cẩm Vị Chay Ngũ Hạt - ảnh 2
   - src: ../../assets/products/banh-trung-thu-cam-vi-chay-ngu-hat-3.jpg
     alt: Bánh trung thu Cẩm Vị Chay Ngũ Hạt - ảnh 3
-ingredients: Bột mì, mật hoa dừa, mứt bí, hạt điều, hạt dưa, hạt bí, mứt gừng, mứt sen, vừng trắng, nấm hương, nấm tuyết, sườn chay, dầu thực vật, bột nếp, dầu vừng, ngũ vị hương, nước tương, lá chanh, bột vani, chất tạo màu thực phẩm, chất tạo xốp [INS 500(ii), INS 450(i)], chất bảo quản (INS 200, INS 266) và hỗn hợp tạo bóng thực phẩm.
+ingredients: Bột mì, mật hoa dừa, mứt bí, hạt điều, hạt dưa, hạt bí, mứt gừng, mứt sen, vừng trắng, nấm hương, nấm tuyết, sườn chay, dầu thực vật, bột nếp, dầu vừng, ngũ vị hương, nước tương, lá chanh, bột vani, chất tạo màu thực phẩm, chất tạo xốp [INS 500(ii), INS 450(i)], chất bảo quản (INS 200, INS 281) và hỗn hợp tạo bóng thực phẩm.
 seasonal: trung-thu
 featured: false
 order: 440
@@ -26,7 +26,7 @@ Hạt điều, hạt dưa, hạt bí và vừng trắng tạo vị bùi giòn; h
 Với hương vị đa tầng nhưng cân bằng, Cẩm Vị Chay Ngũ Hạt là lựa chọn phù hợp để thưởng thức cùng trà, dùng trong những dịp sum họp hoặc góp mặt trong các hộp quà Trung Thu dành tặng người thân, khách hàng và đối tác.
 
 **Thành phần:**  
-Bột mì, mật hoa dừa, mứt bí, hạt điều, hạt dưa, hạt bí, mứt gừng, mứt sen, vừng trắng, nấm hương, nấm tuyết, sườn chay, dầu thực vật, bột nếp, dầu vừng, ngũ vị hương, nước tương, lá chanh, bột vani, chất tạo màu thực phẩm, chất tạo xốp \[INS 500(ii), INS 450(i)\], chất bảo quản (INS 200, INS 266) và hỗn hợp tạo bóng thực phẩm.
+Bột mì, mật hoa dừa, mứt bí, hạt điều, hạt dưa, hạt bí, mứt gừng, mứt sen, vừng trắng, nấm hương, nấm tuyết, sườn chay, dầu thực vật, bột nếp, dầu vừng, ngũ vị hương, nước tương, lá chanh, bột vani, chất tạo màu thực phẩm, chất tạo xốp \[INS 500(ii), INS 450(i)\], chất bảo quản (INS 200, INS 281) và hỗn hợp tạo bóng thực phẩm.
 
 **Giá trị dinh dưỡng trong 100g:**  
 Năng lượng 380 kcal • Chất đạm 11,7g • Chất béo 12,8g • Carbohydrate 54,6g • Natri 298,4mg
