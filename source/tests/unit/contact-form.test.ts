@@ -116,3 +116,11 @@ describe('relatedProducts', () => {
     expect(r).not.toContain('a');
   });
 });
+
+describe('F5 wording (01-yeu-cau.md)', () => {
+  it('uses the approved error messages', () => {
+    expect(MESSAGES.quantity.invalid).toBe('Số lượng không hợp lệ');
+    expect(MESSAGES.phone.invalid).toBe('Số điện thoại không hợp lệ');
+    expect(MESSAGES.email.invalid).toBe('Email chưa đúng định dạng');
+  });
+});

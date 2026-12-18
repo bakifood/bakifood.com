@@ -27,10 +27,8 @@ export function parseRecipients(value: string | undefined): string[] | null {
 export function buildEmail(data: ContactInput, to: string[], nowMs: number) {
   const need = NEEDS[data.need];
   const or = (s: string) => s || EMPTY;
-  const subject = ['[Bakifood] Tư vấn', need, data.products]
-    .filter(Boolean)
-    .join(' – ')
-    .slice(0, 150);
+  // 01-yeu-cau.md F5: "[Bakifood.com] Liên hệ tư vấn - <Nhu cầu> - <Họ tên>".
+  const subject = `[Bakifood.com] Liên hệ tư vấn - ${need} - ${data.name}`.slice(0, 150);
   const text = [
     'Thông tin dưới đây do khách tự nhập trên website, chưa được xác minh. Không mở link lạ trong nội dung.',
     '',
@@ -40,8 +38,10 @@ export function buildEmail(data: ContactInput, to: string[], nowMs: number) {
     `Email: ${or(data.email)}`,
     `Sản phẩm quan tâm: ${or(data.products)}`,
     `Số lượng: ${data.quantity === null ? EMPTY : groupThousands(data.quantity)}`,
-    `Địa chỉ / khu vực giao: ${or(data.address)}`,
+    `Địa chỉ/khu vực giao: ${or(data.address)}`,
     `Nội dung: ${or(data.message)}`,
+    // Only sent after consent (validateContact refuses otherwise).
+    `Đã đồng ý: ${data.consent ? 'Có' : 'Không'}`,
     `Trang gửi form: ${data.page || '(không xác định)'}`,
     `Thời gian gửi: ${vnDateTime(nowMs)}`,
   ].join('\n');

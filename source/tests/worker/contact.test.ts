@@ -120,10 +120,10 @@ describe('POST /api/contact (workerd + D1)', () => {
     expect(sent[0].body).toMatchObject({
       to: ['sales@example.com', 'boss@example.com'],
       reply_to: 'a@example.com',
-      subject: '[Bakifood] Tư vấn – Đặt quà – mua số lượng – Set quà Tết Khai Hoa Phú Quý',
+      subject: '[Bakifood.com] Liên hệ tư vấn - Đặt quà – mua số lượng - Nguyễn Văn A',
     });
     expect(sent[0].body.text).toContain('Số lượng: 1.000');
-    expect(sent[0].body.text).toContain('Địa chỉ / khu vực giao: Cầu Giấy, Hà Nội');
+    expect(sent[0].body.text).toContain('Địa chỉ/khu vực giao: Cầu Giấy, Hà Nội');
     expect(sent[0].body.html).toBeUndefined();
     expect(sent[0].headers.get('Idempotency-Key')).toBe(await sha256Hex('tok'));
     expect(logs).toEqual(['ok']);
@@ -410,12 +410,16 @@ describe('helpers', () => {
       'Email',
       'Sản phẩm quan tâm',
       'Số lượng',
-      'Địa chỉ / khu vực giao',
+      'Địa chỉ/khu vực giao',
       'Nội dung',
+      'Đã đồng ý',
       'Trang gửi form',
       'Thời gian gửi',
     ]);
-    expect(e.subject).toBe('[Bakifood] Tư vấn – Tư vấn sản phẩm');
+    expect(e.subject).toBe(
+      `[Bakifood.com] Liên hệ tư vấn - Tư vấn sản phẩm - ${'X'.repeat(200)}`.slice(0, 150),
+    );
+    expect(e.text).toContain('Đã đồng ý: Có');
     expect(e.text).toContain('Số lượng: (không nhập)');
     expect(e.text).toContain('Email: (không nhập)');
     expect(e.text).toContain('Trang gửi form: (không xác định)');

@@ -34,7 +34,7 @@ export interface ContactInput {
   products: string;
   /** Integer 1..100 000, or null when left empty. */
   quantity: number | null;
-  /** "Địa chỉ / khu vực giao". */
+  /** "Địa chỉ/khu vực giao". */
   address: string;
   message: string;
   consent: boolean;
@@ -162,7 +162,7 @@ export const MESSAGES: Record<FieldName, Partial<Record<FieldError, string>>> = 
   email: { invalid: 'Email chưa đúng định dạng' },
   need: { invalid: 'Vui lòng chọn nhu cầu' },
   products: { too_long: 'Tối đa 300 ký tự' },
-  quantity: { invalid: 'Số lượng là số nguyên từ 1 đến 100.000' },
+  quantity: { invalid: 'Số lượng không hợp lệ' },
   address: { too_long: 'Tối đa 200 ký tự' },
   message: { too_long: 'Nội dung tối đa 2000 ký tự' },
   consent: { required: 'Vui lòng đồng ý để Baki liên hệ tư vấn' },
