@@ -3,7 +3,7 @@
 // TODO(devops T7): create the D1 database, then add to top level and env.staging:
 //   "d1_databases": [{ "binding": "DB", "database_name": "bakifood-contact", "database_id": "<id>",
 //                      "migrations_dir": "worker/migrations" }]
-// Until DB is bound the Worker logs "ratelimit_unavailable" and still sends (10.1).
+// Until DB is bound, staging/production answer 500 config_error (no unprotected sending).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bakifood-com",
@@ -33,10 +33,11 @@
       "name": "bakifood-com-staging",
       "workers_dev": true,
       "triggers": { "crons": ["0 * * * *"] },
-      // ALLOWED_ORIGINS / ALLOWED_HOSTNAMES: fill in the *.workers.dev address once known (T7).
+      // Fill in once known (T7): ALLOWED_ORIGINS / ALLOWED_HOSTNAMES = the *.workers.dev address,
+      // CONTACT_TO = a test mailbox (not the company inbox). Empty values -> 500 config_error.
       "vars": {
         "ENV": "staging",
-        "CONTACT_TO": "bakerbakingfood@gmail.com",
+        "CONTACT_TO": "",
         "ALLOWED_ORIGINS": "",
         "ALLOWED_HOSTNAMES": "",
         "RATE_LIMIT_MAX": "10",

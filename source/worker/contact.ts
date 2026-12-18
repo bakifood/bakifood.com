@@ -68,27 +68,34 @@ async function verifyTurnstile(env: Env, deps: Deps, token: string, ip: string):
     });
     const out = (await res.json()) as { success?: boolean; hostname?: string; action?: string };
     if (out.success !== true) return false;
-    if (env.TURNSTILE_TEST_MODE) return true;
+    if (env.TURNSTILE_TEST_MODE === '1') return true;
     return list(env.ALLOWED_HOSTNAMES).includes(out.hostname ?? '') && out.action === 'contact';
   } catch {
     return false;
   }
 }
 
+/**
+ * 0. Configuration guard. Anything other than ENV=development (including a missing or unknown
+ * ENV) must have every secret, binding and recipient; production must never use test keys.
+ */
+export function configError(env: Env): boolean {
+  if (env.ENV === 'development') return false;
+  const missing =
+    !env.DB ||
+    !env.CONTACT_TO ||
+    !list(env.ALLOWED_ORIGINS).length ||
+    !env.RESEND_API_KEY ||
+    !env.TURNSTILE_SECRET_KEY ||
+    !env.IP_HASH_SALT;
+  if (missing) return true;
+  if (env.ENV === 'staging') return false;
+  return env.TURNSTILE_TEST_MODE !== undefined || TEST_SECRET.test(env.TURNSTILE_SECRET_KEY ?? '');
+}
+
 export async function handleContact(request: Request, env: Env, deps: Deps): Promise<Response> {
   const dev = env.ENV === 'development';
-  const prod = env.ENV === 'production';
-
-  // 0. Configuration guard: production must never run with test keys.
-  if (
-    prod &&
-    (env.TURNSTILE_TEST_MODE ||
-      TEST_SECRET.test(env.TURNSTILE_SECRET_KEY ?? '') ||
-      !env.TURNSTILE_SECRET_KEY ||
-      !env.RESEND_API_KEY ||
-      !env.IP_HASH_SALT ||
-      !env.CONTACT_TO)
-  ) {
+  if (configError(env)) {
     deps.log('config_error');
     return json(500, { ok: false });
   }
@@ -151,9 +158,6 @@ export async function handleContact(request: Request, env: Env, deps: Deps): Pro
       deps.log('turnstile_fail');
       return json(403, { ok: false });
     }
-  } else if (!dev) {
-    deps.log('config_error');
-    return json(500, { ok: false });
   }
 
   // 6. Rate limit + daily cap. D1 failure: still send (do not lose the lead).
@@ -179,13 +183,12 @@ export async function handleContact(request: Request, env: Env, deps: Deps): Pro
     } catch {
       deps.log('ratelimit_unavailable');
     }
-  } else if (!dev) {
-    deps.log('ratelimit_unavailable');
   }
 
   // 7. Send via Resend (or fake in development without a key).
   if (!env.RESEND_API_KEY) {
     if (dev) {
+      // Only reachable in development: configError() requires the key elsewhere.
       deps.log('dev_fake');
       return json(200, { ok: true, dev: true });
     }
