@@ -22,12 +22,19 @@
   },
   // Custom domain: Cloudflare creates the DNS record + certificate for the apex.
   "routes": [{ "pattern": "bakifood.com", "custom_domain": true }],
-  // TODO(after bakifood.com is live): set workers_dev back to false (02-ky-thuat.md 12).
-  // Temporarily true so the site is reachable on *.workers.dev while the domain activates.
-  "workers_dev": true,
+  // bakifood.com is live: no *.workers.dev copy of the site (02-ky-thuat.md 12).
+  "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true },
   "triggers": { "crons": ["0 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bakifood-contact",
+      "database_id": "e66fec88-3798-48b6-afc6-b77589e0f8c8",
+      "migrations_dir": "worker/migrations",
+    },
+  ],
   "vars": {
     "ENV": "production",
     "ALLOWED_ORIGINS": "https://bakifood.com",
