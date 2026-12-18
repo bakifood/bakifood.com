@@ -2,8 +2,19 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
-import rehypeSanitize from 'rehype-sanitize';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import tailwindcss from '@tailwindcss/vite';
+import { existsSync, readFileSync } from 'node:fs';
+
+// PUBLIC_SITE_ENV: empty = local build only; deploys go through scripts/build-for.mjs,
+// which sets "staging" or "production". Anything else is a typo -> fail the build (G7).
+const fromDotEnv = existsSync('.env')
+  ? (readFileSync('.env', 'utf8').match(/^PUBLIC_SITE_ENV=(.*)$/m)?.[1] ?? '').trim()
+  : '';
+const siteEnv = process.env.PUBLIC_SITE_ENV ?? fromDotEnv;
+if (!['', 'staging', 'production'].includes(siteEnv)) {
+  throw new Error(`PUBLIC_SITE_ENV must be "staging", "production" or empty, got "${siteEnv}"`);
+}
 
 // https://docs.astro.build
 export default defineConfig({
@@ -19,7 +30,16 @@ export default defineConfig({
     // raw HTML inside Markdown is dropped and the resulting HTML is sanitized.
     processor: unified({
       remarkRehype: { allowDangerousHtml: false },
-      rehypePlugins: [rehypeSanitize],
+      rehypePlugins: [
+        [
+          rehypeSanitize,
+          {
+            ...defaultSchema,
+            // Links allowed by the import rules: http, https, mailto, tel.
+            protocols: { ...defaultSchema.protocols, href: ['http', 'https', 'mailto', 'tel'] },
+          },
+        ],
+      ],
     }),
   },
   integrations: [
