@@ -4,6 +4,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { findCspProblems } from './lib/csp-check.mjs';
+import { findAdminProblems } from './lib/check-admin.mjs';
 
 async function* htmlFiles(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -34,4 +35,10 @@ async function* htmlFiles(dir) {
     process.exit(1);
   }
   console.log(`check-dist: ${files} HTML files OK (no inline script/style, no on*=)`);
+  const admin = await findAdminProblems(dist);
+  if (admin.length) {
+    console.error(`check-dist: /admin/ problems:\n  ${admin.join('\n  ')}`);
+    process.exit(1);
+  }
+  console.log('check-dist: /admin/ OK (bundle, config, CSP, noindex, not in sitemap)');
 }

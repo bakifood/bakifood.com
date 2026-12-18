@@ -5,7 +5,8 @@ import { unified } from '@astrojs/markdown-remark';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import tailwindcss from '@tailwindcss/vite';
 import rehypeTel from './src/lib/rehype-tel.mjs';
-import { existsSync, readFileSync } from 'node:fs';
+import sveltiaCms from './src/integrations/sveltia-cms.mjs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 // PUBLIC_SITE_ENV: empty = local build only; deploys go through scripts/build-for.mjs,
 // which sets "staging" or "production". Anything else is a typo -> fail the build (G7).
@@ -16,6 +17,16 @@ const siteEnv = process.env.PUBLIC_SITE_ENV ?? fromDotEnv;
 if (!['', 'staging', 'production'].includes(siteEnv)) {
   throw new Error(`PUBLIC_SITE_ENV must be "staging", "production" or empty, got "${siteEnv}"`);
 }
+
+// /tin-tuc/ only goes in the sitemap when a post is published (it is noindex otherwise, F9).
+const POSTS = 'src/content/posts';
+const hasPublishedPosts =
+  existsSync(POSTS) &&
+  readdirSync(POSTS).some((f) => {
+    if (!f.endsWith('.md')) return false;
+    const frontmatter = readFileSync(`${POSTS}/${f}`, 'utf8').split(/^---\s*$/m)[1] ?? '';
+    return !/^draft:\s*true\s*$/m.test(frontmatter);
+  });
 
 // https://docs.astro.build
 export default defineConfig({
@@ -46,8 +57,10 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: (page) =>
+        !page.includes('/404') && (hasPublishedPosts || !page.includes('/tin-tuc/')),
     }),
+    sveltiaCms({ siteEnv }),
   ],
   vite: {
     plugins: [tailwindcss()],
