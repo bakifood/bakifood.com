@@ -51,4 +51,61 @@ describe('CMS upload guard (F17)', () => {
     expect(input.value).toBe('');
     expect(notify).toHaveBeenCalledOnce();
   });
+
+  function guard(clipboard?: unknown) {
+    const listeners: Record<string, (e: unknown) => void> = {};
+    const win = {
+      HTMLInputElement: class {},
+      navigator: { clipboard },
+      addEventListener: (t: string, fn: (e: unknown) => void) => (listeners[t] = fn),
+    };
+    const notify = vi.fn();
+    installUploadGuard(win as unknown as Window, notify);
+    return { listeners, notify };
+  }
+  const pasteEvent = (files: unknown[]) => ({
+    clipboardData: { files },
+    preventDefault: vi.fn(),
+    stopImmediatePropagation: vi.fn(),
+  });
+
+  it('stops a pasted image over 10 MB or of another type (review G5)', () => {
+    const { listeners, notify } = guard();
+    for (const f of [
+      file('image.png', 'image/png', 11 * 1024 * 1024),
+      file('image.gif', 'image/gif'),
+    ]) {
+      const e = pasteEvent([f]);
+      listeners.paste(e);
+      expect(e.preventDefault).toHaveBeenCalled();
+      expect(e.stopImmediatePropagation).toHaveBeenCalled();
+    }
+    expect(notify).toHaveBeenCalledTimes(2);
+  });
+
+  it('lets text and good pasted images through', () => {
+    const { listeners, notify } = guard();
+    for (const files of [[], [file('image.png', 'image/png')], [file('', 'image/jpeg')]]) {
+      const e = pasteEvent(files);
+      listeners.paste(e);
+      expect(e.preventDefault).not.toHaveBeenCalled();
+    }
+    expect(notify).not.toHaveBeenCalled();
+  });
+
+  it('filters the image field paste button (navigator.clipboard.read)', async () => {
+    const item = (type: string, size: number) => ({
+      types: [type],
+      getType: async () => ({ size, type }),
+    });
+    let items = [item('image/png', 11 * 1024 * 1024)];
+    const clipboard = { read: async () => items };
+    const { notify } = guard(clipboard);
+    expect(await clipboard.read()).toEqual([]);
+    expect(notify).toHaveBeenCalledOnce();
+    items = [item('image/webp', 2000)];
+    const ok = await clipboard.read();
+    expect(ok).toHaveLength(1);
+    expect(await ok[0].getType('image/webp')).toEqual({ size: 2000, type: 'image/webp' });
+  });
 });

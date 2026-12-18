@@ -5,6 +5,7 @@ import { unified } from '@astrojs/markdown-remark';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import tailwindcss from '@tailwindcss/vite';
 import rehypeTel from './src/lib/rehype-tel.mjs';
+import remarkCmsImages from './src/lib/remark-cms-images.mjs';
 import sveltiaCms from './src/integrations/sveltia-cms.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { loadEnv } from 'vite';
@@ -53,6 +54,8 @@ export default defineConfig({
     // Content imported from bakifood.vn is untrusted (02-ky-thuat.md, 8.1):
     // raw HTML inside Markdown is dropped and the resulting HTML is sanitized.
     processor: unified({
+      // Images picked from the CMS shared library point into src/assets/ (review G5).
+      remarkPlugins: [remarkCmsImages],
       remarkRehype: { allowDangerousHtml: false },
       rehypePlugins: [
         [

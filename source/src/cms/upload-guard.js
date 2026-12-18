@@ -1,6 +1,8 @@
 // Upload guard for /admin/ (F17): Sveltia CMS checks max_file_size only on the converted WebP,
 // so a 30 MB photo would be accepted. Staff must get a clear Vietnamese refusal instead, before
-// the CMS sees the file: originals over 10 MB, or anything but JPG/PNG/WebP.
+// the CMS sees the file: originals over 10 MB, or anything but JPG/PNG/WebP. Covers the file
+// picker, drag and drop, pasting into the text editor and the image field's "paste" button
+// (review G5).
 
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 export const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -24,6 +26,16 @@ export function checkUpload(files) {
   }
   return null;
 }
+
+/** Pasted images often have no usable file name: name them after their type. */
+const named = (f) =>
+  /.w+$/.test(f.name ?? '')
+    ? f
+    : {
+        name: `anh-dan.${f.type.split('/')[1]?.replace('+xml', '') ?? ''}`,
+        type: f.type,
+        size: f.size,
+      };
 
 /**
  * Stop bad files in the capture phase, before the CMS handlers run.
@@ -57,4 +69,42 @@ export function installUploadGuard(win, notify = (m) => win.alert(m)) {
     },
     true,
   );
+  // Ctrl+V of an image into the rich text editor (Sveltia uploads it). Text pastes are untouched.
+  win.addEventListener(
+    'paste',
+    (e) => {
+      const images = Array.from(e.clipboardData?.files ?? []).filter((f) =>
+        f.type.startsWith('image/'),
+      );
+      const problem = images.length ? checkUpload(images.map(named)) : null;
+      if (!problem) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      notify(problem);
+    },
+    true,
+  );
+  // The image field's "paste" button reads navigator.clipboard directly, with no event to catch.
+  const clip = win.navigator?.clipboard;
+  if (clip?.read) {
+    const read = clip.read.bind(clip);
+    clip.read = async () => {
+      const out = [];
+      for (const item of await read()) {
+        const type = item.types.find((t) => t.startsWith('image/'));
+        if (!type) {
+          out.push(item);
+          continue;
+        }
+        const blob = await item.getType(type);
+        const problem = checkUpload([named({ name: '', type, size: blob.size })]);
+        if (problem) {
+          notify(problem);
+          return [];
+        }
+        out.push({ types: [type], getType: async () => blob });
+      }
+      return out;
+    };
+  }
 }
