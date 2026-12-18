@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "banh-quy-keo-healthy",
+    "name": "Bánh quy & kẹo healthy",
+    "description": "",
+    "image": "",
+    "order": 10
+  },
+  {
+    "slug": "san-pham-banh-keo-tet",
+    "name": "Sản phẩm bánh kẹo Tết",
+    "description": "",
+    "image": "",
+    "order": 20
+  },
+  {
+    "slug": "bst-set-qua-tet",
+    "name": "BST Set quà Tết",
+    "description": "",
+    "image": "",
+    "order": 30
+  },
+  {
+    "slug": "banh-trung-thu",
+    "name": "Bánh Trung Thu",
+    "description": "",
+    "image": "",
+    "order": 40
+  }
+]

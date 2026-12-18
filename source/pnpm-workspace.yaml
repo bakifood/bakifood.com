@@ -1,0 +1,10 @@
+# Supply-chain settings (02-ky-thuat.md, section 12).
+# Do not install versions published less than 7 days ago.
+minimumReleaseAge: 10080
+# pnpm >= 11 replaced onlyBuiltDependencies with allowBuilds.
+# Only these packages may run install scripts.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+  '@tailwindcss/oxide': true

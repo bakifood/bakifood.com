@@ -1,0 +1,51 @@
+{
+  "bagel-chips-pho-mai-baki-fo": {
+    "slug": "bagel-chips-pho-mai-baki-foods",
+    "name": "Bagel Chips Phô Mai Baki Foods",
+    "note": "Sửa slug và tên lỗi chính tả (Baki Fô -> Baki Foods); slug cũ ghi vào oldSlugs"
+  },
+  "banh-trung-thu-khoai-mon-mochi-cha-bong-trung-muoi-2": {
+    "mergeInto": "banh-trung-thu-khoai-mon-mochi-cha-bong-trung-muoi",
+    "note": "Trùng tên hoàn toàn và cùng thành phần với mục giữ lại"
+  },
+  "bagel-chips-bo-toi-gion-tan-healthy-snack-thom-ngon": {
+    "mergeInto": "bagel-chips-bo-toi-baki-foods",
+    "note": "Cùng sản phẩm Bagel Chips Bơ Tỏi (ví dụ trùng trong 02-ky-thuat.md mục 8)"
+  },
+  "banh-trung-thu-thap-cam-dac-biet-320g": {
+    "note": "CEO 18/12/2026: giữ riêng, không gộp với banh-trung-thu-thap-cam-dac-biet"
+  },
+  "banh-deo-dau-xanh-trung-muoi-hoang-kim-320g": {
+    "note": "CEO 18/12/2026: giữ riêng, không gộp với banh-deo-dau-xanh-trung-muoi"
+  },
+  "banh-trung-thu-tra-xanh-hat-dieu-320g": {
+    "note": "CEO 18/12/2026: giữ riêng, không gộp với banh-tra-xanh-hat-dieu"
+  },
+  "banh-bong-lan-mochi-trung-chay": {
+    "note": "CEO 18/12/2026: giữ riêng, không gộp với banh-bong-lan-mochi-trung-muoi-baki-foods"
+  },
+  "set-qua-tet-khai-hoa-phu-quy": {
+    "featured": true
+  },
+  "banh-tao-do-me-den-oc-cho-240g": {
+    "featured": true
+  },
+  "bagel-chips-bo-toi-baki-foods": {
+    "featured": true
+  },
+  "keo-nougat-viet-quat-kem-sua-baki-foods": {
+    "featured": true
+  },
+  "banh-healthy-biscotti-mix-vi-eat-clean": {
+    "featured": true
+  },
+  "banh-bong-lan-mochi-trung-muoi-baki-foods": {
+    "featured": true
+  },
+  "set-qua-tet-khai-gio-loc-vang": {
+    "featured": true
+  },
+  "bo-dau-phong": {
+    "featured": true
+  }
+}

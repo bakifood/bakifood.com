@@ -28,3 +28,11 @@ docs/tmp/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Astro / Cloudflare / test output (T1)
+.astro/
+.wrangler/
+.dev.vars*
+test-results/
+playwright-report/
+lighthouse/

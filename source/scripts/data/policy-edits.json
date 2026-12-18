@@ -1,0 +1,60 @@
+{
+  "doi-tra-hoan-tien": [
+    {
+      "type": "sửa",
+      "before": "0777 333 888",
+      "after": "0777.333.868",
+      "reason": "Sửa số hotline sai (F8, Q9). Áp dụng cho cả 3 chỗ trong trang."
+    }
+  ],
+  "kiem-hang": [
+    {
+      "type": "bỏ",
+      "before": "-   Sau khi đặt hàng thành công tại website [bakifood.vn](http://bakifood.vn/), bạn sẽ nhận được email để xác nhận đơn hàng, trong đó bao gồm nội dung chi tiết đơn hàng đã đặt thành công và gọi điện xác nhận đơn hàng từ bộ phận chăm sóc khách hàng từ Bakifood.\n",
+      "after": "",
+      "reason": "Nói về đặt hàng/thanh toán trên web và email xác nhận đơn tự động; web mới không có giỏ hàng (F8)."
+    },
+    {
+      "type": "sửa",
+      "before": "0777 333 888",
+      "after": "0777.333.868",
+      "reason": "Sửa số hotline sai (F8, Q9)."
+    }
+  ],
+  "huong-dan-mua-hang": [
+    {
+      "type": "bỏ",
+      "before": "**Bước 2:** Click và sản phẩm muốn mua, màn hình hiển thị ra pop up với các lựa chọn sau\n\nNếu bạn muốn tiếp tục mua hàng: Bấm vào phần tiếp tục mua hàng để lựa chọn thêm sản phẩm vào giỏ hàng\n\nNếu bạn muốn xem giỏ hàng để cập nhật sản phẩm: Bấm vào xem giỏ hàng\n\nNếu bạn muốn đặt hàng và thanh toán cho sản phẩm này vui lòng bấm vào: Đặt hàng và thanh toán\n\n**Bước 3:** Lựa chọn thông tin tài khoản thanh toán\n\nNếu bạn đã có tài khoản vui lòng nhập thông tin tên đăng nhập là email và mật khẩu vào mục đã có tài khoản trên hệ thống\n\nNếu bạn chưa có tài khoản và muốn đăng ký tài khoản vui lòng điền các thông tin cá nhân để tiếp tục đăng ký tài khoản. Khi có tài khoản bạn sẽ dễ dàng theo dõi được đơn hàng của mình\n\nNếu bạn muốn mua hàng mà không cần tài khoản vui lòng nhấp chuột vào mục đặt hàng không cần tài khoản\n\n**Bước 4:** Điền các thông tin của bạn để nhận đơn hàng, lựa chọn hình thức thanh toán và vận chuyển cho đơn hàng của mình\n\n**Bước 5:** Xem lại thông tin đặt hàng, điền chú thích và gửi đơn hàng\n\n",
+      "after": "",
+      "reason": "Bước 2-5 là giỏ hàng, tài khoản, đặt hàng và thanh toán trên web; web mới không còn (F8). Trang còn rất ngắn: CEO xem có cần viết lại hướng dẫn đặt qua Zalo/hotline không (không tự viết điều khoản mới)."
+    }
+  ],
+  "dieu-khoan": [
+    {
+      "type": "bỏ",
+      "before": "– Quý khách phải đăng ký tài khoản với thông tin xác thực về bản thân và phải cập nhật nếu có bất kỳ thay đổi nào. Mỗi người truy cập phải có trách nhiệm với mật khẩu, tài khoản và hoạt động của mình trên web. Hơn nữa, quý khách phải thông báo cho chúng tôi biết khi tài khoản bị truy cập trái phép. Chúng tôi không chịu bất kỳ trách nhiệm nào, dù trực tiếp hay gián tiếp, đối với những thiệt hại hoặc mất mát gây ra do quý khách không tuân thủ quy định.\n\n",
+      "after": "",
+      "reason": "Nói về đăng ký tài khoản; web mới không có tài khoản (F8)."
+    },
+    {
+      "type": "bỏ",
+      "before": "– Trong suốt quá trình đăng ký, quý khách đồng ý nhận email quảng cáo từ website. Sau đó, nếu không muốn tiếp tục nhận mail, quý khách có thể từ chối bằng cách nhấp vào đường link ở dưới cùng trong mọi email quảng cáo.\n\n",
+      "after": "",
+      "reason": "Nói về quá trình đăng ký tài khoản (F8)."
+    },
+    {
+      "type": "bỏ",
+      "before": " Thông tin của quý khách trong quá trình thanh toán sẽ được mã hóa để đảm bảo an toàn. Sau khi quý khách hoàn thành quá trình đặt hàng, quý khách sẽ thoát khỏi chế độ an toàn.",
+      "after": "",
+      "reason": "Nói về thanh toán trên web; web mới không có thanh toán (F8)."
+    }
+  ],
+  "bao-mat": [
+    {
+      "type": "sửa",
+      "before": "khi đăng ký/mua hàng",
+      "after": "khi mua hàng",
+      "reason": "Bỏ ý đăng ký tài khoản; web mới không có tài khoản (F8)."
+    }
+  ]
+}
