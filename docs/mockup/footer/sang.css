@@ -1,0 +1,124 @@
+/* Mô phỏng "nền sáng tông kem" cho phong cách B (CEO góp ý 18/12/2026).
+   File này CHỈ để xem; dev áp theo danh sách thay đổi trong báo cáo (theme-b.css / site.css). */
+
+[data-theme='b'] {
+  /* Thang kem/be: phân biệt khối liền nhau bằng sắc đậm nhạt */
+  --cream-50: #fffdf8;   /* thẻ, ô trắng ấm */
+  --bg: #fbf6ec;         /* nền trang (giữ) */
+  --cream: #f7f0e3;      /* khối BST Tết, khối Gia công (giữ) */
+  --bg-soft: #f4ebdb;    /* khối Uy tín, Nổi bật (giữ) */
+  --sand: #efe3cc;       /* MỚI: footer, dải tư vấn — kem đậm nhất */
+  --line: #e8dcc7;       /* giữ */
+  --line-strong: #dccbae;/* MỚI: viền khối, viền nút trên nền kem */
+  --gold-ink: #7a5c22;   /* ĐỔI từ #8a6a2a: 4,5:1 trên mọi sắc kem (cũ 4,3:1 trên #f4ebdb, chưa đạt) */
+  --green-ink: var(--leaf-800); /* MỚI: chữ/link xanh trên nền kem (5,9–7,1:1). leaf-700 chỉ 4,0–4,3 trên kem */
+}
+
+/* ---------- Họa tiết nhẹ (dev: đưa SVG thành file trong public/, không dùng data URI nếu CSP img-src chặn) ---------- */
+[data-theme='b'] .pattern-mai {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='%23c9a45c' fill-opacity='.16'%3E%3Ccircle cx='28' cy='22' r='3'/%3E%3Ccircle cx='34' cy='26.5' r='3'/%3E%3Ccircle cx='31.7' cy='33.5' r='3'/%3E%3Ccircle cx='24.3' cy='33.5' r='3'/%3E%3Ccircle cx='22' cy='26.5' r='3'/%3E%3C/g%3E%3Cg fill='%23c9a45c' fill-opacity='.1'%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='56' cy='0' r='2'/%3E%3Ccircle cx='0' cy='56' r='2'/%3E%3Ccircle cx='56' cy='56' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-theme='b'] .pattern-leaf {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M52 18C36 18 28 26 28 36c0 3 1 5.5 2.4 7.5C33 35 39 29 46 26c-6 4.5-10 10.5-12 18.5 1.5.9 3.5 1.5 6 1.5 9 0 14-9 12-28z' fill='%2380bd41' fill-opacity='.09'/%3E%3C/svg%3E");
+}
+
+/* ---------- Header: nút đổi chữ "Liên hệ tư vấn" (chỉ đổi chữ trong Header.astro) ---------- */
+
+/* ---------- Dải chữ chạy: choco/vàng → xanh thương hiệu, chữ tối 7,0:1 ---------- */
+[data-theme='b'] .ribbon { background: var(--brand); color: var(--on-brand); }
+[data-theme='b'] .ribbon .marquee__track span::after { background: var(--on-brand); }
+
+/* ---------- Khối BST Tết (.lux): đỏ đô → kem + họa tiết hoa mai vàng nhạt, điểm đỏ ở chữ nhấn ---------- */
+.lux {
+  background-color: var(--cream);
+  color: var(--body);
+  border-block: 1px solid var(--line);
+}
+.lux h2 { color: var(--ink); }
+.lux h2 em { color: var(--red); }                 /* đỏ Tết 5,8:1 trên kem */
+.lux .eyebrow { color: var(--red); }
+.lux .eyebrow::before { background: var(--red); }
+.lux .perks .icon { color: var(--leaf-700); }     /* icon (không phải chữ) cần 3:1 → 4,3:1 */
+.lux__media .frame { border-color: var(--line-strong); }
+.lux__media .pic { box-shadow: var(--shadow-lg); }
+.lux .carousel__nav button { background: var(--cream-50); border-color: var(--line-strong); color: var(--ink); }
+.lux .carousel__nav button:hover { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.lux .carousel__bar { background: var(--line-strong); }
+.lux .carousel__bar i { background: var(--green-ink); }
+.lux .p-card { background: var(--cream-50); border: 1px solid var(--line); }
+.lux .btn--outline { border-color: var(--ink); --fg-btn: var(--ink); }
+.lux .btn--outline:hover { --bg-btn: var(--cream-50); }
+
+/* ---------- Khối Gia công (.b2b): nâu đậm → kem + họa tiết lá xanh nhạt ---------- */
+[data-theme='b'] .b2b {
+  background-color: var(--cream);
+  color: var(--body);
+  border-block: 1px solid var(--line);
+}
+[data-theme='b'] .b2b h2, [data-theme='b'] .b2b h3 { color: var(--ink); }
+[data-theme='b'] .b2b h2 em { color: var(--green-ink) !important; }
+[data-theme='b'] .b2b .eyebrow { color: var(--green-ink); }
+[data-theme='b'] .b2b .eyebrow::before { background: var(--brand); }
+[data-theme='b'] .b2b ul.ticks .icon { color: var(--leaf-700); }
+[data-theme='b'] .b2b .btn--ghost-light { border-color: var(--ink); --fg-btn: var(--ink); }   /* dev: đổi class sang btn--outline */
+[data-theme='b'] .b2b .btn--ghost-light:hover { --bg-btn: var(--cream-50); }
+[data-theme='b'] .stat { background: var(--cream-50); border: 1px solid var(--line); }
+[data-theme='b'] .stat b { color: var(--green-ink); }
+[data-theme='b'] .steps::before { background: var(--line-strong); }
+[data-theme='b'] .steps::after { background: var(--brand); }
+[data-theme='b'] .step .num { background: var(--cream-50); border-color: var(--brand); color: var(--ink); }
+[data-theme='b'] .step.is-on .num { background: var(--brand); color: var(--on-brand); }
+[data-theme='b'] .step p { color: var(--muted); }
+
+/* ---------- Huy hiệu chứng nhận: vòng nâu đen → vòng xanh thương hiệu, chữ tối 7,0:1 ---------- */
+[data-theme='b'] .cert { background: var(--cream-50); border-color: var(--line); }
+[data-theme='b'] .cert i { background: var(--brand); color: var(--on-brand); box-shadow: 0 0 0 4px var(--leaf-100); }
+
+/* ---------- Logo đối tác: ô trắng ấm đồng đều (nhiều logo JPG có nền trắng) ---------- */
+.partner-tile {
+  display: grid; place-items: center; flex: none;
+  width: 168px; height: 84px; padding: 12px 18px;
+  border-radius: var(--r-md); background: #fff; border: 1px solid var(--line);
+}
+.partner-tile img { max-width: 100%; max-height: 52px; width: auto; height: auto; object-fit: contain; }
+.partners .marquee { --gap: 16px; }
+@media (max-width: 640px) { .partner-tile { width: 132px; height: 68px; padding: 10px 14px; } .partner-tile img { max-height: 40px; } }
+
+/* ---------- Dải "Đặt số lượng lớn" (.b2b-band, trang danh mục/chi tiết): xanh đậm → kem đậm ---------- */
+[data-theme='b'] .b2b-band { background: var(--sand); color: var(--body); border: 1px solid var(--line-strong); }
+[data-theme='b'] .b2b-band h2 { color: var(--ink); }
+
+/* ---------- FOOTER: nâu đen → kem đậm, mép trên hình bánh quy, logo xanh ---------- */
+[data-theme='b'] .site-footer {
+  background: var(--sand);
+  color: var(--body);                 /* 8,5:1 */
+  padding-top: calc(var(--s9) + 8px);
+}
+[data-theme='b'] .site-footer::before {   /* mép răng cưa tròn như mép bánh quy, cùng màu khối phía trên */
+  content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 16px;
+  background: radial-gradient(circle at 14px 0, var(--bg) 13px, transparent 14px) repeat-x;
+  background-size: 28px 16px;
+}
+[data-theme='b'] .site-footer a { color: var(--ink); }                        /* 12,8:1 */
+[data-theme='b'] .site-footer a:hover { color: var(--green-ink); }           /* 5,9:1 */
+[data-theme='b'] .site-footer p b { color: var(--ink); }
+[data-theme='b'] .footer-grid .footer-h { color: var(--ink); font-family: var(--font-head); font-size: 1.1875rem; font-weight: 600; }
+[data-theme='b'] .footer-grid .footer-h::after { content: ''; display: block; width: 28px; height: 2px; margin-top: 8px; background: var(--brand); border-radius: 2px; }
+[data-theme='b'] .socials a { border-color: var(--line-strong); color: var(--ink); background: var(--cream-50); }
+[data-theme='b'] .socials a:hover { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+[data-theme='b'] .bct { border: 1px solid var(--line-strong); }
+[data-theme='b'] .footer-bottom { border-top-color: var(--line-strong); color: var(--muted); }  /* 5,4:1 */
+[data-theme='b'] .footer-word {
+  color: var(--brand); opacity: .16;   /* trang trí: xanh lá mờ trên kem, chữ nghiêng như cũ */
+  font-style: italic;
+}
+
+/* Thanh dưới trên điện thoại: viền kem cho hợp */
+[data-theme='b'] .dock { border-top: 1px solid var(--line); }
+
+/* ---------- Chỉ cho trang mô phỏng ---------- */
+.sim-note { position: fixed; left: 16px; bottom: 16px; z-index: 70; max-width: 260px; padding: 10px 14px; border-radius: var(--r-md); background: var(--cream-50); border: 1px solid var(--line-strong); box-shadow: var(--shadow-md); font-size: var(--fs-xs); color: var(--body); }
+.sim-note b { color: var(--ink); }
+@media (max-width: 960px) { .sim-note { display: none; } }
+.hero-b--short { min-height: 0; }
+.hero-b--short .container { padding-block: calc(var(--header-h) + 48px) 64px; }

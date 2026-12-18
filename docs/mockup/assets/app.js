@@ -321,3 +321,12 @@
   });
   qsa('[data-close-demo]').forEach(function (b) { b.addEventListener('click', function () { b.parentElement.remove(); }); });
 })();
+/* Kiểm tra tràn ngang (chỉ khi ?debug=overflow) */
+if (/debug=overflow/.test(location.search)) setTimeout(function () {
+  var w = document.documentElement.clientWidth, out = [];
+  document.querySelectorAll('body *').forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.right > w + 1 && !el.closest('.marquee,.carousel__track,.chips,.gallery__track,.drawer,.hero-art,.hero-b__media,.sparkles')) out.push(el.tagName + '.' + el.className + ' ' + Math.round(r.right));
+  });
+  document.body.setAttribute('data-overflow', 'sw=' + document.documentElement.scrollWidth + ' cw=' + w + ' | ' + out.slice(0, 15).join(' || '));
+}, 1500);

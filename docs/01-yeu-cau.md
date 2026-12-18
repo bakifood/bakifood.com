@@ -42,7 +42,8 @@ Hiện nay web cũ có giỏ hàng nhưng thực tế không bán trực tuyến
 | Khách mua quà / doanh nghiệp mua quà Tết, Trung Thu | Xem bộ sưu tập set quà, gửi yêu cầu báo giá số lượng lớn | Theo mùa, tăng mạnh trước Tết và Trung Thu |
 | Đối tác gia công (B2B, OEM/ODM) | Xem năng lực, chứng nhận, quy trình; gửi yêu cầu hợp tác | Ít, nhưng giá trị đơn lớn |
 | Nhân viên Baki Food | Nhận yêu cầu tư vấn từ form qua email | 1–3 người (cần CEO xác nhận) |
-| Đội công nghệ (nội bộ) | Sửa sản phẩm, banner, tin tức theo yêu cầu CEO (không có trang quản trị) | — |
+| Người quản trị nội dung (CEO + nhân viên được CEO cấp quyền) | Vào trang quản trị (F17) để thêm/sửa/ẩn sản phẩm, đổi banner theo mùa, sửa liên hệ, chính sách, đăng tin | 1–3 người (CEO xác nhận danh sách) |
+| Đội công nghệ (nội bộ) | Cấp/thu hồi tài khoản quản trị theo yêu cầu CEO; sửa nội dung qua file dữ liệu khi trang quản trị gặp sự cố (F15) | — |
 
 ## 3. Tính năng bản này (MVP)
 
@@ -63,14 +64,14 @@ Hiện nay web cũ có giỏ hàng nhưng thực tế không bán trực tuyến
   - [ ] Tìm kiếm không phân biệt hoa thường và tìm được cả khi gõ không dấu (gõ "banh deo" ra các sản phẩm "Bánh dẻo").
 
 ### F3 — Trang chi tiết sản phẩm
-- Mô tả: ảnh sản phẩm (xem phóng to, nhiều ảnh nếu có), tên, quy cách/khối lượng, mô tả, thành phần, công dụng, bảo quản, sản phẩm liên quan, các nút mua qua kênh có sẵn. Không hiện giá, có nút "Liên hệ báo giá" (Q3).
+- Mô tả: ảnh sản phẩm (xem phóng to, nhiều ảnh nếu có), tên, quy cách/khối lượng, mô tả, thành phần, công dụng, bảo quản, sản phẩm liên quan, các nút mua qua kênh có sẵn, nút **"Nhận tư vấn"** mở form LIÊN HỆ TƯ VẤN (F5) với sản phẩm điền sẵn. Không hiện giá, có nút "Liên hệ báo giá" (Q3).
 - Tiêu chí nghiệm thu:
   - [ ] Khi mở một sản phẩm, thì thấy: ảnh, tên, mô tả, ít nhất 3 sản phẩm liên quan (luôn bắt buộc). Quy cách/khối lượng và thành phần hiện nếu file dữ liệu có. **Sản phẩm thiếu trường nào thì ẩn hẳn dòng/khối đó**, không hiện nhãn trống, "N/A" hay "—".
   - [ ] Nút "Đặt qua Zalo" có đường dẫn đúng `https://zalo.me/0777122468` (kiểm tự động). Khi bấm trên điện thoại thật có cài Zalo, thì mở app Zalo vào đúng OA Baki Food. Trên máy tính thì mở trang zalo.me (kiểm tay).
   - [ ] Khi bấm "Gọi đặt hàng" trên điện thoại, thì máy mở trình gọi số **0777.333.868**. Số hiển thị và số trong link gọi giống nhau trên mọi trang.
   - [ ] Trang sản phẩm không hiện giá. Khi bấm "Liên hệ báo giá", thì mở Zalo OA (0777.122.468).
   - [ ] Nút "Nhắn Facebook" có đường dẫn đúng `https://m.me/bakifood.vn` (Messenger của fanpage facebook.com/bakifood.vn). Khi bấm trên điện thoại thật thì mở khung nhắn tin với fanpage Bakifood. Nếu link m.me không mở được fanpage lúc kiểm, thì đích thay thế là `https://www.facebook.com/bakifood.vn`, ghi lại vào `02-ky-thuat.md`.
-  - [ ] Trang sản phẩm không có nút "Thêm vào giỏ", không có ô số lượng, không có thanh toán.
+  - [ ] Trang sản phẩm không có nút "Thêm vào giỏ", không có thanh toán, và không có bộ chọn số lượng kiểu giỏ hàng (ô hoặc nút +/− số lượng nằm ngoài form). Ô "Số lượng" bên trong form Liên hệ tư vấn (F5) được phép.
 
 ### F4 — Gia công & Sản xuất (B2B)
 - Mô tả: trang riêng cho dịch vụ OEM/ODM và quà tặng doanh nghiệp: dịch vụ, năng lực, chứng nhận (HACCP, GMP, ISO 22000), quy trình 4 bước, đối tác, form yêu cầu hợp tác.
@@ -78,20 +79,30 @@ Hiện nay web cũ có giỏ hàng nhưng thực tế không bán trực tuyến
   - [ ] Khi mở trang Gia công, thì thấy đủ: danh sách dịch vụ, quy trình 4 bước, chứng nhận, logo đối tác, form yêu cầu.
   - [ ] Khi bấm nút "Nhận tư vấn" ở banner, thì trang cuộn mượt tới form yêu cầu.
 
-### F5 — Form liên hệ / yêu cầu tư vấn
-- Mô tả: một form dùng chung ở trang Liên hệ và trang Gia công. Trường: họ tên (bắt buộc), số điện thoại (bắt buộc), email, tên công ty, nhu cầu (Tư vấn sản phẩm / Hợp tác gia công / Quà tặng doanh nghiệp), nội dung. Có chống spam. Yêu cầu gửi về email bakerbakingfood@gmail.com (Q4).
+### F5 — Form "LIÊN HỆ TƯ VẤN"
+- Mô tả: form có tiêu đề **"LIÊN HỆ TƯ VẤN"**, dùng chung ở trang Liên hệ, trang Gia công và trang chi tiết sản phẩm (mở qua nút "Nhận tư vấn"). Đây là yêu cầu tư vấn: **không có giá, không thanh toán, không phải đặt hàng**. Nhân viên Baki Food gọi lại cho khách. Trên web và trong email không dùng chữ "đặt hàng" cho form này.
+  - **Trường** (* là bắt buộc): Họ tên*, Số điện thoại*, Email, Nhu cầu (chọn một: Tư vấn sản phẩm / Đặt quà – mua số lượng / Hợp tác gia công), Sản phẩm quan tâm, Số lượng, Địa chỉ/khu vực giao, Nội dung, ô Đồng ý*.
+  - **Người nhận:** gửi một email tới nhiều người nhận: **email CEO** và **bakerbakingfood@gmail.com**. Địa chỉ cụ thể cấu hình qua `.env`, không ghi vào tài liệu.
+  - Có chống spam.
 - Tiêu chí nghiệm thu:
-  - [ ] Khi bỏ trống họ tên hoặc số điện thoại rồi bấm Gửi, thì form báo lỗi ngay tại ô đó và không gửi.
+  - [ ] Tiêu đề và các nhãn của form (kể cả nút gửi) gọi là "Liên hệ tư vấn" và không dùng chữ "Đặt hàng". Quy định này chỉ áp cho form. Nút "Gọi đặt hàng" (F3) giữ nguyên. Form không có ô giá, tổng tiền hay phương thức thanh toán. Sau khi gửi, thông báo cảm ơn có câu "Nhân viên Baki Food sẽ gọi lại cho bạn" (hoặc câu tương đương đã duyệt trong `04-thiet-ke.md`).
+  - [ ] Ô Nhu cầu có đúng 3 lựa chọn: "Tư vấn sản phẩm", "Đặt quà – mua số lượng", "Hợp tác gia công". Mặc định chọn "Tư vấn sản phẩm". Mở form từ trang Gia công thì mặc định chọn "Hợp tác gia công".
+  - [ ] Trên trang chi tiết sản phẩm, khi bấm "Nhận tư vấn", thì form mở ra (hoặc cuộn tới form) với ô "Sản phẩm quan tâm" đã điền sẵn đúng tên sản phẩm đang xem. Người dùng vẫn sửa hoặc xoá được nội dung ô này.
+  - [ ] Khi bỏ trống họ tên hoặc số điện thoại, hoặc không tích ô Đồng ý, rồi bấm Gửi, thì form báo lỗi tiếng Việt ngay tại ô đó và không gửi.
+  - [ ] Ô Số lượng chỉ nhận số nguyên từ 1 đến 100.000, nhập bằng chữ số. "1" và "100000" hợp lệ. Nhập "0", "-5", "100001", "abc" hay "1,5" thì báo "Số lượng không hợp lệ" và không gửi. Bỏ trống thì vẫn gửi được.
+  - [ ] Ô Email nếu có nhập thì phải đúng dạng địa chỉ email, tên miền chỉ gồm ký tự ASCII. Nhập "abc@" hay "abc@bánhkẹo.vn" (tên miền có dấu) thì báo "Email chưa đúng định dạng" và không gửi. "abc@bakifood.com" thì hợp lệ. Bỏ trống thì vẫn gửi được.
   - **Số điện thoại hợp lệ** (bỏ dấu cách, dấu chấm, dấu gạch trước khi kiểm; nếu bắt đầu bằng "+84" hoặc "84" thì đổi thành "0"):
     - Di động: đúng 10 chữ số, bắt đầu bằng 03, 05, 07, 08 hoặc 09. Ví dụ hợp lệ: "0777333868", "0777.333.868", "0777 333 868", "+84777333868", "+84 777 333 868".
     - Cố định: 10–11 chữ số, bắt đầu bằng 02. Ví dụ hợp lệ: "02412345678", "024 1234 5678".
     - Ví dụ không hợp lệ: "12345", "0777333", "07773338681", "0177333868", "abc0777333868".
   - [ ] Khi nhập từng ví dụ hợp lệ ở trên, thì form chấp nhận. Khi nhập từng ví dụ không hợp lệ, thì form báo "Số điện thoại không hợp lệ" ngay tại ô và không gửi.
-  - [ ] Khi gửi hợp lệ, thì người gửi thấy thông báo cảm ơn. Trong vòng 5 phút, hộp thư bakerbakingfood@gmail.com nhận được email: tiêu đề "[Bakifood.com] <Nhu cầu> - <Họ tên>", nội dung liệt kê theo thứ tự Nhu cầu, Họ tên, Số điện thoại, Email, Tên công ty, Nội dung, Trang gửi form, Thời gian gửi. Trường người gửi bỏ trống thì ghi "(không nhập)". **Người xác nhận:** CEO hoặc người CEO chỉ định có quyền đọc hộp thư này, kiểm cùng QA lúc chạy kịch bản. Trước đó, QA kiểm trên một hộp thư thử (cấu hình qua `.env`).
+  - [ ] Khi gửi hợp lệ, thì người gửi thấy thông báo cảm ơn. Trong vòng 5 phút, **cả hai** hộp thư (email CEO và bakerbakingfood@gmail.com) đều nhận được email có tiêu đề "[Bakifood.com] Liên hệ tư vấn - <Nhu cầu> - <Họ tên>". Nội dung liệt kê theo thứ tự: Nhu cầu, Họ tên, Số điện thoại, Email, Sản phẩm quan tâm, Số lượng, Địa chỉ/khu vực giao, Nội dung, Đã đồng ý (Có), Trang gửi form, Thời gian gửi. Trường người gửi bỏ trống thì ghi "(không nhập)". Nếu một người nhận lỗi thì người nhận còn lại vẫn nhận được email. **Người xác nhận:** CEO kiểm hộp thư của mình. Hộp thư bakerbakingfood@gmail.com do người CEO chỉ định kiểm (mục 6, d). Trước đó QA kiểm trên hộp thư thử cấu hình qua `.env`.
   - [ ] Chống gửi dồn: khi cùng một địa chỉ IP gửi quá N lần trong một khoảng thời gian T (N, T và thời gian mở khoá theo `02-ky-thuat.md`; N phải đủ lớn để nhiều nhân viên dùng chung mạng công ty không bị chặn khi gửi bình thường), thì lần gửi vượt bị từ chối, không có email nào được gửi đi, và người gửi thấy thông báo tiếng Việt: "Bạn đã gửi quá nhiều lần. Vui lòng thử lại sau hoặc gọi 0777.333.868 / nhắn Zalo." Hết thời gian khoá thì gửi lại được.
   - [ ] Chống máy gửi tự động: khi một lượt gửi bị cơ chế chống spam đánh dấu là máy (cơ chế cụ thể theo `02-ky-thuat.md`; QA giả lập theo hướng dẫn trong đó), thì không có email nào gửi đến hộp thư. Người dùng thật gửi bình thường không phải làm thêm bước nào ngoài những gì ghi trong `04-thiet-ke.md`.
   - [ ] Khi gửi mà máy chủ hoặc dịch vụ email lỗi (hay mất mạng), thì form hiện thông báo tiếng Việt "Gửi chưa thành công. Vui lòng thử lại hoặc gọi 0777.333.868 / nhắn Zalo." kèm nút gọi và nút Zalo. Mọi nội dung đã nhập vẫn còn nguyên trong form để gửi lại. Không hiện thông báo cảm ơn.
-  - [ ] Form có dòng đồng ý cho Baki Food dùng thông tin để liên hệ tư vấn, có link sang Chính sách bảo mật.
+  - [ ] Ô Đồng ý có câu đồng ý cho Baki Food dùng thông tin để liên hệ tư vấn, kèm link sang Chính sách bảo mật. Ô này mặc định chưa tích.
+  - **Yêu cầu cho chính sách bảo mật** (giao phòng đang biên tập chính sách): thêm "Sản phẩm quan tâm", "Số lượng" và "Địa chỉ/khu vực giao" vào danh sách dữ liệu thu qua form. Ghi rõ người nhận là bộ phận tư vấn và lãnh đạo Baki Food, mục đích là gọi lại tư vấn, thời hạn lưu 12 tháng (mục 6, l). Phải xong phần này trước khi bật form.
+  - [ ] Chính sách bảo mật trên web có nhắc tới các trường Sản phẩm quan tâm, Số lượng, Địa chỉ/khu vực giao.
 
 ### F6 — Giới thiệu
 - Mô tả: câu chuyện thương hiệu, sứ mệnh, giá trị cốt lõi, chứng nhận, thư viện ảnh. Nội dung lấy từ web cũ, biên tập lại cho gọn.
@@ -162,8 +173,8 @@ Hiện nay web cũ có giỏ hàng nhưng thực tế không bán trực tuyến
   - [ ] **301 từ bakifood.vn.** Danh sách URL cũ gồm: toàn bộ URL trong sitemap bakifood.vn, các URL đã liệt kê khi khảo sát (mục 0), và URL lấy từ Google Search Console của bakifood.vn nếu CEO cấp quyền. Bảng ánh xạ cũ → mới lưu trong dự án: sản phẩm giữ nguyên thì về trang sản phẩm mới tương ứng; sản phẩm bị gộp thì về sản phẩm giữ lại; trang không còn (giỏ hàng, tài khoản, quên mật khẩu) thì về trang chủ; URL cũ không có trong bảng thì về trang chủ. Khi lên web, kiểm toàn bộ bảng: mọi URL trả 301 về đúng đích, chỉ 1 bước, đích trả 200. Kiểm sau khi cấu hình xong trên tên miền thật, không kiểm được ở staging. Phụ thuộc quyền quản lý bakifood.vn (mục 5). devops-release làm vào ngày lên web.
   - [ ] **Đo truy cập (GA4 + Search Console):** gắn khi CEO cấp tài khoản hoặc quyền. Chưa có tài khoản thì **không chặn bàn giao**: ghi lại là việc còn lại, làm theo luồng việc nhỏ khi có. Khi đã gắn, GA4 ghi được 3 sự kiện tên thống nhất `click_zalo`, `click_call`, `submit_form` (thấy trong GA4 DebugView khi bấm thử). Chỉ dùng đo truy cập, không bật tính năng quảng cáo hay Google Signals. **(Mặc định, CEO xác nhận)** Không hiện thanh đồng ý cookie. Chính sách bảo mật thêm một đoạn ngắn nói web dùng Google Analytics để thống kê lượt truy cập.
 
-### F15 — Nội dung lưu dạng file dữ liệu (thay cho trang quản trị)
-- Mô tả: không có trang quản trị (Q2). Sản phẩm, danh mục, banner theo mùa, bài viết, thông tin liên hệ lưu trong các file dữ liệu tách khỏi phần giao diện. Đội công nghệ sửa nhanh khi CEO nhắn. Định dạng file và cách đưa bản sửa lên web do tech-lead chọn.
+### F15 — Nội dung lưu dạng file dữ liệu (phương án dự phòng cho F17)
+- Mô tả: sản phẩm, danh mục, banner theo mùa, bài viết, thông tin liên hệ, chính sách lưu tách khỏi phần giao diện. Cách sửa chính là trang quản trị (F17). F15 là **phương án dự phòng**: khi trang quản trị gặp sự cố, hoặc cần sửa hàng loạt, đội công nghệ vẫn sửa trực tiếp được theo hướng dẫn. Định dạng lưu và cách đưa bản sửa lên web do tech-lead chọn, nên dùng chung với F17.
 - Tiêu chí nghiệm thu:
   - [ ] Khi thêm một sản phẩm mới chỉ bằng cách thêm một mục vào file dữ liệu sản phẩm (kèm ảnh), thì sau khi đưa lên web, sản phẩm hiện ở trang danh sách, đúng danh mục, có trang chi tiết riêng, có trong sitemap. Không phải sửa file giao diện nào.
   - [ ] Khi đổi banner trang chủ (ví dụ từ Tết sang Trung Thu) chỉ bằng cách sửa file dữ liệu banner và thay ảnh, thì trang chủ hiện banner mới.
@@ -175,11 +186,48 @@ Hiện nay web cũ có giỏ hàng nhưng thực tế không bán trực tuyến
   - [ ] Khi vào một đường dẫn không tồn tại (ví dụ `https://bakifood.com/abc-xyz`), thì máy chủ trả mã 404 (không phải 200 hay chuyển hướng). Trang hiện bằng tiếng Việt, có header, footer, logo như các trang khác, có câu báo không tìm thấy trang, nút "Về trang chủ", nút "Xem sản phẩm", và nút Zalo/Gọi.
   - [ ] Trang 404 có thẻ `noindex` và không nằm trong sitemap.
 
+### F17 — Quản trị nội dung (trang quản trị nhẹ)
+- Mô tả: trang quản trị đơn giản nhất có thể, để CEO và nhân viên được CEO cấp quyền tự sửa nội dung web, không cần nhờ đội công nghệ. Gồm:
+  - **Sản phẩm:** thêm, sửa, ẩn/hiện. Các trường: tên, danh mục (chọn một hoặc nhiều trong danh sách danh mục có sẵn), ảnh (một hay nhiều, có ảnh chính), mô tả, thành phần, quy cách/khối lượng, cờ "Theo mùa", cờ "Nổi bật" (hiện ở trang chủ).
+  - **Banner / hero theo mùa:** đổi ảnh, tiêu đề, dòng phụ, nút và link của banner trang chủ (ví dụ chuyển từ Tết sang Trung Thu).
+  - **Thông tin liên hệ chung:** hotline, Zalo, địa chỉ, email, giờ làm việc, link Facebook/Instagram. Sửa một chỗ thì đổi ở mọi trang.
+  - **Trang chính sách:** sửa nội dung 7 trang chính sách (F8).
+  - **Tin tức:** đăng, sửa, ẩn bài (tiêu đề, ảnh đại diện, nội dung có định dạng cơ bản: đề mục, in đậm, danh sách, link, ảnh).
+  - **Tải ảnh:** tải ảnh từ máy lên, hệ thống tự nén và tạo kích thước phù hợp cho web.
+  - **Đăng nhập:** chỉ tài khoản được cấp mới vào được.
+  - Thay đổi hiện lên web công khai trong vài phút sau khi lưu.
+  - Không có quản lý đơn hàng, không có giá, không có cơ sở dữ liệu riêng nếu tránh được (tech-lead quyết định cách làm, ghi lý do trong `02-ky-thuat.md`).
+- Tiêu chí nghiệm thu:
+  - **Đăng nhập và quyền**
+  - [ ] Khi chưa đăng nhập mà mở bất kỳ địa chỉ nào của trang quản trị, thì bị chuyển về màn hình đăng nhập, không thấy dữ liệu quản trị. Gọi thẳng vào chức năng lưu (không qua giao diện) khi chưa đăng nhập thì bị từ chối, nội dung web không đổi.
+  - [ ] Khi đăng nhập bằng tài khoản không nằm trong danh sách được cấp quyền, hoặc sai mật khẩu, thì không vào được và thấy thông báo lỗi tiếng Việt. Sai liên tiếp nhiều lần thì bị chặn tạm (ngưỡng theo `02-ky-thuat.md`).
+  - [ ] Khi CEO yêu cầu thu hồi quyền một người, thì sau khi đội công nghệ thu hồi, người đó không đăng nhập được nữa. Phiên đang mở của người đó cũng hết hiệu lực trong vòng 1 giờ.
+  - [ ] Trang quản trị chỉ chạy qua HTTPS, không nằm trong sitemap, có `noindex`.
+  - **Sản phẩm**
+  - [ ] **Thử với người chưa từng dùng:** một nhân viên Baki Food chưa từng dùng trang quản trị, chỉ có một trang hướng dẫn ngắn (≤ 1 trang A4, có ảnh minh hoạ), thêm được 1 sản phẩm mới đủ tên, danh mục, 1 ảnh, mô tả, quy cách trong **≤ 10 phút** tính từ lúc đăng nhập đến lúc bấm Lưu, không cần ai giúp. Người thử do CEO chỉ định.
+  - [ ] Khi lưu sản phẩm mới, thì trong **≤ 5 phút** sản phẩm hiện trên web công khai: ở trang danh sách, đúng danh mục đã chọn, có trang chi tiết riêng, tìm kiếm thấy, có trong sitemap. Bật "Nổi bật" thì hiện ở khối sản phẩm nổi bật trang chủ. Bật "Theo mùa" thì hiện nhãn "Theo mùa".
+  - [ ] Khi bỏ trống tên, danh mục hoặc ảnh chính rồi bấm Lưu, thì báo lỗi tiếng Việt tại ô đó và không lưu.
+  - [ ] Khi sửa tên hoặc mô tả một sản phẩm rồi lưu, thì trong ≤ 5 phút web công khai hiện nội dung mới. Đường dẫn cũ của sản phẩm vẫn mở được (giữ nguyên, hoặc chuyển 301 sang đường dẫn mới).
+  - [ ] Khi ẩn một sản phẩm, thì trong ≤ 5 phút sản phẩm không còn ở danh sách, danh mục, tìm kiếm, khối nổi bật, sản phẩm liên quan và sitemap. Mở đường dẫn của sản phẩm đó thì ra trang 404 (F16). Bật hiện lại thì sản phẩm trở lại như cũ, không mất dữ liệu.
+  - **Ảnh**
+  - [ ] Khi tải lên ảnh JPG, PNG hoặc WebP tới **10 MB**, thì hệ thống nhận và tự nén. Ảnh hiển thị trên web đạt tiêu chí F12.3 (WebP/AVIF, không quá 2 lần kích thước hiển thị) và mỗi bản ảnh tải về trên web nhỏ hơn hoặc bằng 300 KB.
+  - [ ] Khi tải ảnh lớn hơn 10 MB hoặc tệp không phải ảnh (ví dụ .pdf, .exe), thì bị từ chối kèm thông báo tiếng Việt nói rõ lý do, giới hạn và định dạng được nhận.
+  - **Banner, liên hệ, chính sách, tin tức**
+  - [ ] Khi đổi banner trang chủ (ảnh, tiêu đề, nút) rồi lưu, thì trong ≤ 5 phút trang chủ hiện banner mới. Banner mới vẫn đạt F12 (LCP ≤ 2,5 giây).
+  - [ ] Khi sửa hotline ở mục Thông tin liên hệ chung (một chỗ duy nhất) rồi lưu, thì trong ≤ 5 phút số mới hiện ở mọi nơi: header, footer, nút nổi, trang liên hệ, nút "Gọi đặt hàng", và link gọi (`tel:`) khớp với số hiển thị. Sửa Zalo hay địa chỉ cũng vậy.
+  - [ ] Khi nhập hotline hoặc Zalo sai định dạng (theo quy tắc số điện thoại ở F5), thì không lưu được và có báo lỗi.
+  - [ ] Khi sửa nội dung một trang chính sách rồi lưu, thì trong ≤ 5 phút trang đó trên web hiện nội dung mới.
+  - [ ] Khi đăng một bài tin tức mới, thì trong ≤ 5 phút bài hiện trên web và mục "Tin tức" hiện trên menu (F9). Khi ẩn bài cuối cùng, thì mục "Tin tức" biến khỏi menu.
+  - **An toàn nội dung**
+  - [ ] Khi nhập vào mô tả sản phẩm hay bài viết một đoạn mã script (ví dụ `<script>alert(1)</script>`), thì lưu xong web công khai hiện đoạn đó như chữ thường hoặc bỏ đi, không chạy mã.
+  - [ ] Khi lưu bị lỗi (mất mạng, máy chủ lỗi), thì trang quản trị báo lỗi tiếng Việt, nội dung đang soạn còn nguyên để lưu lại, web công khai giữ nguyên bản cũ (không hỏng, không mất trang).
+  - [ ] Trang quản trị dùng được trên máy tính (Chrome, Edge bản mới nhất, chiều rộng ≥ 1280px). **(Mặc định, CEO xác nhận)** Không bắt buộc dùng tốt trên điện thoại ở bản này.
+
 ## 4. Ngoài phạm vi (không làm ở bản này)
 - Giỏ hàng, thanh toán trực tuyến, tài khoản khách hàng, đăng nhập/đăng ký, đánh giá sản phẩm (Q1).
 - Hiển thị giá sản phẩm (Q3).
 - Đồng bộ tồn kho, quản lý đơn hàng, tích hợp hệ thống bán hàng hay kế toán.
-- **Trang quản trị nội dung (CMS), tài khoản cho nhân viên Baki Food tự sửa web** (Q2, CEO chốt). Nội dung do đội công nghệ sửa qua file dữ liệu (F15).
+- Trong trang quản trị (F17): quản lý đơn hàng, giá, tồn kho. Phân quyền nhiều cấp (mọi tài khoản được cấp có cùng quyền). Quy trình duyệt bài trước khi đăng. Hẹn giờ đăng. Xem và khôi phục lịch sử sửa từng bản trong giao diện. Tạo hoặc sửa danh mục mới (danh mục giữ như web cũ, đổi thì nhờ đội công nghệ). Sửa bố cục trang, trang Giới thiệu và trang Gia công (sửa qua đội công nghệ). Tự cấp tài khoản trong giao diện (đội công nghệ cấp theo yêu cầu CEO). Xem yêu cầu từ form trong trang quản trị (vẫn nhận qua email, Q4).
 - Lưu yêu cầu từ form vào Google Sheet, hay gửi thông báo vào Zalo/Telegram (Q4). Chỉ gửi email.
 - Liên kết sàn TMĐT (Shopee, Lazada, TikTok Shop): web cũ không có. Chỉ thêm nếu CEO cung cấp link.
 - Chat trực tuyến riêng, chatbot. Dùng Zalo OA và Messenger có sẵn.
@@ -191,8 +239,9 @@ Hiện nay web cũ có giỏ hàng nhưng thực tế không bán trực tuyến
 ## 5. Ràng buộc
 - **Hạn chót:** lên web khoảng **giữa tháng 1/2027** để kịp mùa quà Tết 2027 (Tết Đinh Mùi khoảng đầu tháng 2/2027) (Q8, mặc định, CEO xác nhận khi duyệt). Tech-lead xác nhận khả thi khi lập kế hoạch.
 - **Tên miền:** CEO đã mua bakifood.com. Web mới chạy ở bakifood.com. CEO đang tự giữ cả tên miền và hosting bakifood.vn (xác nhận 2026-12-18). **Việc cần làm trước ngày lên web:** CEO tự thao tác hoặc cấp quyền đổi DNS/cấu hình chuyển hướng. Thông tin đăng nhập do CEO tự điền vào `.env` hoặc tự thao tác, không ghi vào tài liệu.
-- **Chi phí vận hành:** chưa chốt. Không có giỏ hàng và trang quản trị nên có thể chạy với chi phí rất thấp (tên miền đã mua, hosting tĩnh, dịch vụ gửi email form). Tech-lead ước tính con số cụ thể.
-- **Dữ liệu nhạy cảm:** form thu họ tên, số điện thoại, email của khách (dữ liệu cá nhân). Phải có chính sách bảo mật, lời đồng ý trên form, và chỉ người được giao trong công ty xem được. Web mở ra Internet nên `code-reviewer` soát bảo mật thiết kế trước khi code.
+- **Chi phí vận hành:** chưa chốt. Không có giỏ hàng. Trang quản trị (F17) nên chọn cách làm không cần cơ sở dữ liệu hay máy chủ riêng nếu được, để chi phí vẫn thấp (tên miền đã mua, hosting, dịch vụ gửi email form, lưu ảnh, đăng nhập). Tech-lead ước tính con số cụ thể và báo nếu F17 làm tăng chi phí hằng tháng.
+- **Dữ liệu nhạy cảm:** form thu họ tên, số điện thoại, email của khách (dữ liệu cá nhân). Phải có chính sách bảo mật, lời đồng ý trên form, và chỉ người được giao trong công ty xem được. Tài khoản quản trị là điểm dễ bị tấn công: ai chiếm được có thể sửa toàn bộ nội dung web công khai. Web mở ra Internet và có đăng nhập nên `code-reviewer` soát bảo mật thiết kế trước khi code.
+- **Số người quản trị:** 1–3 tài khoản, CEO xác nhận danh sách.
 - **Số người dùng:** khách vãng lai, chưa có số liệu. Có đỉnh theo mùa (Tết, Trung Thu).
 - **Nền tảng:** website công khai, chạy trên trình duyệt, ưu tiên điện thoại. Giao diện tiếng Việt.
 - **Nội dung:** ảnh và chữ lấy từ bakifood.vn thuộc Baki Food. Ảnh đối tác, chứng nhận dùng như web cũ. Logo lấy từ `docs/brand/`. Ảnh sản phẩm tạm dùng từ web cũ, CEO có thể gửi bộ ảnh chất lượng cao sau.
@@ -204,7 +253,7 @@ CEO trả lời ngày 18/12/2026. Các câu CEO chưa trả lời riêng ("em l�
 | # | Câu hỏi | Quyết định | Nguồn |
 |---|---|---|---|
 | Q1 | Bán hàng trực tuyến? | **Không.** Không giỏ hàng, không thanh toán, không tài khoản. Nút mua dẫn sang Zalo OA / gọi hotline / Facebook. | (mặc định, CEO xác nhận khi duyệt) |
-| Q2 | Ai cập nhật nội dung? | **Đội công nghệ sửa giúp khi CEO cần. Không làm trang quản trị.** Sản phẩm, banner, bài viết, liên hệ lưu dạng file dữ liệu để đội sửa nhanh (F15). | CEO chốt |
+| Q2 | Ai cập nhật nội dung? | **Đổi ngày 18/12/2026:** có **trang quản trị nhẹ (F17)** cho CEO và nhân viên được CEO cấp quyền tự sửa sản phẩm, banner, liên hệ, chính sách, tin tức. File dữ liệu (F15) giữ làm phương án dự phòng. *(Quyết định cũ: đội sửa giúp, không làm trang quản trị.)* | CEO chốt, CEO đổi |
 | Q3 | Hiển thị giá? | **Không hiện giá.** Nút "Liên hệ báo giá" dẫn sang Zalo. | (mặc định, CEO xác nhận khi duyệt) |
 | Q4 | Form gửi về đâu? | **Email bakerbakingfood@gmail.com.** | (mặc định, CEO xác nhận khi duyệt) |
 | Q5 | Ngôn ngữ? | **Chỉ tiếng Việt.** | (mặc định, CEO xác nhận khi duyệt) |
@@ -216,12 +265,25 @@ CEO trả lời ngày 18/12/2026. Các câu CEO chưa trả lời riêng ("em l�
 
 **Còn mở, không chặn việc thiết kế và code:**
 - Bộ ảnh sản phẩm chất lượng cao (nếu CEO gửi) sẽ thay vào theo luồng việc nhỏ.
-- **Đề xuất mặc định khi làm rõ tiêu chí (18/12/2026), chờ CEO xác nhận:**
+- **Quyết định khi làm rõ tiêu chí — CEO chốt 18/12/2026:**
   - (a) Không hiện thanh đồng ý cookie. GA4 chỉ dùng thống kê, tắt tính năng quảng cáo, chính sách bảo mật thêm một đoạn ngắn về việc này (F14).
   - (b) Bảng 301: sản phẩm bị gộp hoặc trang không còn thì chuyển về sản phẩm giữ lại hoặc trang chủ (F14).
   - (c) Đích nút Facebook là Messenger fanpage `m.me/bakifood.vn` (F3).
-  - (d) Người kiểm hộp thư bakerbakingfood@gmail.com và người kiểm trên iPhone/app Zalo/Facebook là CEO hoặc người CEO chỉ định (F5, F13).
+  - (d) Người kiểm hộp thư bakerbakingfood@gmail.com và người kiểm trên iPhone/app Zalo/Facebook là CEO hoặc người CEO chỉ định (F5, F13). **CEO tự kiểm trên iPhone của mình.** Người kiểm hộp thư: **chưa có, chờ CEO chỉ định.**
   - (e) CEO duyệt nội dung 7 trang chính sách khi duyệt bàn giao và chịu trách nhiệm pháp lý (F8).
+- **Quyết định cho F17 (trang quản trị) — CEO chốt 18/12/2026:**
+  - (f) Mọi tài khoản quản trị có cùng quyền, không phân cấp. Đội công nghệ cấp hoặc thu hồi tài khoản khi CEO nhắn, không có màn hình tự quản lý tài khoản.
+  - (g) Đăng bài và sửa nội dung là lên web luôn, không có bước duyệt.
+  - (h) Không sửa được danh mục, trang Giới thiệu và trang Gia công trong trang quản trị, các phần này nhờ đội công nghệ.
+  - (i) Ảnh tải lên tối đa 10 MB mỗi ảnh. Thay đổi hiện lên web trong ≤ 5 phút.
+  - (j) Trang quản trị chỉ cần dùng tốt trên máy tính.
+  - (k) Danh sách người được cấp quyền (1–3 người) do CEO gửi trước khi bàn giao. **Chưa có, chờ CEO.**
+- **Quyết định bổ sung — CEO chốt 18/12/2026:**
+  - (l) **Lưu email từ form:** email yêu cầu tư vấn trong hộp thư Gmail giữ **12 tháng**, quá hạn thì xoá. Chính sách bảo mật ghi thời hạn này.
+  - (m) **Pháp lý (Nghị định 13/2023 về bảo vệ dữ liệu cá nhân):** bản đầu ghi rõ trong chính sách bảo mật những dữ liệu thu qua form, mục đích dùng, thời hạn lưu (12 tháng), cách khách yêu cầu xoá. CEO hỏi luật sư sau. Kết quả tư vấn sẽ cập nhật theo luồng thay đổi yêu cầu.
+  - (n) **Dịch vụ gửi email form (Resend):** khi số email chạm trần **80 email/ngày**, đội báo CEO để quyết có nâng lên gói trả phí hay không. Đội không tự nâng gói.
+- **Chờ CEO, không chặn việc khác:** người kiểm hộp thư bakerbakingfood@gmail.com (d), danh sách nhân viên dùng trang quản trị (k). Chưa có danh sách nhân viên thì chưa chạy được tiêu chí "người chưa từng dùng thêm sản phẩm ≤ 10 phút" (F17).
+- **Trạng thái:** bản đầu đã lên production ngày 18/12/2026, **form liên hệ đang tắt**. Bật form sau khi có người kiểm hộp thư và chính sách bảo mật đã bổ sung (l), (m).
 
 ## 7. Lịch sử thay đổi
 | Ngày | Thay đổi | Ảnh hưởng (task thêm / làm lại) | CEO duyệt |
@@ -229,3 +291,7 @@ CEO trả lời ngày 18/12/2026. Các câu CEO chưa trả lời riêng ("em l�
 | 18/12/2026 | Tạo bản nháp đầu | — | Chưa |
 | 18/12/2026 | Chốt Q2, Q6, Q7 theo trả lời của CEO. Q1, Q3, Q4, Q5, Q8, Q9, Q10 áp dụng mặc định. Mục 6 đổi thành "Quyết định đã chốt". Thêm F15 (nội dung lưu dạng file dữ liệu, không có trang quản trị). F10 dùng bộ logo `docs/brand/`, màu #80BD41, slogan, font do Thiết kế đề xuất. F14 thêm tiêu chí chạy ở bakifood.com, chuyển hướng 301 từ bakifood.vn. F3, F5, F7 ghi rõ không hiện giá, email nhận form, số hotline/Zalo. Cập nhật ngoài phạm vi và ràng buộc (hạn chót, tên miền). | Chưa có code nên không phải làm lại. Thêm task: F15 (file dữ liệu nội dung), xuất SVG logo, cấu hình 301 (phụ thuộc bên giữ bakifood.vn). | CEO chốt Q2, Q6, Q7. Các câu còn lại chờ CEO xác nhận khi duyệt |
 | 18/12/2026 | **Làm rõ tiêu chí theo QA, không đổi phạm vi** (22 điểm ở mục "Tiêu chí không kiểm thử được" của `05-kiem-thu.md`). F2: chuẩn đối chiếu là file danh sách sản phẩm chốt (dev trích và gộp trùng, Manager duyệt), không theo con số 58; ví dụ tìm kiếm lấy từ tên có thật. F3: thiếu quy cách thì ẩn dòng; ghi rõ đích Zalo và Facebook (m.me/bakifood.vn). F5: định nghĩa số điện thoại hợp lệ, định dạng email nhận, người xác nhận hộp thư, chống spam theo hành vi quan sát được (N, T theo `02-ky-thuat.md`), xử lý lỗi gửi. F7: nút nổi không đè lên phần tử bấm được. F8: nội dung chuẩn là bản cũ bỏ phần giỏ hàng/tài khoản. F9: 3 nút chia sẻ. F10: logo SVG, lệch tỉ lệ ≤ 1%, kiểm 134 chữ có dấu. F11: định nghĩa giảm chuyển động, CLS, bỏ tiêu chí cảm tính. F12: 3 lần đo lấy trung vị, môi trường đo, ngưỡng kích thước ảnh. F13: người kiểm và thiết bị thật. F14: địa chỉ chuẩn không www, cách lập bảng 301, GA4 không chặn bàn giao, tên sự kiện. F15: cách đo 15 phút. Thêm F16 (trang 404). | Không thêm task lớn. Có thêm: lập file danh sách sản phẩm chốt, bảng ánh xạ 301, trang 404, xử lý lỗi gửi form. QA cập nhật `05-kiem-thu.md` theo. | Không đổi phạm vi. Mặc định (a)–(e) ở mục 6 chờ CEO xác nhận |
+| 18/12/2026 | **Đổi phạm vi: thêm F17 Quản trị nội dung (trang quản trị nhẹ)**, thay quyết định Q2 cũ "đội sửa giúp, không làm quản trị". CEO và nhân viên được cấp quyền đăng nhập để thêm/sửa/ẩn sản phẩm, đổi banner theo mùa, sửa liên hệ chung, sửa chính sách, đăng tin, tải ảnh (tự nén, ≤ 10 MB). Thay đổi lên web ≤ 5 phút. Không quản lý đơn hàng hay giá, tránh cơ sở dữ liệu riêng nếu được. F15 chuyển thành phương án dự phòng. Bỏ "trang quản trị" khỏi Ngoài phạm vi, thay bằng danh sách những gì trang quản trị **không** làm. Cập nhật bảng người dùng, Q2, ràng buộc chi phí và bảo mật. Thêm mặc định (f)–(k). | Thêm việc lớn: chọn cách làm trang quản trị (tech-lead), đăng nhập và phân quyền, tải và nén ảnh, cơ chế đưa thay đổi lên web, giao diện quản trị (designer), hướng dẫn 1 trang cho nhân viên. code-reviewer soát bảo mật phần đăng nhập. Có thể ảnh hưởng hạn chót giữa tháng 1/2027 và chi phí vận hành, tech-lead đánh giá. QA thêm kịch bản F17 vào `05-kiem-thu.md`. | CEO duyệt đổi phạm vi 18/12/2026. Mặc định (f)–(k) chờ CEO xác nhận |
+| 18/12/2026 | CEO chốt toàn bộ mặc định (a)–(k) ở mục 6. Thêm quyết định: (l) lưu email form trong Gmail 12 tháng; (m) chính sách bảo mật ghi rõ theo NĐ 13/2023, CEO hỏi luật sư sau; (n) Resend chạm 80 email/ngày thì báo CEO quyết gói trả phí. CEO tự kiểm trên iPhone. Còn chờ CEO: người kiểm hộp thư, danh sách nhân viên dùng trang quản trị. Ghi trạng thái: bản đầu lên production 18/12/2026, form đang tắt. | Thêm việc: bổ sung đoạn thời hạn lưu và quyền yêu cầu xoá vào chính sách bảo mật; theo dõi số email/ngày trên Resend và báo khi chạm 80. Không phải làm lại phần nào. | CEO chốt 18/12/2026 |
+| 18/12/2026 | **F5 đổi thành form "LIÊN HỆ TƯ VẤN"** (CEO không muốn gọi là đặt hàng). Nhu cầu: Tư vấn sản phẩm / Đặt quà – mua số lượng / Hợp tác gia công (bỏ "Quà tặng doanh nghiệp"). Trường mới: Sản phẩm quan tâm, Số lượng, Địa chỉ/khu vực giao; ô Đồng ý thành bắt buộc; bỏ "Tên công ty". Trang chi tiết sản phẩm thêm nút "Nhận tư vấn", điền sẵn sản phẩm. Email gửi tới nhiều người nhận: email CEO và bakerbakingfood@gmail.com (địa chỉ để trong `.env`). Không giá, không thanh toán, nhân viên gọi lại. Ghi yêu cầu bổ sung chính sách bảo mật. | Sửa form (trường mới, kiểm tra dữ liệu nhập, điền sẵn sản phẩm), mẫu email, cấu hình nhiều người nhận, nút trên trang sản phẩm. Phòng biên tập chính sách bổ sung chính sách bảo mật. QA sửa kịch bản F5 và F3 trong `05-kiem-thu.md`. Form vẫn tắt đến khi xong. | CEO duyệt 18/12/2026 |
+| 18/12/2026 | **Làm rõ tiêu chí theo QA, không đổi phạm vi** (Manager chốt 4 điểm): (1) F3 chỉ cấm bộ chọn số lượng kiểu giỏ hàng nằm ngoài form, ô "Số lượng" trong form Liên hệ tư vấn được phép; (2) quy định "Liên hệ tư vấn", không dùng chữ "Đặt hàng" chỉ áp cho tiêu đề/nhãn form, nút "Gọi đặt hàng" giữ nguyên; (3) Số lượng là số nguyên 1–100.000, để trống được; (4) Email chỉ nhận tên miền ASCII, có dấu thì báo "Email chưa đúng định dạng". | Không thêm task. QA cập nhật kịch bản F3, F5. | Manager chốt, không đổi phạm vi |

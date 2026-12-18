@@ -86,6 +86,7 @@
 /* ---------- 2. Nền tảng ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+main { overflow-x: clip; }
 body {
   margin: 0; font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.65;
   color: var(--body); background: var(--bg); overflow-x: hidden; padding-bottom: var(--dock-h);
@@ -93,7 +94,7 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--leaf-700); text-underline-offset: 3px; }
-[data-theme="b"] a { color: var(--red); }
+:where([data-theme="b"]) a { color: var(--red); }
 h1, h2, h3, h4 { font-family: var(--font-head); font-weight: var(--head-weight); color: var(--ink); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
 p { margin: 0 0 1em; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -677,4 +678,10 @@ html.rm .squiggle path { stroke-dashoffset: 0; }
 }
 @media (hover: none) {
   .p-card__quick { display: none; }
+}
+@media (max-width: 640px) {
+  .cat-card { padding: 14px; }
+  .cat-card:not(:first-child) .tag-season { display: none; }
+  .cat-card:not(:first-child) p { font-size: .75rem; }
+  .cat-card .go { width: 36px; height: 36px; top: 12px; right: 12px; }
 }

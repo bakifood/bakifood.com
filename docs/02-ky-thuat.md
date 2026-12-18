@@ -1,13 +1,13 @@
 # Kỹ thuật — Bakifood.com
 
-> Người viết: tech-lead (Lê Đức Anh) · 18/12/2026 · Trạng thái: **NHÁP, chờ CEO duyệt** (đã sửa theo soát bảo mật thiết kế của code-reviewer: N1, N2, S1–S11, G1–G8) · Dựa trên `01-yeu-cau.md` (CEO duyệt 18/12/2026).
-> Quyết định quan trọng: `adr/001-host-cloudflare-workers-form.md`, `adr/002-chuyen-huong-bakifood-vn.md`.
+> Người viết: tech-lead (Lê Đức Anh) · 18/12/2026 · Trạng thái: **CEO đồng ý 18/12/2026 ("làm đi")** (đã sửa theo soát bảo mật thiết kế của code-reviewer: N1, N2, S1–S11, G1–G8) · Dựa trên `01-yeu-cau.md` (CEO duyệt 18/12/2026).
+> Quyết định quan trọng: `adr/001-host-cloudflare-workers-form.md`, `adr/002-chuyen-huong-bakifood-vn.md`, `adr/003-trang-quan-tri-sveltia-cms.md` (thêm trang quản trị, mục 18).
 
 ## 1. Tóm tắt
 
 Website **tĩnh** dựng bằng **Astro 7**, nội dung (sản phẩm, danh mục, banner, liên hệ, chính sách, bài viết) là file Markdown/JSON trong repo. Build ra HTML/CSS/ảnh tối ưu, đưa lên **Cloudflare Workers (static assets)** ở `bakifood.com`. Cùng Worker đó có một API nhỏ `POST /api/contact` nhận form, kiểm **Turnstile** + honeypot, giới hạn tần suất bằng **D1**, gửi email qua **Resend** về `bakerbakingfood@gmail.com`. Một Worker thứ hai rất nhỏ chạy ở `bakifood.vn` để chuyển hướng 301 từng URL cũ sang URL mới.
 
-Không có máy chủ riêng, không có database nội dung, không có trang quản trị. Sửa nội dung = sửa file, build, deploy.
+Không có máy chủ riêng, không có database nội dung. Sửa nội dung = sửa file, build, deploy. **Trang quản trị** (thay đổi phạm vi 18/12/2026) là Sveltia CMS tại `/admin/`: CEO và nhân viên sửa nội dung qua form, CMS ghi file vào repo GitHub riêng tư, Cloudflare Workers Builds tự build + deploy (mục 18).
 
 ```
 Trình duyệt ──► bakifood.com (Cloudflare)
@@ -128,6 +128,8 @@ source/
 ├─ redirect-vn/            # Worker riêng cho bakifood.vn
 │  ├─ index.ts             # tra src/data/redirects-vn.json, trả 301
 │  └─ wrangler.jsonc
+├─ cms-auth/               # Worker "bakifood-cms-auth": sveltia-cms-auth chép về, khoá phiên bản (mục 18)
+├─ (public/admin/)         # index.html của CMS; sveltia-cms.js + config.yml sinh lúc build (scripts/write-cms-config.mjs)
 └─ tests/
    ├─ unit/                # Vitest: lib/*, worker/*
    └─ e2e/                 # Playwright: kịch bản tự động trích từ 05-kiem-thu.md
@@ -380,7 +382,7 @@ Tuân thủ Nghị định 13/2023/NĐ-CP (lời đồng ý, chuyển dữ liệ
 
 `.env.example` liệt kê đủ tên biến, không có giá trị. `.gitignore` có `.env`, `.env.*`, `.dev.vars*`.
 
-### 11.1 Token Cloudflare (CEO tạo, C3)
+### 11.1 Token Cloudflare (CEO tạo, C2)
 
 Một API Token, chỉ các quyền:
 - Account: **Workers Scripts – Edit**, **D1 – Edit**, **Account Settings – Read**.
@@ -449,13 +451,13 @@ Chi tiết và lý do: `adr/002-chuyen-huong-bakifood-vn.md`.
 | GitHub repo riêng tư | Free | 0 đ |
 | Tên miền bakifood.com, bakifood.vn | CEO đang trả | Như hiện tại |
 
-Tổng chi phí phát sinh: **0 đ/tháng**. Mùa cao điểm nếu cần hơn 80 yêu cầu/ngày: gói trả phí thấp nhất của Resend (khoảng 20 USD/tháng theo bảng giá hiện tại, devops kiểm lại khi cần), CEO quyết (C9). Hosting WordPress cũ có thể thôi gia hạn sau khi bakifood.vn chạy ổn trên Cloudflare (C11).
+Tổng chi phí phát sinh: **0 đ/tháng**. Mùa cao điểm nếu cần hơn 80 yêu cầu/ngày: gói trả phí thấp nhất của Resend (khoảng 20 USD/tháng theo bảng giá hiện tại, devops kiểm lại khi cần), CEO quyết (C9). Hosting WordPress cũ có thể thôi gia hạn sau khi bakifood.vn chạy ổn trên Cloudflare (C11). Trang quản trị (mục 18) cũng 0 đ/tháng: Sveltia CMS, Worker authenticator, GitHub Free, Workers Builds Free.
 
 ## 15. Vận hành (sau khi lên web)
 
 > `devops-release` bổ sung địa chỉ cụ thể khi deploy.
 
-- **Chạy ở đâu:** tài khoản Cloudflare của công ty. Worker `bakifood-com` (bakifood.com, Cron mỗi giờ), `bakifood-com-staging` (workers.dev), `bakifood-vn-redirect` (bakifood.vn). D1: `bakifood-contact` (prod), `bakifood-contact-staging`. Rule WAF rate limit cho `/api/contact` trên zone bakifood.com.
+- **Chạy ở đâu:** tài khoản Cloudflare của công ty. Worker `bakifood-com` (bakifood.com, Cron mỗi giờ), `bakifood-com-staging` (workers.dev), `bakifood-vn-redirect` (bakifood.vn). D1: `bakifood-contact` (prod), `bakifood-contact-staging`. Rule WAF rate limit cho `/api/contact` trên zone bakifood.com. Worker `bakifood-cms-auth` (đăng nhập CMS), Workers Builds nối repo GitHub riêng tư (nhánh `main` → production; lịch sử build ở dashboard Worker → Deployments/Builds, có email báo build lỗi).
 - **Xem log:** Cloudflare dashboard → Workers → `bakifood-com` → Logs (`observability.enabled = true`, giữ khoảng 3 ngày), hoặc `pnpm wrangler tail` khi đang theo dõi. Email gửi thành công/thất bại: dashboard Resend → Emails. Lượt bị WAF chặn: Security → Events.
 - **Cảnh báo:**
   - Resend lỗi → khách thấy thông báo kèm hotline/Zalo, không mất khách.
@@ -466,6 +468,8 @@ Tổng chi phí phát sinh: **0 đ/tháng**. Mùa cao điểm nếu cần hơn 8
 - **Khoá và token:** lộ khoá Resend → thu hồi trên Resend, tạo khoá mới, đặt lại secret. Lộ hoặc hết hạn token Cloudflare → CEO thu hồi/tạo lại theo 11.1, tự điền `source/.env`.
 
 ## 16. Hướng dẫn sửa nội dung (F15)
+
+**CEO và nhân viên** sửa nội dung qua trang quản trị `/admin/` (mục 18), theo tài liệu hướng dẫn có ảnh chụp do đội viết. Mục 16 này dành cho **đội công nghệ** sửa trực tiếp file (khi CMS chưa có, hoặc việc CMS không làm được). Từ khi có repo GitHub + Workers Builds, bước "đưa lên production" ở 16.3 là gộp vào `main` (CEO đồng ý), Workers Builds tự deploy.
 
 Viết cho người chưa làm phần này. Mọi lệnh chạy trong `du-an/bakifood-com/source/`. Cần sẵn: Node + pnpm đã cài, `pnpm install` đã chạy, `source/.env` đã có token Cloudflare do CEO điền (mục 11.1).
 
@@ -508,3 +512,94 @@ Web công khai, form thu dữ liệu cá nhân. Điểm dễ bị tấn công v�
 - **Thư viện độc hại:** `minimumReleaseAge` 7 ngày, `onlyBuiltDependencies`, `--frozen-lockfile`, `pnpm audit --prod` (mục 12).
 - **Lộ bản staging/production qua địa chỉ phụ:** production `workers_dev: false`, `preview_urls: false`; staging `noindex` (mục 12).
 - **Bên thứ ba nhận dữ liệu:** Google (Gmail, GA4), Resend, Cloudflare. Liệt kê trong chính sách bảo mật; khía cạnh pháp lý CEO quyết (10.6, C9).
+
+## 18. Trang quản trị nội dung (CMS) — thay đổi phạm vi CEO duyệt 18/12/2026
+
+Lý do chọn và các phương án: `adr/003-trang-quan-tri-sveltia-cms.md`. Phần này **thay** quyết định Q2 cũ (không có trang quản trị). Đội công nghệ vẫn sửa file trực tiếp được như mục 16. `product-analyst` cần bổ sung tiêu chí nghiệm thu cho CMS vào `01-yeu-cau.md`, `qa-tester` bổ sung kịch bản vào `05-kiem-thu.md`.
+
+### 18.1 Thành phần
+
+```
+Nhân viên ──► https://bakifood.com/admin/   (trang tĩnh: Sveltia CMS tự host, cấu hình config.yml)
+                 │ đăng nhập
+                 ├─► Worker "bakifood-cms-auth" (GitHub App authenticator) ─► github.com (đăng nhập + 2FA)
+                 │ đọc/ghi nội dung, ảnh (token của chính nhân viên, chỉ repo này)
+                 └─► GitHub API ─► repo riêng tư, nhánh main
+                                      │ commit mới
+                                      ▼
+                     Cloudflare Workers Builds: pnpm install --frozen-lockfile → pnpm check → pnpm build → wrangler deploy
+                                      │ đạt                                   │ lỗi
+                                      ▼                                       ▼
+                     bakifood.com cập nhật (khoảng 2–5 phút)     không deploy, web giữ bản cũ, email báo đội công nghệ
+```
+
+- **Sveltia CMS**: gói npm `@sveltia/cms` (5.11.x), chép file JS vào `public/admin/` lúc build (không lấy từ CDN). `public/admin/index.html` chỉ có thẻ `<script src="./sveltia-cms.js">`.
+- **`config.yml`** sinh lúc build theo môi trường bởi `scripts/write-cms-config.mjs`: production → `branch: main`; staging → `branch: cms-test` (nhánh riêng để QA thử, không đụng `main`, `dev`).
+- **Worker `bakifood-cms-auth`**: mã `sveltia-cms-auth` chép vào `source/cms-auth/`, khoá phiên bản, code-reviewer soát. `ALLOWED_DOMAINS=bakifood.com,<host staging>`. Secret `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` do CEO tự dán.
+- **GitHub App** (CEO tạo dưới tài khoản của mình, devops hướng dẫn): quyền repo **Contents: Read & write**, **Metadata: Read**. Không quyền Pull requests, Workflows, Administration. Chỉ cài vào đúng repo này.
+- **Cloudflare Workers Builds** nối với repo (Cloudflare GitHub App, quyền đọc repo): nhánh production `main`; **tắt** build cho nhánh khác (giữ `preview_urls: false`); lệnh build `pnpm install --frozen-lockfile && pnpm check && pnpm build`; biến build `PUBLIC_SITE_ENV=production`, `PUBLIC_TURNSTILE_SITE_KEY`, `NODE_VERSION=26`. Bật email báo build lỗi tới hộp thư đội công nghệ/CEO chỉ định. Chỉ deploy Worker `bakifood-com`; `redirect-vn` và `cms-auth` vẫn deploy tay.
+
+### 18.2 Đăng nhập và phân quyền
+
+- Người dùng CMS = CEO + nhân viên được CEO cấp. Mỗi người: tài khoản GitHub miễn phí, **bật 2FA** (bắt buộc), CEO thêm vào repo quyền **Write**. Nghỉ việc → CEO gỡ khỏi repo (mất quyền ngay).
+- Không có phân quyền theo mục: ai vào được CMS thì sửa được mọi mục đang hiện trong CMS. CMS **không** hiện code, cấu hình, `danh-sach-san-pham.csv`, `redirects-vn.json`.
+- Rủi ro còn lại và cách giảm: xem ADR-003 (quyền Write trên repo, gói Free không có branch protection).
+- Tuỳ chọn thêm một lớp: Cloudflare Access trước `/admin/` (mã đăng nhập qua email). Không bật mặc định vì Zero Trust có thể yêu cầu khai báo thẻ thanh toán; CEO quyết (C13).
+
+### 18.3 Nhánh và quy tắc deploy
+
+- `main` = bản production. **Mọi commit vào `main` đều tự lên production** qua Workers Builds.
+- Nhân viên (qua CMS) commit thẳng vào `main`.
+- Developer làm trên `dev`. Gộp `dev` → `main` chỉ khi CEO đồng ý deploy lần đó (giữ quy ước công ty). Trước khi gộp phải kéo `main` về `dev` để lấy nội dung nhân viên đã sửa. Deploy staging vẫn bằng `pnpm deploy:staging`.
+- **Cần CEO đồng ý trước một lần**: nội dung lưu từ CMS được tự deploy production (C12). Không có đồng ý này thì Workers Builds chỉ deploy staging và mỗi lần đưa lên production vẫn phải xin CEO, mất ý nghĩa "lưu xong web tự cập nhật".
+- Quay về bản cũ: như mục 15 (`wrangler rollback`). Nội dung sai thì sửa lại trong CMS, hoặc đội công nghệ `git revert` commit đó rồi Workers Builds deploy lại.
+
+### 18.4 Bảo mật (giữ nguyên các yêu cầu đã có)
+
+- **Nội dung nhân viên nhập** vẫn qua schema Astro (sai kiểu, thiếu trường → build lỗi, không deploy), `rehype-sanitize` khi build Markdown, test `content-safety.test.ts` trong `pnpm check` (chạy trên Workers Builds trước mỗi deploy). Giữ `sanitize_preview` mặc định (bật) của Sveltia.
+- **Ảnh tải lên:** trường ảnh chỉ nhận JPEG/PNG/WebP; Sveltia đổi sang WebP chất lượng 85, cạnh dài tối đa 2000px, bỏ EXIF; `max_file_size` 10 MB. Test `assets-safety.test.ts` lỗi nếu trong `src/assets/` (trừ `brand/`) có file không phải `.jpg/.jpeg/.png/.webp` (chặn SVG, HTML).
+- **CSP riêng cho `/admin/*`**: trong `_headers` dùng `! Content-Security-Policy` để bỏ CSP chung, rồi đặt:
+  ```
+  default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
+  img-src 'self' blob: data: https://*.githubusercontent.com;
+  connect-src 'self' blob: data: https://api.github.com https://*.githubusercontent.com https://<host cms-auth>;
+  font-src 'self'; media-src blob:; frame-src blob:; worker-src blob:; manifest-src blob:;
+  object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  ```
+  (theo hướng dẫn CSP của Sveltia khi tự host; `'unsafe-inline'` cho style **chỉ** ở `/admin/`). Kèm `X-Robots-Tag: noindex`, `Cache-Control: no-store`. Trang công khai giữ CSP mục 12. `/admin/` không có trong sitemap.
+- **Worker `cms-auth`**: chỉ trả token cho trang thuộc `ALLOWED_DOMAINS`; log không ghi token; secret chỉ trong Cloudflare.
+- **Không cấp nhân viên** token Cloudflare, quyền dashboard Cloudflare, Resend hay GA4.
+
+### 18.5 Ánh xạ nội dung vào CMS
+
+| Mục trong CMS (nhãn tiếng Việt) | Kiểu | Nguồn | Ghi chú |
+|---|---|---|---|
+| Sản phẩm | Thư mục, mỗi mục một file | `src/content/products/*.md` | Slug tự sinh từ tên, bỏ dấu (`slug.encoding: ascii`, `clean_accents: true`), không đổi sau khi tạo. Ảnh vào `src/assets/products/`, đường dẫn tương đối như mục 5.1. Danh mục chọn từ `categories.json` (relation). Ẩn `oldSlugs` |
+| Danh mục | File đơn, danh sách | `src/data/categories.json` | Không cho xoá danh mục đang có sản phẩm (build sẽ lỗi nếu xoá) |
+| Banner & bộ sưu tập theo mùa | File đơn | `src/data/banners.json` | Gợi ý kích thước ảnh hero ≥ 1920px |
+| Thông tin liên hệ & công ty | File đơn | `src/data/site.json` | Hotline, Zalo có `pattern` kiểm số; MST, tên pháp nhân để chỉ đọc (`readonly`) nếu CEO muốn |
+| Chính sách | Thư mục | `src/content/policies/*.md` | Không cho tạo/xoá (chỉ sửa 7 trang). Trường `changes` hiện là "Ghi chú thay đổi so với web cũ (không hiện trên web)" |
+| Tin tức | Thư mục | `src/content/posts/*.md` | Có `draft` = "Bản nháp (chưa đăng)" |
+| Đối tác, Chứng nhận | File đơn, danh sách | `partners.json`, `certifications.json` | |
+| Trang Giới thiệu, Trang Gia công | File đơn | `src/content/pages/*.md` | Chữ dài + danh sách khối |
+
+Không cho tạo/xoá ở mục nào thì dùng `create: false` / `delete: false`. Nhãn, gợi ý (hint), thứ tự trường lấy từ bảng của Phòng Thiết kế (18.6).
+
+### 18.6 Màn hình nhân viên thấy (cho Phòng Thiết kế)
+
+Giao diện là của Sveltia CMS, **không vẽ lại được**. Phòng Thiết kế chỉ quyết: tên mục, nhãn và gợi ý từng trường bằng tiếng Việt, thứ tự và nhóm trường, trường nào bắt buộc / chỉ đọc / ẩn, logo và màu (`logo`, `app_title`, `theme`), và hướng dẫn sử dụng 1–2 trang có ảnh chụp. Vì vậy "mockup" của CMS cho CEO duyệt là: **bảng trường trong `04-thiet-ke.md`** + **ảnh chụp các màn hình Sveltia với dữ liệu mẫu**. Các màn hình:
+
+1. **Đăng nhập** `/admin/`: logo Baki Food, nút "Đăng nhập bằng GitHub" → cửa sổ GitHub (mật khẩu + mã 2FA).
+2. **Trang chính**: thanh bên với các mục ở bảng 18.5; ô tìm kiếm chung.
+3. **Danh sách sản phẩm**: dạng lưới (ảnh + tên) hoặc bảng, tìm theo tên, lọc theo danh mục, sắp xếp; nút "Tạo mới".
+4. **Sửa / tạo sản phẩm**: form các trường tiếng Việt, khung xem trước nội dung (có thể tắt nếu rối), nút Lưu, Xoá.
+5. **Sửa mục file đơn** (Liên hệ & công ty, Banner, Danh mục, Đối tác, Chứng nhận, Giới thiệu, Gia công): một form.
+6. **Sửa chính sách / tin tức**: form + trình soạn văn bản (đậm, nghiêng, tiêu đề, danh sách, liên kết).
+7. **Chọn / tải ảnh**: hộp thoại thư viện ảnh, kéo thả ảnh, ảnh tự đổi sang WebP.
+8. **Thư viện ảnh (Assets)**: xem, tìm, xoá ảnh không dùng.
+9. **Thông báo**: đã lưu, lỗi (ví dụ thiếu trường bắt buộc). Kèm dòng hướng dẫn trong tài liệu: "Lưu xong 2–5 phút web mới đổi; quá 10 phút chưa thấy thì báo đội công nghệ."
+10. **Cài đặt cá nhân**: ngôn ngữ giao diện (chọn Tiếng Việt), giao diện sáng/tối.
+
+### 18.7 Chi phí và giới hạn
+
+0 đ/tháng: Sveltia CMS (MIT), Worker authenticator (Workers Free), GitHub repo riêng tư + collaborator (Free), Workers Builds (gói Free có hạn mức phút build/tháng, đủ cho vài chục lần lưu/ngày; devops kiểm lại hạn mức khi bật). Rủi ro: build có tối ưu ảnh AVIF có thể chậm; nếu một lần build quá 5 phút thì chỉ xuất AVIF cho hero, còn lại WebP (mục 8), và bật cache build của Workers Builds.

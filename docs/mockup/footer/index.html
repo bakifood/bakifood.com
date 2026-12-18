@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi" data-theme="b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mô phỏng nền sáng tông kem — Baki Food (phong cách B)</title>
+<link rel="icon" href="../assets/icon-green.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(localStorage.getItem('baki-rm'))document.documentElement.classList.add('rm');</script>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* Các lớp của hướng B (chép từ trang-chu-b.html) */
+  .lux { overflow: clip; }
+  .lux h2 { font-size: var(--fs-h2); }
+  .lux__grid > * { min-width: 0; }
+  .lux__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--s8); align-items: center; }
+  .lux__media { position: relative; aspect-ratio: 1; }
+  .lux__media .frame { position: absolute; inset: 0; border: 1px solid; border-radius: 50% 50% var(--r-md) var(--r-md); transform: translate(18px, 18px); }
+  .lux__media .pic { position: absolute; inset: 0; overflow: hidden; border-radius: 50% 50% var(--r-md) var(--r-md); }
+  .lux__media .pic img { width: 100%; height: 120%; object-fit: cover; margin-top: -10%; }
+  .lux .perks { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
+  .lux .perks li { display: flex; gap: 10px; }
+  .lux .perks .icon { margin-top: 3px; }
+  .ornament { display: flex; align-items: center; gap: 14px; color: var(--gold-ink); justify-content: center; margin-bottom: 12px; }
+  .ornament::before, .ornament::after { content: ""; width: 60px; height: 1px; background: currentColor; opacity: .6; }
+  .hero-b .btn--outline { border-color: rgba(255,255,255,.7); --fg-btn: #fff; }
+  @media (max-width: 960px) { .lux__grid { grid-template-columns: 1fr; } .lux__media { max-width: 420px; width: 88%; margin: 0 auto; } }
+</style>
+<link rel="stylesheet" href="sang.css">
+</head>
+<body>
+<header class="site-header site-header--on-dark">
+  <div class="container">
+    <a class="logo" href="#" aria-label="Baki Food — Trang chủ"><img class="logo-dark" src="../assets/logo-green.png" alt="Baki Food" width="582" height="254"><img class="logo-light" src="../assets/logo-white.png" alt="Baki Food" width="582" height="256"></a>
+    <nav class="nav" aria-label="Menu chính">
+      <a href="#" aria-current="page">Trang chủ</a><a href="#">Sản phẩm</a><a href="#gia-cong">Gia công &amp; Sản xuất</a><a href="#">Giới thiệu</a><a href="#lien-he">Liên hệ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="#" aria-label="Tìm sản phẩm"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></a>
+      <a class="btn btn--primary btn--sm" data-c="zalo" href="https://zalo.me/0777122468">Liên hệ tư vấn</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="drawer"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <div class="drawer__scrim" data-close-menu></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer__top"><img src="../assets/logo-green.png" alt="Baki Food" width="582" height="254"><button class="icon-btn" type="button" data-close-menu aria-label="Đóng menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <nav aria-label="Menu điện thoại"><a href="#">Trang chủ</a><a href="#">Sản phẩm</a><a href="#gia-cong" data-close-menu>Gia công &amp; Sản xuất</a><a href="#">Giới thiệu</a><a href="#lien-he" data-close-menu>Liên hệ</a></nav>
+    <div class="drawer__cta"><a class="btn btn--zalo" data-c="zalo" href="https://zalo.me/0777122468"><span class="zalo-badge">Zalo</span>Liên hệ tư vấn qua Zalo</a><a class="btn btn--outline" data-c="tel" href="tel:0777333868"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Gọi 0777.333.868</a></div>
+  </div>
+</div>
+
+<aside class="sim-note"><b>Mô phỏng nền sáng (phong cách B)</b><br>Hero ảnh giữ nguyên. Đã đổi: nút “Liên hệ tư vấn”, dải chữ chạy, khối BST Tết, khối Gia công, huy hiệu chứng nhận, logo đối tác, footer.</aside>
+
+<main id="main">
+<!-- HERO: giữ như site thật (ảnh thực phẩm, lớp phủ cần để chữ trắng đạt tương phản) -->
+<section class="hero-b hero-b--short" aria-labelledby="hero-title">
+  <div class="hero-b__media"><img src="https://bakifood.vn/wp-content/uploads/2026/02/12-1536x1023.jpg" alt="Bàn bánh kẹo Tết Baki" width="1536" height="1023"></div>
+  <div class="container">
+    <span class="eyebrow">Quà tặng sức khỏe · BST Tết 2027</span>
+    <h1 id="hero-title"><span class="line"><span>Ăn ngon -</span></span><span class="line"><span><em>Dáng thon</em> -</span></span><span class="line"><span>Sống trọn</span></span></h1>
+    <div class="hero-cta"><a class="btn btn--primary btn--lg" href="#bst-tet">Xem BST quà Tết <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--outline btn--lg" data-c="zalo" href="https://zalo.me/0777122468">Liên hệ tư vấn</a></div>
+  </div>
+</section>
+
+<div class="ribbon" aria-label="Cam kết của Baki">
+  <div class="marquee"><div class="marquee__track"><span>An khang</span><span>Ít đường</span><span>Nguyên liệu tự nhiên</span><span>Thịnh vượng</span><span>ISO 22000 · HACCP</span><span>Giao toàn quốc</span><span>Quà tặng sức khỏe</span></div></div>
+</div>
+
+<!-- BST TẾT: nền kem + họa tiết hoa mai vàng rất nhạt -->
+<section class="section lux pattern-mai" id="bst-tet" aria-labelledby="tet-title">
+  <div class="container lux__grid">
+    <div class="lux__media reveal reveal--zoom">
+      <span class="frame" aria-hidden="true"></span>
+      <div class="pic"><img data-parallax-y src="https://bakifood.vn/wp-content/uploads/2026/11/32-768x768.jpg" alt="Giỏ quà Tết Khai Giỏ Lộc Vàng" loading="lazy" width="768" height="768"></div>
+    </div>
+    <div>
+      <span class="eyebrow reveal">Bộ sưu tập theo mùa</span>
+      <h2 id="tet-title" class="reveal">Hộp quà Tết <em>Đại Việt Khai Xuân</em> 2027</h2>
+      <ul class="perks" data-stagger>
+        <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Đa dạng mẫu mã, hương vị; nhận làm theo công thức riêng độc quyền</li>
+        <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Kiểm soát chất lượng nghiêm ngặt, không vượt ngân sách</li>
+        <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Chiết khấu hấp dẫn cho đơn doanh nghiệp</li>
+      </ul>
+      <div class="carousel reveal">
+        <div class="carousel__track" data-products="cat:set-qua-tet" tabindex="0" aria-label="Danh sách set quà Tết"></div>
+        <div style="display:flex;align-items:center;gap:16px"><div class="carousel__bar" style="flex:1"><i></i></div><div class="carousel__nav"><button type="button" data-dir="-1" aria-label="Xem set trước"><svg class="icon" aria-hidden="true"><use href="#i-arrow-l"/></svg></button><button type="button" data-dir="1" aria-label="Xem set tiếp"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+      </div>
+      <div class="season__actions reveal"><a class="btn btn--primary btn--lg" data-c="zalo" href="https://zalo.me/0777122468">Nhận catalogue &amp; báo giá</a><a class="btn btn--outline btn--lg" href="#lien-he">Quà tặng doanh nghiệp</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Khối nền trang (#fbf6ec) chen giữa để thấy nhịp đậm/nhạt -->
+<section class="section" aria-labelledby="mid-title" style="padding-block:64px">
+  <div class="container"><div class="section-head section-head--center" style="margin:0"><span class="ornament reveal">Bộ sưu tập</span><h2 id="mid-title" class="reveal">(Danh mục · Sản phẩm nổi bật · Câu chuyện — giữ nguyên)</h2></div></div>
+</section>
+
+<!-- GIA CÔNG B2B: nền kem + họa tiết lá xanh nhạt -->
+<section class="section b2b pattern-leaf" id="gia-cong" aria-labelledby="b2b-title">
+  <div class="container">
+    <div class="b2b__top">
+      <div class="b2b__media clip-reveal"><img data-parallax-y src="https://bakifood.vn/wp-content/uploads/2026/02/Keo-Nougat-1024x682.jpg" alt="Kẹo nougat Baki sản xuất theo yêu cầu" loading="lazy" width="1024" height="682" style="height:120%;margin-top:-10%"></div>
+      <div>
+        <span class="eyebrow reveal">Gia công &amp; Sản xuất · OEM/ODM</span>
+        <h2 id="b2b-title" class="reveal" style="font-size:var(--fs-h2)">Quà tặng doanh nghiệp mang <em>dấu ấn riêng</em></h2>
+        <p class="reveal">Gia công bánh Trung Thu, bánh kẹo Tết, bánh healthy, hạt và quà doanh nghiệp theo công thức riêng. Thiết kế bao bì, linh hoạt quy mô đặt hàng.</p>
+        <ul class="ticks" data-stagger>
+          <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tiêu chuẩn ISO 22000:2018, HACCP, GMP</li>
+          <li class="reveal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Phát triển công thức mới, thiết kế bao bì</li>
+        </ul>
+        <div class="hero-cta reveal" style="animation:none"><a class="btn btn--primary btn--lg" href="#lien-he">Nhận tư vấn gia công</a><a class="btn btn--ghost-light btn--lg" href="#">Xem năng lực sản xuất</a></div>
+      </div>
+    </div>
+    <div class="stats" data-stagger>
+      <div class="stat reveal"><b data-count="100" data-prefix="+">+100</b><span>Đối tác lâu năm</span></div>
+      <div class="stat reveal"><b data-count="200" data-prefix="+">+200</b><span>Loại bánh kẹo đã sản xuất</span></div>
+      <div class="stat reveal"><b>ISO 22000</b><span>Quản lý an toàn thực phẩm</span></div>
+      <div class="stat reveal"><b>HACCP · GMP</b><span>Kiểm soát từ nguyên liệu đến thành phẩm</span></div>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="num">1</span><h3>Tư vấn yêu cầu</h3><p>Công thức, hương vị, bao bì, số lượng.</p></li>
+      <li class="step reveal"><span class="num">2</span><h3>Nhận mẫu thử</h3><p>Điều chỉnh đến khi đạt chuẩn mong muốn.</p></li>
+      <li class="step reveal"><span class="num">3</span><h3>Sản xuất &amp; đóng gói</h3><p>Theo HACCP, GMP, ISO 22000.</p></li>
+      <li class="step reveal"><span class="num">4</span><h3>Giao hàng &amp; hỗ trợ</h3><p>Đúng tiến độ, đồng hành lâu dài.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- UY TÍN: chứng nhận vòng xanh + 2 hàng logo đối tác chạy ngược chiều -->
+<section class="section section--soft partners certs" aria-labelledby="trust-title">
+  <div class="container"><div class="section-head section-head--center"><span class="ornament reveal">Uy tín</span><h2 id="trust-title" class="reveal">Được tin tưởng bởi <span class="hl">100+ đối tác</span></h2></div></div>
+  <div class="marquee" style="margin-bottom:32px"><div class="marquee__track">
+    <div class="cert"><i>ISO</i><div><b>ISO 22000:2018</b><span>Quản lý an toàn thực phẩm</span></div></div>
+    <div class="cert"><i>HACCP</i><div><b>HACCP</b><span>Phân tích mối nguy, điểm kiểm soát</span></div></div>
+    <div class="cert"><i>GMP</i><div><b>GMP</b><span>Thực hành sản xuất tốt</span></div></div>
+    <div class="cert"><i>BCT</i><div><b>Đã thông báo Bộ Công Thương</b><span>Website minh bạch pháp lý</span></div></div>
+    <div class="cert"><i>100%</i><div><b>Nguyên liệu tự nhiên</b><span>Chọn lọc kỹ lưỡng</span></div></div>
+  </div></div>
+  <div class="marquee"><div class="marquee__track" data-tiles="0"></div></div>
+  <div class="marquee marquee--reverse" style="margin-top:16px"><div class="marquee__track" data-tiles="1"></div></div>
+</section>
+
+<section class="section" id="lien-he" aria-labelledby="contact-title" style="padding-bottom:96px">
+  <div class="container contact">
+    <div>
+      <span class="eyebrow reveal">Liên hệ - Hợp tác</span>
+      <h2 id="contact-title" class="reveal" style="font-size:var(--fs-h2)">Cần báo giá quà Tết cho <span class="hl">doanh nghiệp</span>?</h2>
+      <p class="lead reveal">Gửi số lượng và ngân sách, Baki gợi ý set quà phù hợp.</p>
+    </div>
+    <div class="channels" data-stagger>
+      <a class="channel reveal" data-c="zalo" href="https://zalo.me/0777122468"><i style="background:var(--zalo);color:#fff;font:800 .8rem/1 var(--font-body)">Zalo</i><div><b>Chat Zalo OA</b><span>0777.122.468</span></div><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="channel reveal" data-c="tel" href="tel:0777333868"><i style="background:var(--brand);color:var(--on-brand)"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></i><div><b>Hotline 0777.333.868</b><span>Thứ 2 – Thứ 7 · 8:00 – 17:30</span></div><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER mới: kem đậm, mép bánh quy, logo xanh -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <img class="footer-logo" src="../assets/logo-slogan-green.png" alt="Baki Food — Ăn ngon - Dáng thon - Sống trọn" width="582" height="328" loading="lazy">
+      <p><b>CÔNG TY CỔ PHẦN THỰC PHẨM SỨC KHỎE BAKER BAKING FOOD</b><br>MST/ĐKKD: 0109342611 · cấp lần đầu 15/09/2020</p>
+      <div class="socials"><a href="https://facebook.com/bakifood.vn" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-fb"/></svg></a><a href="https://instagram.com/bakifood.vn" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg></a><a data-c="zalo" href="https://zalo.me/0777122468" aria-label="Zalo" style="font-weight:800;font-size:.7rem">Zalo</a></div>
+    </div>
+    <div><h2 class="footer-h">Sản phẩm</h2><ul><li><a href="#">Bánh quy &amp; kẹo healthy</a></li><li><a href="#">Sản phẩm bánh kẹo Tết</a></li><li><a href="#">BST Set quà Tết</a></li><li><a href="#">Bánh Trung Thu</a></li></ul></div>
+    <div><h2 class="footer-h">Chính sách</h2><ul><li><a href="#">Điều khoản</a></li><li><a href="#">Chính sách bảo mật</a></li><li><a href="#">Chính sách thanh toán</a></li><li><a href="#">Chính sách giao hàng</a></li><li><a href="#">Đổi trả, hoàn tiền</a></li><li><a href="#">Kiểm hàng</a></li><li><a href="#">Hướng dẫn mua hàng</a></li></ul></div>
+    <div><h2 class="footer-h">Liên hệ</h2><ul>
+      <li>Số 20 Ngõ 166 Trần Duy Hưng, P. Yên Hòa, Hà Nội</li>
+      <li><a data-c="tel" href="tel:0777333868">Hotline: 0777.333.868</a></li>
+      <li><a data-c="zalo" href="https://zalo.me/0777122468">Zalo: 0777.122.468</a></li>
+      <li><a href="mailto:bakerbakingfood@gmail.com">bakerbakingfood@gmail.com</a></li>
+      <li>Thứ 2 – Thứ 7: 8:00 – 17:30</li></ul>
+      <a class="bct" href="#">ĐÃ THÔNG BÁO BỘ CÔNG THƯƠNG</a>
+    </div>
+  </div>
+  <div class="footer-word" aria-hidden="true">Sống trọn</div>
+  <div class="container footer-bottom"><span>© 2026 Baki Food. Ăn ngon - Dáng thon - Sống trọn.</span><span>bakifood.com</span></div>
+</footer>
+
+<div class="fab">
+  <a class="fab-zalo" data-c="zalo" href="https://zalo.me/0777122468" aria-label="Đặt qua Zalo">Zalo<span class="tip">Đặt qua Zalo · 0777.122.468</span></a>
+  <a class="fab-call" data-c="tel" href="tel:0777333868" aria-label="Gọi 0777.333.868"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="tip">Gọi 0777.333.868</span></a>
+</div>
+<div class="dock">
+  <a class="btn btn--zalo" data-c="zalo" href="https://zalo.me/0777122468"><span class="zalo-badge">Zalo</span>Chat Zalo</a>
+  <a class="btn btn--primary" data-c="tel" href="tel:0777333868"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Gọi ngay</a>
+</div>
+
+<script src="../assets/data.js"></script>
+<script>
+  /* Logo đối tác lấy từ bakifood.vn (trang chủ + trang Gia công). Mỗi ô: [tên, đường dẫn ảnh] */
+  (function () {
+    var U = BAKI.U, L = [
+      ['VTVcab', '2025/12/VTVcab_logo_2023_2.svg-300x76.png'], ['Nhanh.vn', '2025/12/nhanh_vn_logo_v2_20230601094323-300x84.png'],
+      ['MB Trung Văn', '2025/12/Asset-12-300x145.png'], ['Datapot', '2025/12/z6739183129064_a2d501e680b17f5df0b9abf2379dd86b-300x98.jpg'],
+      ['Mai Sơn Law', '2025/12/Asset-9-300x97.png'], ['MICC Group', '2025/12/Asset-17-300x68.png'], ['Haru', '2025/12/Asset-25.png'],
+      ['Vinakit', '2025/12/Asset-11-300x100.png'], ['Vietsky', '2025/12/Asset-27.png'],
+      ['TAS Vietnam', '2025/12/Asset-29.png'], ['Petalz', '2025/12/Logo-Petalz-Ngang-300x300.png'], ['Sơn Long', '2025/12/Asset-38-212x300.png'],
+      ['VietnamLash', '2025/12/Asset-14.png'], ['Thành Phát Pharmaceutical', '2025/12/Asset-15-300x93.png'], ['Fed Study English', '2025/12/Asset-20.png'],
+      ['Fruits 86', '2025/12/Asset-22.png'], ['Vua Nệm', '2025/12/Logo_page-0001-600x173.jpg'], ['Velasboost', '2025/12/velasboost-300x130.png'],
+      ['Xuân Media', '2025/03/LOGO-XUAN-MEDIA-300x232.png']
+    ];
+    var half = Math.ceil(L.length / 2);
+    document.querySelectorAll('[data-tiles]').forEach(function (box) {
+      var part = box.getAttribute('data-tiles') === '0' ? L.slice(0, half) : L.slice(half);
+      box.innerHTML = part.map(function (x) { return '<span class="partner-tile"><img src="' + U + x[1] + '" alt="Logo ' + x[0] + '" loading="lazy"></span>'; }).join('');
+    });
+  })();
+</script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
