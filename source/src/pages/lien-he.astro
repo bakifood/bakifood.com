@@ -4,14 +4,17 @@ import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { LINKS, site } from '../lib/site';
 
-// Google Maps embed by address (no API key). Loaded lazily, only on this page (02 section 6).
+// Google Maps embed (no API key), lazy, only on this page (02 section 6).
+// CEO 19/12/2026: the map pins the factory. Google does not geocode the new
+// commune name "Xã Sơn Đồng" reliably yet, so the query uses the cluster's well-known name.
+const FACTORY_MAP_QUERY = 'Cụm công nghiệp Lại Yên, Hoài Đức, Hà Nội';
 const mapSrc =
   site.mapEmbedUrl ||
-  `https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`;
+  `https://www.google.com/maps?q=${encodeURIComponent(FACTORY_MAP_QUERY)}&output=embed`;
 const mapLink =
   site.mapLink ||
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
-const factoryMapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.factoryAddress)}`;
+const factoryMapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(FACTORY_MAP_QUERY)}`;
 ---
 
 <BaseLayout
@@ -118,7 +121,7 @@ const factoryMapLink = `https://www.google.com/maps/search/?api=1&query=${encode
         <iframe
           class="map-embed reveal"
           src={mapSrc}
-          title={`Bản đồ: ${site.address}`}
+          title={`Bản đồ nhà xưởng: ${site.factoryAddress}`}
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
