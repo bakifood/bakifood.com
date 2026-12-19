@@ -1,6 +1,6 @@
 ---
 title: "Quà Tết doanh nghiệp 2027: kinh nghiệm đặt số lượng lớn không lo trễ hẹn"
-date: 2026-12-22T08:00:00+07:00
+date: 2026-12-20T08:00:00+07:00
 cover: ../../assets/posts/qua-tet-doanh-nghiep-2027-kinh-nghiem-dat-so-luong-lon.jpg
 coverAlt: "Quà Tết doanh nghiệp 2027: kinh nghiệm đặt số lượng lớn không lo trễ hẹn"
 description: "Kinh nghiệm đặt quà Tết doanh nghiệp năm 2027: lên danh sách, chốt ngân sách, chọn mẫu hộp, in thiệp và lịch giao hàng để quà đến đúng hẹn."
@@ -57,6 +57,6 @@ Khi nhận hàng tại văn phòng, hãy kiểm tra số lượng, tình trạng
 
 ## Đặt quà Tết doanh nghiệp tại Baki Foods
 
-Baki Foods nhận đơn [quà Tết doanh nghiệp](/qua-tet-doanh-nghiep/) từ 10 hộp, in logo công ty và thiệp riêng từ 20 hộp. Bạn chỉ cần gửi số lượng dự kiến, ngân sách và thời gian cần nhận hàng, Baki sẽ gợi ý mẫu hộp phù hợp cho từng nhóm người nhận.
+Baki Foods nhận đơn [quà Tết doanh nghiệp](https://bakifood.com/qua-tet-doanh-nghiep/) từ 10 hộp, in logo công ty và thiệp riêng từ 20 hộp. Bạn chỉ cần gửi số lượng dự kiến, ngân sách và thời gian cần nhận hàng, Baki sẽ gợi ý mẫu hộp phù hợp cho từng nhóm người nhận.
 
 Liên hệ **Zalo [0777 122 468](https://zalo.me/0777122468)** hoặc **hotline 0777.333.868** để được tư vấn và báo giá.

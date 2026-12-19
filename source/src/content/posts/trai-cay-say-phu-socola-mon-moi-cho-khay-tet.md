@@ -1,6 +1,6 @@
 ---
 title: "Trái cây sấy phủ socola: món mới cho khay Tết, mời khách là thích"
-date: 2026-12-26T08:00:00+07:00
+date: 2026-12-24T08:00:00+07:00
 cover: ../../assets/posts/trai-cay-say-phu-socola-mon-moi-cho-khay-tet.jpg
 coverAlt: "Trái cây sấy phủ socola: món mới cho khay Tết, mời khách là thích"
 description: "Trái cây sấy phủ socola là gì, ăn có ngon không, bày khay Tết thế nào? Tìm hiểu xoài sấy phủ socola hạt điều và táo đỏ phủ socola dừa của Baki Foods."

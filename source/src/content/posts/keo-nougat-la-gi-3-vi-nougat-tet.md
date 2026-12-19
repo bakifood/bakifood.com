@@ -1,6 +1,6 @@
 ---
 title: "Kẹo nougat là gì? 3 vị nougat cho khay bánh kẹo Tết thêm mới lạ"
-date: 2026-12-23T08:00:00+07:00
+date: 2026-12-21T08:00:00+07:00
 cover: ../../assets/posts/keo-nougat-la-gi-3-vi-nougat-tet.jpg
 coverAlt: "Kẹo nougat là gì? 3 vị nougat cho khay bánh kẹo Tết thêm mới lạ"
 description: "Kẹo nougat là gì, có nguồn gốc từ đâu, ăn có vị thế nào? Khám phá 3 vị kẹo nougat Tết của Baki Foods: cam vàng, việt quất kem sữa, matcha latte."

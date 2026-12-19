@@ -1,6 +1,6 @@
 ---
 title: "Quà Tết biếu sếp, đối tác 2027: chọn sao cho sang mà tinh tế"
-date: 2026-12-21T08:00:00+07:00
+date: 2026-12-19T08:00:00+07:00
 cover: ../../assets/posts/qua-tet-bieu-sep-doi-tac-2027.jpg
 coverAlt: "Quà Tết biếu sếp, đối tác 2027: chọn sao cho sang mà tinh tế"
 description: "Gợi ý chọn quà Tết biếu sếp và đối tác năm 2027: tiêu chí chọn, cách gửi lời chúc, các set quà Tết đóng hộp sẵn của Baki Foods."

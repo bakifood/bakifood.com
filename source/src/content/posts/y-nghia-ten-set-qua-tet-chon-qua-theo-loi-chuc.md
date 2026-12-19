@@ -1,6 +1,6 @@
 ---
 title: "Chọn set quà Tết theo lời chúc: ý nghĩa tên gọi các hộp quà Tết 2027"
-date: 2026-12-25T08:00:00+07:00
+date: 2026-12-23T08:00:00+07:00
 cover: ../../assets/posts/y-nghia-ten-set-qua-tet-chon-qua-theo-loi-chuc.jpg
 coverAlt: "Chọn set quà Tết theo lời chúc: ý nghĩa tên gọi các hộp quà Tết 2027"
 description: "Mỗi set quà Tết của Baki Foods mang một tên gọi, một lời chúc riêng. Gợi ý chọn set quà Tết ý nghĩa theo người nhận: sếp, đối tác, bố mẹ, bạn bè."

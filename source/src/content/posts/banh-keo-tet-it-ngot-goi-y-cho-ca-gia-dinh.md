@@ -1,6 +1,6 @@
 ---
 title: "Bánh kẹo Tết ít ngọt: gợi ý chọn món cho cả nhà, từ ông bà đến các bé"
-date: 2026-12-24T08:00:00+07:00
+date: 2026-12-22T08:00:00+07:00
 cover: ../../assets/posts/banh-keo-tet-it-ngot-goi-y-cho-ca-gia-dinh.jpg
 coverAlt: "Bánh kẹo Tết ít ngọt: gợi ý chọn món cho cả nhà, từ ông bà đến các bé"
 description: "Gợi ý chọn bánh kẹo Tết ít ngọt cho cả gia đình: món mềm cho ông bà, món giòn cho người trẻ, món vui miệng cho các bé. Xem bộ sưu tập Tết 2027 của Baki Foods."

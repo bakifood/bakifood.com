@@ -1,6 +1,6 @@
 ---
 title: "Quà Tết cho bố mẹ, ông bà: chọn món gì để vừa ý nghĩa vừa dùng được?"
-date: 2026-12-27T08:00:00+07:00
+date: 2026-12-25T08:00:00+07:00
 cover: ../../assets/posts/qua-tet-cho-bo-me-ong-ba-y-nghia.jpg
 coverAlt: "Quà Tết cho bố mẹ, ông bà: chọn món gì để vừa ý nghĩa vừa dùng được?"
 description: "Gợi ý quà Tết cho bố mẹ, ông bà năm 2027: những tiêu chí nên ưu tiên, món bánh kẹo mềm, vị vừa phải và các set quà Tết mang lời chúc bình an."
