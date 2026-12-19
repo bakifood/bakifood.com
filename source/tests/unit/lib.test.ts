@@ -27,7 +27,7 @@ describe('contact', () => {
     expect(site.hotline).toBe('0777333868');
     expect(site.zalo).toBe('0777122468');
     expect(site.email).toBe('bakerbakingfood@gmail.com');
-    expect(site.messenger).toBe('https://m.me/bakifood.vn');
+    expect(site.messenger).toBe('https://www.facebook.com/bakihealthyfoods');
     expect(site.factoryAddress).toBe(
       'Cụm Công Nghiệp Lại Yên, Xã Sơn Đồng, Thành phố Hà Nội, Việt Nam',
     );
