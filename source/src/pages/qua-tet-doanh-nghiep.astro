@@ -1,0 +1,227 @@
+---
+// "Quà Tết doanh nghiệp" landing page (CEO 19/12/2026): business gift orders.
+// Facts from the CEO: business orders from 10 boxes; company logo / own card printed from 20 boxes.
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { inCategory, publishedSorted } from '../lib/products';
+import { productImage } from '../lib/images';
+import { LINKS } from '../lib/site';
+
+const MIN_BOXES = 10;
+const LOGO_FROM = 20;
+const sets = inCategory(publishedSorted(await getCollection('products')), 'bst-set-qua-tet');
+const shown = sets.slice(0, 8);
+const img = productImage('set-qua-tet-khai-long-tu-van-1.jpg');
+
+const reasons = [
+  {
+    icon: 'gift',
+    title: `${sets.length} mẫu hộp quà Tết 2027`,
+    text: 'Mỗi hộp một tên gọi mang lời chúc riêng, dễ chọn theo từng nhóm người nhận.',
+  },
+  {
+    icon: 'shield',
+    title: `In logo, thiệp riêng từ ${LOGO_FROM} hộp`,
+    text: 'Logo công ty và lời chúc của doanh nghiệp đi kèm từng hộp quà.',
+  },
+  {
+    icon: 'factory',
+    title: 'Bánh kẹo Tết của Baki',
+    text: 'Các món bánh kẹo Tết vị ít ngọt của chính Baki Foods, phối sẵn trong từng hộp.',
+  },
+  {
+    icon: 'truck',
+    title: 'Tư vấn giao hàng',
+    text: 'Baki cùng doanh nghiệp lên lịch giao để quà đến tay người nhận trước Tết.',
+  },
+];
+const steps = [
+  ['Gửi yêu cầu', 'Số lượng, ngân sách mỗi hộp, ngày cần nhận hàng.'],
+  ['Tư vấn & báo giá', 'Baki gợi ý mẫu hộp cho từng nhóm người nhận và gửi báo giá.'],
+  ['Duyệt logo, thiệp', `Từ ${LOGO_FROM} hộp: gửi logo và lời chúc, Baki gửi bản mẫu để duyệt.`],
+  ['Đóng hộp & giao', 'Đóng hộp theo đơn và giao theo lịch đã thống nhất.'],
+];
+const faqs = [
+  [
+    'Đơn quà Tết doanh nghiệp tối thiểu bao nhiêu hộp?',
+    `Baki nhận đơn doanh nghiệp từ ${MIN_BOXES} hộp. Đơn ít hơn, bạn có thể đặt như khách lẻ qua Zalo hoặc hotline.`,
+  ],
+  [
+    'Có in logo công ty lên hộp quà không?',
+    `Có. Với đơn từ ${LOGO_FROM} hộp trở lên, Baki nhận in logo công ty và thiệp lời chúc riêng.`,
+  ],
+  [
+    'Nên đặt quà Tết doanh nghiệp trước bao lâu?',
+    'Nên đặt càng sớm càng tốt, nhất là đơn có in logo, để kịp duyệt mẫu, đóng hộp và giao trước khi các công ty nghỉ Tết.',
+  ],
+  [
+    'Một đơn có thể chọn nhiều mẫu hộp khác nhau không?',
+    'Có. Doanh nghiệp thường chọn mẫu riêng cho đối tác, khách hàng và nhân viên. Baki sẽ tư vấn theo ngân sách từng nhóm.',
+  ],
+  [
+    'Làm sao để nhận báo giá?',
+    `Điền form bên dưới, nhắn Zalo ${LINKS.zaloDisplay} hoặc gọi ${LINKS.hotline}. Baki phản hồi trong giờ làm việc.`,
+  ],
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Quà Tết doanh nghiệp 2027"
+  description={`Đặt quà Tết doanh nghiệp 2027 tại Baki Foods: ${sets.length} mẫu set quà Tết, nhận đơn từ ${MIN_BOXES} hộp, in logo và thiệp riêng từ ${LOGO_FROM} hộp. Nhận báo giá nhanh qua Zalo.`}
+  schema={[faqSchema]}
+>
+  <section class="section b2b" aria-labelledby="qdn-title">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Trang chủ</a>
+        </li>
+        <li aria-current="page">Quà Tết doanh nghiệp</li>
+      </ol>
+      <div class="b2b__top">
+        <div>
+          <span class="eyebrow">Quà Tết doanh nghiệp · Xuân Đinh Mùi 2027</span>
+          <h1 id="qdn-title">
+            Quà Tết doanh nghiệp <em>in dấu thương hiệu</em> của bạn
+          </h1>
+          <p>
+            Set quà Tết đóng hộp sẵn để tri ân đối tác, khách hàng và nhân viên. Nhận đơn từ{' '}
+            <b>{MIN_BOXES} hộp</b>, in logo công ty và thiệp lời chúc riêng từ{' '}
+            <b>{LOGO_FROM} hộp</b>.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn--primary btn--lg" href="#form-bao-gia">
+              Nhận báo giá
+            </a>
+            <a
+              class="btn btn--zalo btn--lg"
+              href={LINKS.zalo}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="click_zalo"
+              data-location="qua-tet-doanh-nghiep"
+            >
+              <span class="zalo-badge">Zalo</span>Nhắn Zalo
+            </a>
+          </div>
+        </div>
+        <div class="b2b__media clip-reveal">
+          <Picture
+            fallbackFormat="jpg"
+            src={img}
+            alt="Set quà Tết Khai Long Tụ Vận của Baki Foods"
+            formats={['webp']}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 960px) 100vw, 50vw"
+            loading="eager"
+          />
+        </div>
+      </div>
+      <div class="services mt-section" data-stagger>
+        {
+          reasons.map((r) => (
+            <div class="promise reveal">
+              <i>
+                <Icon name={r.icon} />
+              </i>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="qdn-sets">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow reveal">Bộ sưu tập 2027</span>
+          <h2 id="qdn-sets" class="reveal">
+            Chọn mẫu hộp <span class="hl">theo lời chúc</span>
+          </h2>
+        </div>
+        <a class="link-arrow reveal" href="/danh-muc/bst-set-qua-tet/">
+          Xem tất cả {sets.length} mẫu hộp <Icon name="arrow" />
+        </a>
+      </div>
+      <div class="grid-products" data-stagger>
+        {shown.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="qdn-steps">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="ornament reveal">Quy trình</span>
+        <h2 id="qdn-steps" class="reveal">
+          Đặt quà Tết doanh nghiệp <span class="hl">trong 4 bước</span>
+        </h2>
+      </div>
+      <ol class="steps">
+        {
+          steps.map(([t, d], i) => (
+            <li class="step reveal">
+              <span class="num">{i + 1}</span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="qdn-faq">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="qdn-faq" class="reveal">
+          Câu hỏi <span class="hl">thường gặp</span>
+        </h2>
+      </div>
+      <div class="acc reveal">
+        {
+          faqs.map(([q, a]) => (
+            <details>
+              <summary>{q}</summary>
+              <div class="content">
+                <p>{a}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="qdn-form-title">
+    <div class="container contact">
+      <div>
+        <span class="eyebrow reveal">Nhận báo giá</span>
+        <h2 id="qdn-form-title" class="reveal">
+          Gửi yêu cầu <span class="hl">quà Tết doanh nghiệp</span>
+        </h2>
+        <p class="lead reveal">
+          Cho Baki biết số lượng, ngân sách mỗi hộp và ngày cần nhận hàng. Có in logo thì ghi rõ ở ô
+          nội dung. Baki liên hệ lại trong giờ làm việc.
+        </p>
+      </div>
+      <ContactForm id="form-bao-gia" need="dat-qua-so-luong" />
+    </div>
+  </section>
+</BaseLayout>

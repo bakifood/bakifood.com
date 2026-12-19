@@ -57,6 +57,6 @@ Khi nhận hàng tại văn phòng, hãy kiểm tra số lượng, tình trạng
 
 ## Đặt quà Tết doanh nghiệp tại Baki Foods
 
-Baki Foods nhận đặt set quà Tết số lượng lớn cho doanh nghiệp. Bạn chỉ cần gửi số lượng dự kiến, ngân sách và thời gian cần nhận hàng, Baki sẽ gợi ý mẫu hộp phù hợp cho từng nhóm người nhận.
+Baki Foods nhận đơn [quà Tết doanh nghiệp](/qua-tet-doanh-nghiep/) từ 10 hộp, in logo công ty và thiệp riêng từ 20 hộp. Bạn chỉ cần gửi số lượng dự kiến, ngân sách và thời gian cần nhận hàng, Baki sẽ gợi ý mẫu hộp phù hợp cho từng nhóm người nhận.
 
 Liên hệ **Zalo [0777 122 468](https://zalo.me/0777122468)** hoặc **hotline 0777.333.868** để được tư vấn và báo giá.
