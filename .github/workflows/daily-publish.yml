@@ -1,0 +1,34 @@
+# Publish scheduled news posts on bakifood.com.
+# The site is static: a post dated in the future is hidden until the next build on/after its date
+# (source/src/lib/posts.ts). Every morning at 08:05 Vietnam time, if a post is dated today, this job
+# pushes an empty commit to main; Cloudflare Workers Builds then rebuilds and deploys the site.
+name: daily-publish
+on:
+  schedule:
+    - cron: '5 1 * * *' # 01:05 UTC = 08:05 Asia/Ho_Chi_Minh
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Any post scheduled for today?
+        id: check
+        run: |
+          today=$(TZ=Asia/Ho_Chi_Minh date +%F)
+          if grep -l "^date: ${today}" source/src/content/posts/*.md 2>/dev/null; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No post dated ${today}."
+          fi
+      - name: Trigger rebuild
+        if: steps.check.outputs.due == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "bakifood-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: daily rebuild to publish scheduled posts"
+          git push origin main
