@@ -10,6 +10,8 @@ export const LINKS = {
   messenger: site.messenger,
   facebook: site.facebook,
   instagram: site.instagram,
+  tiktok: site.tiktok,
+  youtube: site.youtube,
   email: site.email,
   mailto: `mailto:${site.email}`,
 };

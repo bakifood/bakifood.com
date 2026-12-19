@@ -430,6 +430,8 @@ export function buildCmsConfig({ siteEnv = '', repo, authUrl, categories }) {
                 pattern: HTTPS,
                 required: false,
               },
+              { name: 'tiktok', label: 'TikTok', widget: 'string', pattern: HTTPS, required: false },
+              { name: 'youtube', label: 'YouTube', widget: 'string', pattern: HTTPS, required: false },
               {
                 name: 'mapLink',
                 label: 'Link Google Maps (không bắt buộc)',
