@@ -21,8 +21,10 @@ const call = (p: string, init?: RequestInit, e: Record<string, string> = env) =>
   worker.fetch(new Request(BASE + p, init), e);
 
 describe('cms-auth configuration', () => {
-  it('ALLOWED_DOMAINS lists only the CMS hosts of .com and .vn (review N2)', () => {
-    expect(env.ALLOWED_DOMAINS).toBe('cms.bakifood.com,cms.bakifood.vn,bakifood-vn-cms.bakifood-com.workers.dev');
+  it('ALLOWED_DOMAINS lists only the live CMS hosts: .com and the .vn staging address (review N2)', () => {
+    // cms.bakifood.vn is added only on go-live day, after its custom domain is attached.
+    expect(env.ALLOWED_DOMAINS).toBe('cms.bakifood.com,bakifood-vn-cms.bakifood-com.workers.dev');
+    expect(env.ALLOWED_DOMAINS).not.toContain('cms.bakifood.vn');
   });
 
   it('no per-request logs are kept (review G3)', () => {

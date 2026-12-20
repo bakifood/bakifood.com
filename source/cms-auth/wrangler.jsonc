@@ -15,8 +15,10 @@
   "observability": { "enabled": false },
   "vars": {
     // Only the CMS hosts: the token is posted to no other site. No wildcards.
-    // cms.bakifood.vn = CMS of bakifood.vn (ADR-003 of that project); the workers.dev host is its
-    // staging address, remove it after launch.
-    "ALLOWED_DOMAINS": "cms.bakifood.com,cms.bakifood.vn,bakifood-vn-cms.bakifood-com.workers.dev",
+    // bakifood-vn-cms.bakifood-com.workers.dev = staging address of the CMS of bakifood.vn (ADR-003 of
+    // that project); remove it after launch.
+    // cms.bakifood.vn is NOT listed yet: add it ONLY on go-live day of bakifood.vn, after the custom
+    // domain is attached to the Worker bakifood-vn-cms (bakifood.vn docs 02-ky-thuat.md 10.3 step 7).
+    "ALLOWED_DOMAINS": "cms.bakifood.com,bakifood-vn-cms.bakifood-com.workers.dev",
   },
 }
