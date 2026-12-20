@@ -96,25 +96,6 @@ const uid = id;
           <span></span>
         </p>
       </div>
-      <div class="field field--full">
-        <label for={`${uid}-email`}>Email</label>
-        <input
-          class="input"
-          id={`${uid}-email`}
-          name="email"
-          type="text"
-          inputmode="email"
-          spellcheck="false"
-          autocapitalize="off"
-          autocomplete="email"
-          maxlength="254"
-          placeholder="Không bắt buộc"
-        />
-        <p class="err">
-          <Icon name="alert" />
-          <span></span>
-        </p>
-      </div>
       <fieldset class="field field--full need">
         <legend>Nhu cầu</legend>
         <div class="segmented">
@@ -126,52 +107,7 @@ const uid = id;
           ))}
         </div>
       </fieldset>
-      <div class="field field--full">
-        <label for={`${uid}-products`}>Sản phẩm quan tâm</label>
-        <input
-          class="input"
-          id={`${uid}-products`}
-          name="products"
-          maxlength="300"
-          value={product}
-          placeholder="Ví dụ: Set quà Tết Khai Hoa Phú Quý, bánh táo đỏ"
-        />
-        <p class="err">
-          <Icon name="alert" />
-          <span></span>
-        </p>
-      </div>
-      <div class="field">
-        <label for={`${uid}-quantity`}>Số lượng</label>
-        <input
-          class="input"
-          id={`${uid}-quantity`}
-          name="quantity"
-          inputmode="numeric"
-          autocomplete="off"
-          maxlength="20"
-          placeholder="Ví dụ: 200"
-        />
-        <p class="err">
-          <Icon name="alert" />
-          <span></span>
-        </p>
-      </div>
-      <div class="field">
-        <label for={`${uid}-address`}>Địa chỉ/khu vực giao</label>
-        <input
-          class="input"
-          id={`${uid}-address`}
-          name="address"
-          autocomplete="address-level1"
-          maxlength="200"
-          placeholder="Ví dụ: Cầu Giấy, Hà Nội"
-        />
-        <p class="err">
-          <Icon name="alert" />
-          <span></span>
-        </p>
-      </div>
+      {product && <input type="hidden" name="products" value={product} />}
       <div class="field field--full">
         <label for={`${uid}-message`}>Nội dung</label>
         <textarea
@@ -179,7 +115,7 @@ const uid = id;
           id={`${uid}-message`}
           name="message"
           maxlength="2000"
-          placeholder="Ví dụ: cần giao trước 20/01/2027, in logo công ty"
+          placeholder="Ví dụ: set quà Tết, 200 hộp, giao Cầu Giấy trước 20/01/2027"
         ></textarea>
         <p class="err">
           <Icon name="alert" />
