@@ -5,7 +5,6 @@ import categories from '../data/categories.json';
 import { LINKS, POLICY_LINKS, site } from '../lib/site';
 
 const cats = [...categories].sort((a, b) => a.order - b.order);
-const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
@@ -111,10 +110,4 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="footer-word" aria-hidden="true"></div>
-  <div class="container footer-bottom">
-    <span>
-      © {year} Baki Food. {site.slogan}.
-    </span>
-    <span>bakifood.com</span>
-  </div>
 </footer>
