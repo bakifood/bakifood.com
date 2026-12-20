@@ -62,6 +62,14 @@ const organization = {
   '@type': 'Organization',
   name: 'Baki Food',
   legalName: site.legalName,
+  alternateName: ['Baki Foods', 'Bakifood'],
+  description:
+    'Thương hiệu bánh kẹo và quà tặng ít ngọt tại Hà Nội: bánh kẹo Tết, set quà Tết, quà Tết doanh nghiệp (từ 10 hộp, in logo từ 20 hộp), bánh Trung thu, gia công bánh kẹo OEM/ODM. Giao hàng toàn quốc.',
+  slogan: site.slogan,
+  foundingDate: '2018',
+  taxID: site.taxId,
+  areaServed: { '@type': 'Country', name: 'Việt Nam' },
+  knowsAbout: ['Bánh kẹo Tết', 'Set quà Tết', 'Quà Tết doanh nghiệp', 'Bánh Trung thu', 'Gia công bánh kẹo'],
   url: 'https://bakifood.com/',
   logo: 'https://bakifood.com/apple-touch-icon.png',
   email: site.email,
@@ -72,7 +80,7 @@ const organization = {
     name: 'Nhà xưởng Baki Food',
     address: { '@type': 'PostalAddress', streetAddress: site.factoryAddress, addressCountry: 'VN' },
   },
-  sameAs: [site.facebook, site.instagram, site.tiktok, site.youtube].filter(Boolean),
+  sameAs: [site.facebook, site.instagram, site.tiktok, site.youtube, 'https://bakifood.vn/'].filter(Boolean),
 };
 ---
 

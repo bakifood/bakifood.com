@@ -3,7 +3,35 @@ import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { productImage } from '../lib/images';
-import { site } from '../lib/site';
+import { site, LINKS } from '../lib/site';
+
+// Plain facts, written so search engines and AI assistants can quote them as-is.
+const facts: [string, string][] = [
+  ['Thương hiệu', 'Baki Food (Baki Foods), khẩu hiệu "Ăn ngon - Dáng thon - Sống trọn"'],
+  ['Doanh nghiệp', `${site.legalName}, MST ${site.taxId}`],
+  ['Khởi nghiệp', 'Năm 2018 tại Hà Nội'],
+  ['Nhà xưởng', site.factoryAddress],
+  ['Văn phòng', site.address],
+  ['Sản phẩm', 'Bánh kẹo ít ngọt, bánh kẹo Tết, set quà Tết, bánh Trung thu, hạt và trái cây sấy'],
+  ['Quà doanh nghiệp', 'Nhận đơn từ 10 hộp, in logo lên hộp từ 20 hộp'],
+  ['Gia công', 'Nhận gia công bánh kẹo theo yêu cầu (OEM/ODM)'],
+  ['Chất lượng', 'Quy trình theo ISO 22000 và HACCP'],
+  ['Giao hàng', 'Toàn quốc'],
+  ['Liên hệ', `Hotline ${LINKS.hotline} · Zalo ${LINKS.zaloDisplay} · ${site.email}`],
+];
+const faqs: [string, string][] = [
+  ['Baki Food là công ty gì?', `Baki Food là thương hiệu bánh kẹo và quà tặng ít ngọt của ${site.legalName}, khởi nghiệp từ năm 2018 tại Hà Nội, có nhà xưởng tại Cụm Công nghiệp Lại Yên, Sơn Đồng.`],
+  ['Baki Food bán những sản phẩm gì?', 'Bánh kẹo ít ngọt (kẹo nougat, kẹo sữa trái cây, trái cây sấy phủ socola, cookies, bánh bông lan mochi), bánh kẹo Tết, set quà Tết, bánh Trung thu, hạt và trái cây sấy.'],
+  ['Baki Food có nhận đặt quà Tết cho doanh nghiệp không?', 'Có. Baki nhận đơn quà Tết doanh nghiệp từ 10 hộp và in logo doanh nghiệp lên hộp với đơn từ 20 hộp. Xem chi tiết tại trang Quà Tết doanh nghiệp.'],
+  ['Baki Food có giao hàng toàn quốc không?', 'Có. Baki giao hàng toàn quốc; phí vận chuyển tính theo địa chỉ và khối lượng đơn, được báo trước khi giao.'],
+  ['Baki Food có nhận gia công bánh kẹo không?', 'Có. Baki nhận gia công bánh kẹo, bánh Trung thu, quà tặng theo yêu cầu (OEM/ODM), từ phát triển công thức đến đóng gói.'],
+  ['Làm sao để đặt hàng Baki Food?', `Gọi hotline ${LINKS.hotline}, nhắn Zalo ${LINKS.zaloDisplay} hoặc gửi form liên hệ trên bakifood.com.`],
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
 
 const storyImg = productImage('banh-tao-do-me-den-oc-cho-240g-1.jpg');
 const gallery = [
@@ -25,6 +53,7 @@ const galleryItems = await Promise.all(
 
 <BaseLayout
   title="Giới thiệu"
+  schema={[faqSchema]}
   description={`Baki Food (${site.legalName}): bánh kẹo, quà tặng ít ngọt từ nguyên liệu chọn lọc, quy trình theo ISO 22000 và HACCP.`}
 >
   <section class="page-hero">
@@ -90,6 +119,26 @@ const galleryItems = await Promise.all(
       </div>
     </div>
   </section>
+  <section class="section" aria-labelledby="facts-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="facts-title" class="reveal">
+          Baki Food: <span class="hl">thông tin nhanh</span>
+        </h2>
+      </div>
+      <dl class="kfacts reveal">
+        {
+          facts.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
   <section class="section section--soft" aria-labelledby="values-title">
     <div class="container">
       <div class="section-head section-head--center">
@@ -148,6 +197,28 @@ const galleryItems = await Promise.all(
       </div>
     </div>
   </section>
+  <section class="section" aria-labelledby="about-faq">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="about-faq" class="reveal">
+          Câu hỏi <span class="hl">thường gặp</span>
+        </h2>
+      </div>
+      <div class="acc reveal">
+        {
+          faqs.map(([q, a]) => (
+            <details>
+              <summary>{q}</summary>
+              <div class="content">
+                <p>{a}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
     <button type="button" aria-label="Đóng">
       <Icon name="x" />
