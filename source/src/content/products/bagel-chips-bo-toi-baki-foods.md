@@ -7,6 +7,10 @@ images:
     alt: Bagel Chips Bơ Tỏi Baki Foods
   - src: ../../assets/products/bagel-chips-bo-toi-baki-foods-2.jpg
     alt: Bagel Chips Bơ Tỏi Baki Foods - ảnh 2
+spec: "200g/túi x 30 túi/thùng"
+prices:
+  - price: 68000
+    unit: "/túi 200g"
 seasonal: tet
 featured: true
 order: 120

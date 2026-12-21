@@ -23,6 +23,18 @@ const products = defineCollection({
         .array(z.object({ src: z.preprocess(cmsPath, image()), alt: z.string().min(1) }))
         .min(1),
       spec: z.string().optional(),
+      // Retail prices incl. VAT (CEO 21/12/2026, reverses Q3): one row per gift-set variant, or one
+      // row with a unit ("/túi 500g"). Display only: no cart, no online ordering.
+      prices: z
+        .array(
+          z.object({
+            variant: z.string().min(1).max(120).optional(),
+            price: z.number().int().positive().max(1_000_000_000),
+            unit: z.string().min(1).max(40).optional(),
+            detail: z.string().min(1).max(200).optional(),
+          }),
+        )
+        .default([]),
       ingredients: z.string().optional(),
       benefits: z.string().optional(),
       storage: z.string().optional(),

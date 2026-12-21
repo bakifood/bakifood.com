@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductList from '../../components/ProductList.astro';
 import categories from '../../data/categories.json';
 import { inCategory, publishedSorted } from '../../lib/products';
+import CatalogDownload from '../../components/CatalogDownload.astro';
 
 export const getStaticPaths = (async () => {
   const all = publishedSorted(await getCollection('products'));
@@ -55,6 +56,11 @@ const breadcrumb = {
       {category.description && <p class="lead">{category.description}</p>}
     </div>
   </section>
+  {category.slug === 'bst-set-qua-tet' || category.slug === 'san-pham-banh-keo-tet' ? (
+    <div class="container catalog-wrap">
+      <CatalogDownload />
+    </div>
+  ) : null}
   <ProductList products={products} all={all} current={category.slug} label={category.name} />
   <div class="list-end"></div>
 </BaseLayout>

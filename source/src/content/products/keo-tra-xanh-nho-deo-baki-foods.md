@@ -7,6 +7,10 @@ images:
     alt: Kẹo Trà Xanh Nho Dẻo Baki Foods
   - src: ../../assets/products/keo-sua-xoai-deo-baki-foods-2.jpg
     alt: Kẹo Trà Xanh Nho Dẻo Baki Foods - ảnh 2
+spec: "500g/túi x 20 túi/thùng"
+prices:
+  - price: 183000
+    unit: "/túi 500g"
 seasonal: tet
 featured: false
 order: 60

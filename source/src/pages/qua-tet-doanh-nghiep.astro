@@ -5,6 +5,7 @@ import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import CatalogDownload from '../components/CatalogDownload.astro';
 import ContactForm from '../components/ContactForm.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { inCategory, publishedSorted } from '../lib/products';
@@ -41,7 +42,7 @@ const reasons = [
 ];
 const steps = [
   ['Gửi yêu cầu', 'Số lượng, ngân sách mỗi hộp, ngày cần nhận hàng.'],
-  ['Tư vấn & báo giá', 'Baki gợi ý mẫu hộp cho từng nhóm người nhận và gửi báo giá.'],
+  ['Tư vấn & báo giá', 'Baki gợi ý mẫu hộp cho từng nhóm người nhận và gửi báo giá theo số lượng.'],
   ['Duyệt logo, thiệp', `Từ ${LOGO_FROM} hộp: gửi logo và lời chúc, Baki gửi bản mẫu để duyệt.`],
   ['Đóng hộp & giao', 'Đóng hộp theo đơn và giao theo lịch đã thống nhất.'],
 ];
@@ -116,6 +117,9 @@ const faqSchema = {
             >
               <span class="zalo-badge">Zalo</span>Nhắn Zalo
             </a>
+            <a class="btn btn--outline btn--lg" href="#tai-catalogue">
+              Tải catalogue Tết 2027
+            </a>
           </div>
         </div>
         <div class="b2b__media clip-reveal">
@@ -131,17 +135,15 @@ const faqSchema = {
         </div>
       </div>
       <div class="services mt-section" data-stagger>
-        {
-          reasons.map((r) => (
-            <div class="promise reveal">
-              <i>
-                <Icon name={r.icon} />
-              </i>
-              <h3>{r.title}</h3>
-              <p>{r.text}</p>
-            </div>
-          ))
-        }
+        {reasons.map((r) => (
+          <div class="promise reveal">
+            <i>
+              <Icon name={r.icon} />
+            </i>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -160,8 +162,11 @@ const faqSchema = {
         </a>
       </div>
       <div class="grid-products" data-stagger>
-        {shown.map((p) => <ProductCard product={p} />)}
+        {shown.map((p) => (
+          <ProductCard product={p} />
+        ))}
       </div>
+      <CatalogDownload />
     </div>
   </section>
 
@@ -174,15 +179,13 @@ const faqSchema = {
         </h2>
       </div>
       <ol class="steps">
-        {
-          steps.map(([t, d], i) => (
-            <li class="step reveal">
-              <span class="num">{i + 1}</span>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </li>
-          ))
-        }
+        {steps.map(([t, d], i) => (
+          <li class="step reveal">
+            <span class="num">{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -195,16 +198,14 @@ const faqSchema = {
         </h2>
       </div>
       <div class="acc reveal">
-        {
-          faqs.map(([q, a]) => (
-            <details>
-              <summary>{q}</summary>
-              <div class="content">
-                <p>{a}</p>
-              </div>
-            </details>
-          ))
-        }
+        {faqs.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <div class="content">
+              <p>{a}</p>
+            </div>
+          </details>
+        ))}
       </div>
     </div>
   </section>

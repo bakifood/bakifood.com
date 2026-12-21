@@ -9,6 +9,7 @@ import ContactFormFull from '../../components/ContactFormFull.astro';
 import categories from '../../data/categories.json';
 import { LINKS, site } from '../../lib/site';
 import { excerpt, publishedSorted, relatedProducts } from '../../lib/products';
+import { PRICE_LABEL, formatVnd, priceRange } from '../../lib/price';
 
 export const getStaticPaths = (async () => {
   const all = publishedSorted(await getCollection('products'));
@@ -24,6 +25,19 @@ const cat = categories.find((c) => c.slug === p.categories[0]);
 const description = p.seoDescription || excerpt(product.body ?? '') || `${p.name} - Baki Food`;
 const og = await getImage({ src: p.images[0].src, width: 1200, format: 'jpg' });
 const url = `https://bakifood.com/san-pham/${product.id}/`;
+const range = priceRange(p.prices);
+// Retail price as schema.org offer (display data only, no ordering on the site).
+const offers = range
+  ? range.min === range.max
+    ? { '@type': 'Offer', price: range.min, priceCurrency: 'VND', url }
+    : {
+        '@type': 'AggregateOffer',
+        lowPrice: range.min,
+        highPrice: range.max,
+        offerCount: p.prices.length,
+        priceCurrency: 'VND',
+      }
+  : undefined;
 const facts = [
   { label: 'Quy cách', value: p.spec },
   { label: 'Danh mục', value: cat?.name },
@@ -41,6 +55,7 @@ const schema = [
     image: [new URL(og.src, 'https://bakifood.com').href],
     brand: { '@type': 'Brand', name: 'Baki Food' },
     url,
+    ...(offers ? { offers } : {}),
   },
   {
     '@context': 'https://schema.org',
@@ -170,14 +185,44 @@ const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
             ))}
           </div>
         )}
-        <div class="price-note">
-          <Icon name="gift" />
-          <div>
-            <b>Giá: liên hệ để nhận báo giá</b>
-            <br />
-            Báo giá theo số lượng, có chiết khấu cho đơn doanh nghiệp.
+        {p.prices.length > 0 ? (
+          <div class="price-box">
+            <span class="price-box__label">{PRICE_LABEL}</span>
+            {p.prices.length === 1 && !p.prices[0].variant ? (
+              <p class="price-box__one">
+                <b>{formatVnd(p.prices[0].price)}₫</b>
+                {p.prices[0].unit && <span>{p.prices[0].unit}</span>}
+              </p>
+            ) : (
+              <ul class="price-box__list">
+                {p.prices.map((row) => (
+                  <li>
+                    <span>
+                      {row.variant}
+                      {row.detail && <small>{row.detail}</small>}
+                    </span>
+                    <b>
+                      {formatVnd(row.price)}₫{row.unit && <small>{row.unit}</small>}
+                    </b>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p class="price-box__note">
+              <Icon name="gift" />
+              Đặt số lượng lớn, in logo doanh nghiệp: liên hệ để nhận báo giá chiết khấu.
+            </p>
           </div>
-        </div>
+        ) : (
+          <div class="price-note">
+            <Icon name="gift" />
+            <div>
+              <b>Giá: liên hệ để nhận báo giá</b>
+              <br />
+              Báo giá theo số lượng, có chiết khấu cho đơn doanh nghiệp.
+            </div>
+          </div>
+        )}
         <div class="buy">
           <a
             class="btn btn--primary btn--lg"

@@ -7,6 +7,10 @@ images:
     alt: Kẹo Nougat Việt Quất Kem Sữa Baki Foods
   - src: ../../assets/products/keo-nougat-cam-vang-baki-foods-2.jpg
     alt: Kẹo Nougat Việt Quất Kem Sữa Baki Foods - ảnh 2
+spec: "500g/túi x 20 túi/thùng"
+prices:
+  - price: 220000
+    unit: "/túi 500g"
 seasonal: tet
 featured: true
 order: 110

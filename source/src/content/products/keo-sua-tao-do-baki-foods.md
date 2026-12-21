@@ -7,6 +7,10 @@ images:
     alt: Kẹo Sữa Táo Đỏ Baki Foods
   - src: ../../assets/products/banh-bong-lan-mochi-chocolate-baki-foods-2.jpg
     alt: Kẹo Sữa Táo Đỏ Baki Foods - ảnh 2
+spec: "500g/túi x 20 túi/thùng"
+prices:
+  - price: 140000
+    unit: "/túi 500g"
 seasonal: tet
 featured: false
 order: 50

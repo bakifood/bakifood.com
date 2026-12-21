@@ -2519,6 +2519,90 @@ textarea.input {
   background: #f6e7d2;
   color: var(--choco);
 }
+/* Retail price block (CEO 21/12/2026): same panel as .price-note, price in brand colour. */
+.price-box {
+  padding: 14px 18px;
+  border-radius: var(--r-md);
+  background: var(--leaf-50);
+  color: var(--leaf-900);
+  margin-bottom: 16px;
+  font-size: var(--fs-sm);
+}
+.price-box__label {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.price-box__one {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.price-box__one b {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--leaf-800);
+}
+.price-box__list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.price-box__list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px dashed rgb(0 0 0 / 0.12);
+}
+.price-box__list li:first-child {
+  border-top: 0;
+}
+.price-box__list small {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  font-weight: 400;
+}
+.price-box__list b {
+  font-size: 1.05rem;
+  color: var(--leaf-800);
+  white-space: nowrap;
+  text-align: right;
+}
+.price-box__note {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 0;
+  font-size: var(--fs-xs);
+}
+[data-theme='b'] .price-box {
+  background: #f6e7d2;
+  color: var(--choco);
+}
+[data-theme='b'] .price-box__one b,
+[data-theme='b'] .price-box__list b {
+  color: var(--red);
+}
+.p-card__cost {
+  font-weight: 700;
+  color: var(--leaf-800);
+}
+.p-card__cost small {
+  font-weight: 500;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+[data-theme='b'] .p-card__cost {
+  color: var(--red);
+}
 .buy {
   display: grid;
   gap: 10px;
@@ -3210,4 +3294,15 @@ textarea.input {
   .kfacts > div {
     grid-template-columns: 7.5em 1fr;
   }
+}
+
+/* Catalogue download band (CEO 21/12/2026), components/CatalogDownload.astro */
+.catalog-band__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.catalog-wrap .catalog-band {
+  margin-top: 0;
+  margin-bottom: var(--s6);
 }

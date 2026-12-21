@@ -7,6 +7,10 @@ images:
     alt: Bánh Bông Lan Mochi Chocolate Baki Foods
   - src: ../../assets/products/banh-bong-lan-mochi-chocolate-baki-foods-2.jpg
     alt: Bánh Bông Lan Mochi Chocolate Baki Foods - ảnh 2
+spec: "14 cái/túi x 10 túi/thùng"
+prices:
+  - price: 155000
+    unit: "/túi 14 cái"
 seasonal: tet
 featured: false
 order: 20

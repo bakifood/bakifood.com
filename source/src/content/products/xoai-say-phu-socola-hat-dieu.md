@@ -7,6 +7,10 @@ images:
     alt: Xoài Sấy Phủ Socola Hạt Điều
   - src: ../../assets/products/banh-bong-lan-mochi-chocolate-baki-foods-2.jpg
     alt: Xoài Sấy Phủ Socola Hạt Điều - ảnh 2
+spec: "Thùng 5kg x 10 túi/thùng"
+prices:
+  - price: 195000
+    unit: "/túi"
 seasonal: tet
 featured: false
 order: 90

@@ -20,7 +20,10 @@ const all = publishedSorted(await getCollection('products'));
         <li aria-current="page">Sản phẩm</li>
       </ol>
       <h1>Tất cả sản phẩm</h1>
-      <p class="lead">Quà tặng ít ngọt từ nguyên liệu chọn lọc. Giá: liên hệ để nhận báo giá.</p>
+      <p class="lead">
+        Quà tặng ít ngọt từ nguyên liệu chọn lọc. Giá bán lẻ (đã gồm VAT) ghi trên từng sản phẩm;
+        đặt số lượng lớn, liên hệ để nhận báo giá.
+      </p>
     </div>
   </section>
   <ProductList products={all} all={all} label="Tất cả sản phẩm" />

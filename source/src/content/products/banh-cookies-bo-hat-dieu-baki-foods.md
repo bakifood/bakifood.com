@@ -7,6 +7,10 @@ images:
     alt: Bánh Cookies Bơ Hạt Điều Baki Foods
   - src: ../../assets/products/banh-bong-lan-mochi-chocolate-baki-foods-2.jpg
     alt: Bánh Cookies Bơ Hạt Điều Baki Foods - ảnh 2
+spec: "500g/túi x 10 túi/thùng"
+prices:
+  - price: 135000
+    unit: "/túi 500g"
 seasonal: tet
 featured: false
 order: 10

@@ -1,0 +1,37 @@
+---
+// "Tải catalogue Tết 2027" (CEO 21/12/2026): the two catalogue PDFs in public/catalog/.
+// Used on /qua-tet-doanh-nghiep/ and the two Tết category pages. Reuses .b2b-band and buttons.
+
+interface Props {
+  id?: string;
+}
+const { id = 'tai-catalogue' } = Astro.props;
+const catalogs = [
+  { href: '/catalog/catalog-qua-tet-2027.pdf', label: 'Catalogue quà Tết 2027', size: '9,9 MB' },
+  {
+    href: '/catalog/catalog-banh-keo-tet-2027.pdf',
+    label: 'Catalogue bánh kẹo Tết 2027',
+    size: '8,2 MB',
+  },
+];
+---
+
+<div class="b2b-band catalog-band reveal" id={id}>
+  <div>
+    <h2>Tải catalogue Tết 2027</h2>
+    <p>Thành phần, kích thước hộp và giá bán lẻ (đã gồm VAT) của từng mẫu, dạng PDF.</p>
+  </div>
+  <div class="catalog-band__links">
+    {catalogs.map((c, i) => (
+      <a
+        class:list={['btn', i === 0 ? 'btn--primary' : 'btn--outline']}
+        href={c.href}
+        download
+        target="_blank"
+        rel="noopener"
+      >
+        {c.label} (PDF, {c.size})
+      </a>
+    ))}
+  </div>
+</div>

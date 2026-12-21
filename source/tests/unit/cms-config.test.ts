@@ -72,6 +72,7 @@ describe('CMS config', () => {
         'categories',
         'images',
         'spec',
+        'prices',
         'ingredients',
         'benefits',
         'storage',

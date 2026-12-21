@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 import categories from '../data/categories.json';
 import { LINKS } from '../lib/site';
 import { searchText } from '../lib/products';
+import { formatVnd, priceRange } from '../lib/price';
 
 interface Props {
   product: CollectionEntry<'products'>;
@@ -19,6 +20,7 @@ const {
 const p = product.data;
 const cat = categories.find((c) => c.slug === p.categories[0]);
 const img = p.images[0];
+const range = priceRange(p.prices);
 ---
 
 <article class="p-card reveal" data-search={searchText(p.name, p.subtitle ?? '')}>
@@ -53,6 +55,12 @@ const img = p.images[0];
       <a href={`/san-pham/${product.id}/`}>{p.name}</a>
     </h3>
     {p.spec && <span class="p-card__sub">{p.spec}</span>}
+    {range && (
+      <span class="p-card__cost">
+        {range.min !== range.max && <small>Từ </small>}
+        {formatVnd(range.min)}₫{range.unit && <small> {range.unit}</small>}
+      </span>
+    )}
     <span class="p-card__price">
       Xem chi tiết <Icon name="arrow" />
     </span>
