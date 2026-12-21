@@ -34,7 +34,15 @@ describe('site.json (Thông tin liên hệ)', () => {
   });
 
   it('links are https and the email is plain', () => {
-    for (const k of ['facebook', 'messenger', 'instagram', 'tiktok', 'youtube', 'mapLink', 'bctUrl'] as const)
+    for (const k of [
+      'facebook',
+      'messenger',
+      'instagram',
+      'tiktok',
+      'youtube',
+      'mapLink',
+      'bctUrl',
+    ] as const)
       expect(site[k]).toMatch(/^(https:\/\/[^\s"<>]+)?$/);
     expect(site.email).toMatch(/^[^\s@<>"]+@[^\s@<>"]+\.[a-zA-Z]{2,}$/);
   });

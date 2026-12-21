@@ -69,7 +69,13 @@ const organization = {
   foundingDate: '2018',
   taxID: site.taxId,
   areaServed: { '@type': 'Country', name: 'Việt Nam' },
-  knowsAbout: ['Bánh kẹo Tết', 'Set quà Tết', 'Quà Tết doanh nghiệp', 'Bánh Trung thu', 'Gia công bánh kẹo'],
+  knowsAbout: [
+    'Bánh kẹo Tết',
+    'Set quà Tết',
+    'Quà Tết doanh nghiệp',
+    'Bánh Trung thu',
+    'Gia công bánh kẹo',
+  ],
   url: 'https://bakifood.com/',
   logo: 'https://bakifood.com/apple-touch-icon.png',
   email: site.email,
@@ -80,7 +86,9 @@ const organization = {
     name: 'Nhà xưởng Baki Food',
     address: { '@type': 'PostalAddress', streetAddress: site.factoryAddress, addressCountry: 'VN' },
   },
-  sameAs: [site.facebook, site.instagram, site.tiktok, site.youtube, 'https://bakifood.vn/'].filter(Boolean),
+  sameAs: [site.facebook, site.instagram, site.tiktok, site.youtube, 'https://bakifood.vn/'].filter(
+    Boolean,
+  ),
 };
 ---
 
