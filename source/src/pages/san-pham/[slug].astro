@@ -137,12 +137,7 @@ const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
               // Tiny blurred copy fills the frame around photos of another shape (CEO 21/12/2026).
               const tiny = await getImage({ src: img.src, width: 40, format: 'webp', quality: 50 });
               return (
-                <a
-                  href={full.src}
-                  data-lightbox
-                  aria-label={`Phóng to: ${img.alt}`}
-                  style={`--bg:url(${tiny.src})`}
-                >
+                <a href={full.src} data-lightbox aria-label={`Phóng to: ${img.alt}`}>
                   <Picture
                     fallbackFormat="jpg"
                     src={img.src}
@@ -152,6 +147,13 @@ const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
                     sizes="(max-width: 960px) 100vw, 50vw"
                     loading={i === 0 ? 'eager' : 'lazy'}
                     fetchpriority={i === 0 ? 'high' : undefined}
+                  />
+                  <img
+                    class="gallery__bg"
+                    src={tiny.src}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
                   />
                 </a>
               );

@@ -2447,12 +2447,16 @@ textarea.input {
   height: 100%;
   overflow: hidden;
 }
-.gallery__track > a::before {
-  content: '';
+.gallery__main img.gallery__bg {
   position: absolute;
   inset: -24px;
-  background: var(--bg) center / cover no-repeat;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  object-fit: cover;
   filter: blur(20px) saturate(1.1);
+}
+.gallery__main picture img {
+  z-index: 1;
 }
 .gallery__main img {
   position: relative;
