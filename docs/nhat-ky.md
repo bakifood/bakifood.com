@@ -216,3 +216,4 @@
 - 21/12/2026: CEO đồng ý, đã push bản sửa gallery đồng đều, đã lên web.
 - 21/12/2026: Bản gallery trước không deploy được: Workers Builds chạy check:dist, chặn style= inline (CSP style-src self). Sửa: nền mờ là thẻ img riêng. check:dist + 583 test đỗ. Push lại (cùng thay đổi CEO đã đồng ý).
 - 21/12/2026: Gallery đồng đều đã lên bakifood.com. Bài học: trước khi push .com luôn chạy npm run check:dist (CI chặn style= inline).
+- 21/12/2026: CEO: bỏ 3 ô Quy cách/Danh mục/Mùa ở đầu trang sản phẩm (quy cách đã có trong mục "Quy cách & bảo quản"); khối tải catalogue chuyển xuống dưới danh sách sản phẩm ở trang BST Set quà Tết và Bánh kẹo Tết. .vn CEO thấy ổn, không sửa. lint/check:dist/583 test đỗ. Chờ CEO đồng ý push.
