@@ -7,6 +7,10 @@ images:
     alt: Set Quà Tết Khai Vận Tinh Hoa
   - src: ../../assets/products/set-qua-tet-khai-van-tinh-hoa-2.jpg
     alt: Set Quà Tết Khai Vận Tinh Hoa - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-van-tinh-hoa-3.jpg
+    alt: Set Quà Tết Khai Vận Tinh Hoa - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-van-tinh-hoa-4.jpg
+    alt: Set Quà Tết Khai Vận Tinh Hoa - ảnh 4
 spec: "Hộp 35×26×11 cm · 3,5kg"
 prices:
   - price: 1200000

@@ -7,6 +7,10 @@ images:
     alt: Set Quà Tết Khai Sắc Ngọc Xuân
   - src: ../../assets/products/set-qua-tet-khai-sac-ngoc-xuan-2.jpg
     alt: Set Quà Tết Khai Sắc Ngọc Xuân - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-sac-ngoc-xuan-3.jpg
+    alt: Set Quà Tết Khai Sắc Ngọc Xuân - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-sac-ngoc-xuan-4.jpg
+    alt: Set Quà Tết Khai Sắc Ngọc Xuân - ảnh 4
 spec: "3 phiên bản · hộp 36×28×10 cm"
 prices:
   - variant: "Khai Sắc Ngọc Xuân 1"

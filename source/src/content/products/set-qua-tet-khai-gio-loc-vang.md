@@ -7,6 +7,12 @@ images:
     alt: Set Quà Tết Khai Giỏ Lộc Vàng
   - src: ../../assets/products/set-qua-tet-khai-gio-loc-vang-2.jpg
     alt: Set Quà Tết Khai Giỏ Lộc Vàng - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-gio-loc-vang-3.jpg
+    alt: Set Quà Tết Khai Giỏ Lộc Vàng - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-gio-loc-vang-4.jpg
+    alt: Set Quà Tết Khai Giỏ Lộc Vàng - ảnh 4
+  - src: ../../assets/products/set-qua-tet-khai-gio-loc-vang-5.jpg
+    alt: Set Quà Tết Khai Giỏ Lộc Vàng - ảnh 5
 spec: "Hộp 45×35×13 cm · 1,5kg"
 prices:
   - variant: "Khai Giỏ Lộc Vàng (Đỏ hoặc Vàng)"

@@ -7,6 +7,12 @@ images:
     alt: Set Quà Tết Khai Tâm Như Ý
   - src: ../../assets/products/set-qua-tet-khai-tam-nhu-y-2.jpg
     alt: Set Quà Tết Khai Tâm Như Ý - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-tam-nhu-y-3.jpg
+    alt: Set Quà Tết Khai Tâm Như Ý - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-tam-nhu-y-4.jpg
+    alt: Set Quà Tết Khai Tâm Như Ý - ảnh 4
+  - src: ../../assets/products/set-qua-tet-khai-tam-nhu-y-5.jpg
+    alt: Set Quà Tết Khai Tâm Như Ý - ảnh 5
 spec: "2 phiên bản · hộp 37×37×13 cm"
 prices:
   - variant: "Khai Tâm Như Ý 1"

@@ -7,6 +7,10 @@ images:
     alt: Set Quà Tết Khai Bảo Danh Gia
   - src: ../../assets/products/set-qua-tet-khai-bao-danh-gia-2.jpg
     alt: Set Quà Tết Khai Bảo Danh Gia - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-bao-danh-gia-3.jpg
+    alt: Set Quà Tết Khai Bảo Danh Gia - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-bao-danh-gia-4.jpg
+    alt: Set Quà Tết Khai Bảo Danh Gia - ảnh 4
 spec: "Hộp 35×26×11 cm · 3,4kg"
 prices:
   - price: 1220000

@@ -7,6 +7,10 @@ images:
     alt: Set Quà Tết Khai Diệu Hoàng Kim
   - src: ../../assets/products/set-qua-tet-khai-dieu-hoang-kim-2.jpg
     alt: Set Quà Tết Khai Diệu Hoàng Kim - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-dieu-hoang-kim-3.jpg
+    alt: Set Quà Tết Khai Diệu Hoàng Kim - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-dieu-hoang-kim-4.jpg
+    alt: Set Quà Tết Khai Diệu Hoàng Kim - ảnh 4
 spec: "Hộp 35×27×10 cm · 3,5kg"
 prices:
   - price: 1070000

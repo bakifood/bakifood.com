@@ -7,6 +7,12 @@ images:
     alt: Set Quà Tết Khai Song Phượng Vũ
   - src: ../../assets/products/set-qua-tet-khai-song-phuong-vu-2.jpg
     alt: Set Quà Tết Khai Song Phượng Vũ - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-song-phuong-vu-3.jpg
+    alt: Set Quà Tết Khai Song Phượng Vũ - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-song-phuong-vu-4.jpg
+    alt: Set Quà Tết Khai Song Phượng Vũ - ảnh 4
+  - src: ../../assets/products/set-qua-tet-khai-song-phuong-vu-5.jpg
+    alt: Set Quà Tết Khai Song Phượng Vũ - ảnh 5
 spec: "2 phiên bản · hộp 36×36×10 cm"
 prices:
   - variant: "Khai Song Phượng Vũ 1"

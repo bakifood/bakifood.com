@@ -7,6 +7,12 @@ images:
     alt: Set Quà Tết Khai Long Tụ Vận
   - src: ../../assets/products/set-qua-tet-khai-long-tu-van-2.jpg
     alt: Set Quà Tết Khai Long Tụ Vận - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-long-tu-van-3.jpg
+    alt: Set Quà Tết Khai Long Tụ Vận - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-long-tu-van-4.jpg
+    alt: Set Quà Tết Khai Long Tụ Vận - ảnh 4
+  - src: ../../assets/products/set-qua-tet-khai-long-tu-van-5.jpg
+    alt: Set Quà Tết Khai Long Tụ Vận - ảnh 5
 spec: "2 phiên bản · hộp 36×36×10 cm"
 prices:
   - variant: "Khai Long Tụ Vận 1"

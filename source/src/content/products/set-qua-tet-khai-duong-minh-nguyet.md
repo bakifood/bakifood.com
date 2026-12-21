@@ -7,6 +7,12 @@ images:
     alt: Set Quà Tết Khai Dương Minh Nguyệt
   - src: ../../assets/products/set-qua-tet-khai-duong-minh-nguyet-2.jpg
     alt: Set Quà Tết Khai Dương Minh Nguyệt - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-duong-minh-nguyet-3.jpg
+    alt: Set Quà Tết Khai Dương Minh Nguyệt - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-duong-minh-nguyet-4.jpg
+    alt: Set Quà Tết Khai Dương Minh Nguyệt - ảnh 4
+  - src: ../../assets/products/set-qua-tet-khai-duong-minh-nguyet-5.jpg
+    alt: Set Quà Tết Khai Dương Minh Nguyệt - ảnh 5
 spec: "3 phiên bản · hộp 36,5×36,5×10,5 cm"
 prices:
   - variant: "Khai Dương Minh Nguyệt 1"

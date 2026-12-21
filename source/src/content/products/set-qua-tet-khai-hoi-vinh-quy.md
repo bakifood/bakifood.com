@@ -7,6 +7,12 @@ images:
     alt: Set Quà Tết Khai Hội Vinh Quy
   - src: ../../assets/products/set-qua-tet-khai-hoi-vinh-quy-2.jpg
     alt: Set Quà Tết Khai Hội Vinh Quy - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-hoi-vinh-quy-3.jpg
+    alt: Set Quà Tết Khai Hội Vinh Quy - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-hoi-vinh-quy-4.jpg
+    alt: Set Quà Tết Khai Hội Vinh Quy - ảnh 4
+  - src: ../../assets/products/set-qua-tet-khai-hoi-vinh-quy-5.jpg
+    alt: Set Quà Tết Khai Hội Vinh Quy - ảnh 5
 spec: "3 phiên bản · hộp 40×38×15,5 cm"
 prices:
   - variant: "Khai Hội Vinh Quy 1"

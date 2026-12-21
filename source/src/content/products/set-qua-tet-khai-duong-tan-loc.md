@@ -7,6 +7,12 @@ images:
     alt: Set Quà Tết Khai Dương Tấn Lộc
   - src: ../../assets/products/set-qua-tet-khai-duong-tan-loc-2.jpg
     alt: Set Quà Tết Khai Dương Tấn Lộc - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-duong-tan-loc-3.jpg
+    alt: Set Quà Tết Khai Dương Tấn Lộc - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-duong-tan-loc-4.jpg
+    alt: Set Quà Tết Khai Dương Tấn Lộc - ảnh 4
+  - src: ../../assets/products/set-qua-tet-khai-duong-tan-loc-5.jpg
+    alt: Set Quà Tết Khai Dương Tấn Lộc - ảnh 5
 spec: "3 phiên bản · hộp 36×28×10 cm"
 prices:
   - variant: "Khai Dương Tấn Lộc 1"

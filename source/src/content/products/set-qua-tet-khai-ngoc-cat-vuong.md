@@ -7,6 +7,10 @@ images:
     alt: Set Quà Tết Khai Ngọc Cát Vượng
   - src: ../../assets/products/set-qua-tet-khai-ngoc-cat-vuong-2.jpg
     alt: Set Quà Tết Khai Ngọc Cát Vượng - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-ngoc-cat-vuong-3.jpg
+    alt: Set Quà Tết Khai Ngọc Cát Vượng - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-ngoc-cat-vuong-4.jpg
+    alt: Set Quà Tết Khai Ngọc Cát Vượng - ảnh 4
 spec: "Hộp 36×36×14 cm · 5,2kg"
 prices:
   - price: 1270000

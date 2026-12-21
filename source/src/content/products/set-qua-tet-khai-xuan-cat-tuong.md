@@ -7,6 +7,12 @@ images:
     alt: Set Quà Tết Khai Xuân Cát Tường
   - src: ../../assets/products/set-qua-tet-khai-xuan-cat-tuong-2.jpg
     alt: Set Quà Tết Khai Xuân Cát Tường - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-xuan-cat-tuong-3.jpg
+    alt: Set Quà Tết Khai Xuân Cát Tường - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-xuan-cat-tuong-4.jpg
+    alt: Set Quà Tết Khai Xuân Cát Tường - ảnh 4
+  - src: ../../assets/products/set-qua-tet-khai-xuan-cat-tuong-5.jpg
+    alt: Set Quà Tết Khai Xuân Cát Tường - ảnh 5
 spec: "4 phiên bản · hộp 36×36×10 cm"
 prices:
   - variant: "Khai Xuân Cát Tường 1"

@@ -7,6 +7,12 @@ images:
     alt: Set Quà Tết Khai Phúc Dương Thịnh
   - src: ../../assets/products/set-qua-tet-khai-phuc-duong-thinh-2.jpg
     alt: Set Quà Tết Khai Phúc Dương Thịnh - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-phuc-duong-thinh-3.jpg
+    alt: Set Quà Tết Khai Phúc Dương Thịnh - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-phuc-duong-thinh-4.jpg
+    alt: Set Quà Tết Khai Phúc Dương Thịnh - ảnh 4
+  - src: ../../assets/products/set-qua-tet-khai-phuc-duong-thinh-5.jpg
+    alt: Set Quà Tết Khai Phúc Dương Thịnh - ảnh 5
 spec: "4 phiên bản · hộp 40,5×50,5×10 cm"
 prices:
   - variant: "Khai Phúc Dương Thịnh 1"

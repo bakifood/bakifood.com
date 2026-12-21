@@ -7,6 +7,12 @@ images:
     alt: Set Quà Tết Khai Hoa Phú Quý
   - src: ../../assets/products/set-qua-tet-khai-hoa-phu-quy-2.jpg
     alt: Set Quà Tết Khai Hoa Phú Quý - ảnh 2
+  - src: ../../assets/products/set-qua-tet-khai-hoa-phu-quy-3.jpg
+    alt: Set Quà Tết Khai Hoa Phú Quý - ảnh 3
+  - src: ../../assets/products/set-qua-tet-khai-hoa-phu-quy-4.jpg
+    alt: Set Quà Tết Khai Hoa Phú Quý - ảnh 4
+  - src: ../../assets/products/set-qua-tet-khai-hoa-phu-quy-5.jpg
+    alt: Set Quà Tết Khai Hoa Phú Quý - ảnh 5
 spec: "3 phiên bản · hộp 36×36×10 cm"
 prices:
   - variant: "Khai Hoa Phú Quý 1"
