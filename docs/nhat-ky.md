@@ -209,3 +209,4 @@
 - 21/12 16:05: CEO tải ảnh gốc các set quà Tết từ Drive về (2 file zip, 2,8GB, 8 thư mục theo set + Concept 1/2). Đã giải nén vào bakifood-com/docs/tmp/anh-set-tet/raw. Giao web-developer (opus): chọn 3-5 ảnh/set, thay ảnh mờ, bổ sung bộ ảnh trên cả 2 web, chưa push.
 
 - 21/12/2026: Ảnh set quà Tết 2027 từ ảnh gốc CEO (Drive "Tư liệu truyền thông"): web-developer (opus, vì chọn ảnh khớp set cần phán đoán) thêm ảnh cho đủ 15 set (.com +41 ảnh, commit 08324b6; .vn +55 ảnh gallery + gallery tự đổi chiều cao, commit aca81b5, 9a51566). Không thay ảnh đại diện vì ảnh cũ đã đủ nét (1600–2000px). Kiểm tra lint/check/test/build đều đỗ. Chờ CEO đồng ý push. Câu hỏi Khai Hoa Phú Quý 1: web khớp catalogue 2027 (8 món, có Táo đỏ 100g); bakihealthy.com không do đội quản lý.
+- 21/12/2026: CEO đồng ý, giữ cả ảnh Concept 2 (để cuối gallery). Đã push production, ảnh mới đã lên web.
