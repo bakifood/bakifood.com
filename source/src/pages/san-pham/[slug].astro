@@ -38,14 +38,6 @@ const offers = range
         priceCurrency: 'VND',
       }
   : undefined;
-const facts = [
-  { label: 'Quy cách', value: p.spec },
-  { label: 'Danh mục', value: cat?.name },
-  {
-    label: 'Mùa',
-    value: p.seasonal === 'tet' ? 'Tết' : p.seasonal === 'trung-thu' ? 'Trung Thu' : undefined,
-  },
-].filter((f) => f.value);
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -184,16 +176,7 @@ const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
         </div>
         <h1>{p.name}</h1>
         {p.subtitle && <p class="pd__sub">{p.subtitle}</p>}
-        {facts.length > 0 && (
-          <div class="facts">
-            {facts.map((f) => (
-              <div class="fact">
-                <span>{f.label}</span>
-                <b>{f.value}</b>
-              </div>
-            ))}
-          </div>
-        )}
+        {/* Box size etc. live in "Quy cách & bảo quản" below (CEO 21/12/2026). */}
         {p.prices.length > 0 ? (
           <div class="price-box">
             <span class="price-box__label">{PRICE_LABEL}</span>

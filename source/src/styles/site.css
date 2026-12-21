@@ -2499,28 +2499,6 @@ textarea.input {
   color: var(--muted);
   margin-bottom: 20px;
 }
-.facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 24px;
-}
-.fact {
-  padding: 14px;
-  border-radius: var(--r-md);
-  background: var(--bg-soft);
-}
-.fact span {
-  display: block;
-  font-size: var(--fs-xs);
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
-}
-.fact b {
-  color: var(--ink);
-}
 .price-note {
   display: flex;
   gap: 12px;
@@ -3234,12 +3212,6 @@ textarea.input {
   .hero-art .float--3 {
     display: none;
   }
-  .facts {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-  .fact {
-    padding: 10px;
-  }
   .carousel__track {
     grid-auto-columns: 72%;
   }
@@ -3333,6 +3305,6 @@ textarea.input {
   text-align: center;
 }
 .catalog-wrap .catalog-band {
-  margin-top: 0;
+  margin-top: var(--s6);
   margin-bottom: var(--s6);
 }

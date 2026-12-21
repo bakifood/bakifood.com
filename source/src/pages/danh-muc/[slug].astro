@@ -56,11 +56,12 @@ const breadcrumb = {
       {category.description && <p class="lead">{category.description}</p>}
     </div>
   </section>
+  <ProductList products={products} all={all} current={category.slug} label={category.name} />
+  {/* Catalogue band below the list, not above it (CEO 21/12/2026: too busy on top). */}
   {category.slug === 'bst-set-qua-tet' || category.slug === 'san-pham-banh-keo-tet' ? (
     <div class="container catalog-wrap">
       <CatalogDownload />
     </div>
   ) : null}
-  <ProductList products={products} all={all} current={category.slug} label={category.name} />
   <div class="list-end"></div>
 </BaseLayout>
