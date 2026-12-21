@@ -3091,11 +3091,22 @@ textarea.input {
   .gallery__main {
     cursor: default;
     border-radius: var(--r-lg);
+    /* Phone: show the whole photo (CEO 21/12/2026: square crop looked too zoomed). */
+    aspect-ratio: 3 / 2;
+  }
+  /* Each slide fills the frame (rows were sized by the image, so it overflowed and looked zoomed). */
+  .gallery__track > a {
+    display: block;
+    height: 100%;
+  }
+  .gallery__main img {
+    object-fit: contain;
   }
   .gallery__track {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 100%;
+    grid-auto-rows: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -3301,6 +3312,13 @@ textarea.input {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+.catalog-band__links .btn {
+  max-width: 100%;
+  min-height: 48px;
+  padding-block: 10px;
+  white-space: normal;
+  text-align: center;
 }
 .catalog-wrap .catalog-band {
   margin-top: 0;
