@@ -215,3 +215,4 @@
 - 21/12/2026: CEO thấy ảnh gallery không đồng đều (ảnh ngang/vuông/dọc lẫn nhau). Sửa: khung cố định (.com vuông desktop, 4:3 mobile; .vn 4:3), ảnh hiện trọn, phần thừa lấp bằng bản mờ của chính ảnh. Chờ CEO đồng ý push.
 - 21/12/2026: CEO đồng ý, đã push bản sửa gallery đồng đều, đã lên web.
 - 21/12/2026: Bản gallery trước không deploy được: Workers Builds chạy check:dist, chặn style= inline (CSP style-src self). Sửa: nền mờ là thẻ img riêng. check:dist + 583 test đỗ. Push lại (cùng thay đổi CEO đã đồng ý).
+- 21/12/2026: Gallery đồng đều đã lên bakifood.com. Bài học: trước khi push .com luôn chạy npm run check:dist (CI chặn style= inline).
