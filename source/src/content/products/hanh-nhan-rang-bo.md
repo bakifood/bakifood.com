@@ -9,7 +9,7 @@ images:
 spec: "Thùng 10kg x 20 túi/thùng"
 prices:
   - price: 205000
-    unit: "/túi"
+    unit: "/túi 500g"
 seasonal: tet
 featured: false
 order: 155
