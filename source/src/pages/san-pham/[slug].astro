@@ -134,8 +134,15 @@ const shareFb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURICompone
           <div class="gallery__track">
             {p.images.map(async (img, i) => {
               const full = await getImage({ src: img.src, width: 1600, format: 'webp' });
+              // Tiny blurred copy fills the frame around photos of another shape (CEO 21/12/2026).
+              const tiny = await getImage({ src: img.src, width: 40, format: 'webp', quality: 50 });
               return (
-                <a href={full.src} data-lightbox aria-label={`Phóng to: ${img.alt}`}>
+                <a
+                  href={full.src}
+                  data-lightbox
+                  aria-label={`Phóng to: ${img.alt}`}
+                  style={`--bg:url(${tiny.src})`}
+                >
                   <Picture
                     fallbackFormat="jpg"
                     src={img.src}

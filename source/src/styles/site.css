@@ -2439,10 +2439,26 @@ textarea.input {
 .gallery__track {
   height: 100%;
 }
+/* Every slide has the same frame: the whole photo (contain) over a blurred copy of itself,
+   so square, portrait and landscape photos look even (CEO 21/12/2026). */
+.gallery__track > a:not([hidden]) {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+.gallery__track > a::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  background: var(--bg) center / cover no-repeat;
+  filter: blur(20px) saturate(1.1);
+}
 .gallery__main img {
+  position: relative;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition:
     transform 0.25s ease-out,
     opacity 0.3s;
@@ -3092,15 +3108,7 @@ textarea.input {
     cursor: default;
     border-radius: var(--r-lg);
     /* Phone: show the whole photo (CEO 21/12/2026: square crop looked too zoomed). */
-    aspect-ratio: 3 / 2;
-  }
-  /* Each slide fills the frame (rows were sized by the image, so it overflowed and looked zoomed). */
-  .gallery__track > a {
-    display: block;
-    height: 100%;
-  }
-  .gallery__main img {
-    object-fit: contain;
+    aspect-ratio: 4 / 3;
   }
   .gallery__track {
     display: grid;
