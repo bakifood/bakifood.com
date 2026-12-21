@@ -213,3 +213,4 @@
 - 21/12/2026: CEO báo trên điện thoại ảnh sản phẩm bị phóng to, nút tải catalogue lệch. .vn: nút catalogue xuống dòng gọn hơn (437433c). .com (c298609): ảnh gallery mobile tràn khung do hàng lưới tính theo chiều cao ảnh, sửa grid-auto-rows 100%, khung 3:2, ảnh hiện trọn; nút catalogue cho xuống dòng. Manager tự sửa (việc nhỏ CSS), kiểm tra bằng Playwright 390px. Chờ CEO đồng ý push.
 - 21/12/2026: CEO đồng ý, đã push bản sửa mobile, đã lên web.
 - 21/12/2026: CEO thấy ảnh gallery không đồng đều (ảnh ngang/vuông/dọc lẫn nhau). Sửa: khung cố định (.com vuông desktop, 4:3 mobile; .vn 4:3), ảnh hiện trọn, phần thừa lấp bằng bản mờ của chính ảnh. Chờ CEO đồng ý push.
+- 21/12/2026: CEO đồng ý, đã push bản sửa gallery đồng đều, đã lên web.
