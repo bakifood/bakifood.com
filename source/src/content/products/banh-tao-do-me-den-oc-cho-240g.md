@@ -11,6 +11,9 @@ images:
   - src: ../../assets/products/banh-tao-do-me-den-oc-cho-240g-3.jpg
     alt: Bánh Táo Đỏ Mè Đen Óc Chó Baki (Hộp 240g) - ảnh 3
 spec: 240g
+prices:
+  - price: 74250
+    unit: "/hộp 240g"
 seasonal: null
 featured: true
 order: 510

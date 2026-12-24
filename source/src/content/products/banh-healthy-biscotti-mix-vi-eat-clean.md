@@ -9,6 +9,11 @@ images:
     alt: Bánh Biscotti Mix Vị - ảnh 2
   - src: ../../assets/products/banh-healthy-biscotti-mix-vi-eat-clean-3.jpg
     alt: Bánh Biscotti Mix Vị - ảnh 3
+prices:
+  - variant: "360g"
+    price: 118800
+  - variant: "180g"
+    price: 62640
 seasonal: null
 featured: true
 order: 570

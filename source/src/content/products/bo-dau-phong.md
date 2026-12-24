@@ -8,6 +8,11 @@ images:
     alt: Bơ Đậu Phộng
   - src: ../../assets/products/bo-dau-phong-2.jpg
     alt: Bơ Đậu Phộng - ảnh 2
+prices:
+  - variant: "200g"
+    price: 66960
+  - variant: "100g"
+    price: 36720
 seasonal: tet
 featured: true
 order: 530

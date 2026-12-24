@@ -1,0 +1,262 @@
+---
+// "Hỏi đáp" page (CEO 24/12/2026): answers from the sales team's FAQ. Wholesale discounts, wholesale
+// Zalo group, shipping fees and payment details are intentionally NOT published here ("liên hệ").
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { formatVnd } from '../lib/price';
+import { LINKS } from '../lib/site';
+
+interface Faq {
+  q: string;
+  /** Plain-text answer (also used for JSON-LD). */
+  a: string;
+  /** Part of `a` to render as an internal link. */
+  link?: { text: string; href: string };
+  /** Retail price table shown under the answer. */
+  table?: { name: string; size: string; price: number }[];
+  /** Plain-text answer for JSON-LD when it differs from `a` + table. */
+  ld?: string;
+}
+interface Group {
+  title: string;
+  items: Faq[];
+}
+
+const retail = [
+  { name: 'Biscotti mix vị', size: '360g', price: 118800 },
+  { name: 'Biscotti mix vị', size: '180g', price: 62640 },
+  { name: 'Kẹo hạt Nougat', size: '240g', price: 102600 },
+  { name: 'Bánh táo đỏ mè đen', size: '240g', price: 74250 },
+  { name: 'Bơ đậu phộng', size: '200g', price: 66960 },
+  { name: 'Bơ đậu phộng', size: '100g', price: 36720 },
+];
+const retailNote = 'Giá các sản phẩm khác và set quà xem ở từng trang sản phẩm.';
+const retailSentence = retail.map((r) => `${r.name} ${r.size} ${formatVnd(r.price)}đ`).join('; ');
+
+const groups: Group[] = [
+  {
+    title: 'Về Baki Food',
+    items: [
+      {
+        q: 'Baki Food là xưởng sản xuất hay đại lý?',
+        a: 'Baki Food là xưởng sản xuất. Đơn vị chủ quản là Công ty CP Thực phẩm Sức khỏe Baker Baking Food, khởi nghiệp từ năm 2018. Sản phẩm được làm trên dây chuyền máy tại xưởng của công ty.',
+      },
+      {
+        q: 'Xưởng Baki Food ở đâu?',
+        a: 'Cụm Công nghiệp Lại Yên, xã Sơn Đồng, huyện Hoài Đức, Hà Nội.',
+      },
+      {
+        q: 'Baki Food có chứng nhận an toàn thực phẩm không?',
+        a: 'Có. Xưởng đạt chứng nhận ISO 22000:2018 và HACCP.',
+      },
+    ],
+  },
+  {
+    title: 'Sản phẩm',
+    items: [
+      {
+        q: 'Baki Food có những sản phẩm gì?',
+        a: 'Baki Food làm bánh kẹo ít ngọt: bánh Biscotti mix vị, kẹo hạt Nougat, bánh táo đỏ mè đen, bơ đậu phộng, các loại hạt và trái cây sấy, cùng set quà Tết, quà Trung Thu. Xem đầy đủ ở trang Sản phẩm.',
+        link: { text: 'trang Sản phẩm', href: '/san-pham/' },
+      },
+      {
+        q: 'Thành phần sản phẩm gồm những gì?',
+        a: 'Mỗi sản phẩm có thành phần riêng, ghi ở mục "Thành phần" trong trang sản phẩm. Cần bảng thành phần chi tiết, anh/chị nhắn Zalo hoặc gọi hotline.',
+      },
+      {
+        q: 'Sản phẩm có chất bảo quản không?',
+        a: 'Một số sản phẩm có dùng phụ gia bảo quản được phép (INS 200, INS 281) và màu thực phẩm. Anh/chị cho biết tên sản phẩm để Baki Food gửi thành phần cụ thể.',
+      },
+      {
+        q: 'Người tiểu đường dùng được không?',
+        a: 'Người tiểu đường nên hỏi ý kiến bác sĩ trước khi dùng, vì bánh vẫn có đường, mật ong, tinh bột và một lượng carbohydrate nhất định.',
+      },
+      {
+        q: 'Người bị dị ứng có dùng được không?',
+        a: 'Nhiều sản phẩm có hạt, đậu phộng, trứng, sữa hoặc bột mì. Anh/chị dị ứng thành phần nào, báo Baki Food để kiểm tra giúp trước khi mua.',
+      },
+      {
+        q: 'Hạn sử dụng bao lâu?',
+        a: 'Biscotti, kẹo Nougat và bánh táo đỏ mè đen: 6 tháng. Bơ đậu phộng: 8 tháng.',
+      },
+    ],
+  },
+  {
+    title: 'Giá và đặt hàng',
+    items: [
+      {
+        q: 'Giá lẻ bao nhiêu?',
+        a: 'Giá lẻ đã gồm VAT 8%:',
+        table: retail,
+        ld: `Giá lẻ đã gồm VAT 8%: ${retailSentence}. ${retailNote}`,
+      },
+      {
+        q: 'Giá đã gồm VAT chưa?',
+        a: 'Giá lẻ và giá sỉ đã gồm VAT 8%. Riêng giá gia công chưa gồm VAT.',
+      },
+      {
+        q: 'Mua sỉ thế nào?',
+        a: 'Baki Food có giá sỉ và chiết khấu theo số thùng. Anh/chị gọi hotline hoặc nhắn Zalo để nhận bảng giá sỉ mới nhất.',
+      },
+      {
+        q: 'Có bán lẻ không?',
+        a: 'Có. Anh/chị nhắn Zalo hoặc gọi hotline, cho biết sản phẩm cần mua để được báo giá và hẹn giao.',
+      },
+      {
+        q: 'Phí ship và cách thanh toán thế nào?',
+        a: 'Phí ship tùy giá trị đơn và nơi nhận. Đơn lớn được hỗ trợ hoặc miễn phí ship. Anh/chị liên hệ hotline hoặc Zalo để được báo phí ship và cách thanh toán cho đơn của mình.',
+      },
+      {
+        q: 'Bao lâu thì nhận được hàng?',
+        a: 'Baki Food kiểm tra tồn kho rồi báo ngày giao cụ thể khi anh/chị đặt hàng.',
+      },
+      {
+        q: 'Hàng lỗi có được đổi trả không?',
+        a: 'Anh/chị gửi ảnh hoặc video sản phẩm lỗi qua Zalo, Baki Food kiểm tra và xử lý theo chính sách đổi trả.',
+        link: { text: 'chính sách đổi trả', href: '/chinh-sach/doi-tra-hoan-tien/' },
+      },
+    ],
+  },
+  {
+    title: 'Quà tặng và gia công',
+    items: [
+      {
+        q: 'Có làm set quà, hộp quà theo yêu cầu không?',
+        a: 'Có. Anh/chị cho biết ngân sách mỗi set, số lượng và ngày cần nhận, Baki Food sẽ lên phương án.',
+        link: { text: 'lên phương án', href: '/qua-tet-doanh-nghiep/' },
+      },
+      {
+        q: 'Baki Food có nhận gia công bánh không?',
+        a: 'Có. Anh/chị cho biết sản phẩm cần gia công, đã có mẫu chưa và số lượng dự kiến để được tư vấn.',
+        link: { text: 'được tư vấn', href: '/gia-cong-san-xuat/' },
+      },
+    ],
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: groups
+    .flatMap((g) => g.items)
+    .map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.ld ?? f.a },
+    })),
+};
+
+/** Split an answer around its link text: [before, linked, after]. */
+function parts(f: Faq): [string, string, string] | null {
+  if (!f.link) return null;
+  const i = f.a.indexOf(f.link.text);
+  if (i < 0) return null;
+  return [f.a.slice(0, i), f.link.text, f.a.slice(i + f.link.text.length)];
+}
+---
+
+<BaseLayout
+  title="Hỏi đáp"
+  description="Hỏi đáp về Baki Food: xưởng sản xuất, chứng nhận ISO 22000 và HACCP, thành phần, hạn sử dụng, giá lẻ đã gồm VAT, mua sỉ, đặt hàng, quà tặng và gia công."
+  schema={[faqSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <ol class="crumbs">
+        <li>
+          <a href="/">Trang chủ</a>
+        </li>
+        <li aria-current="page">Hỏi đáp</li>
+      </ol>
+      <h1>Hỏi đáp</h1>
+      <p class="lead">Những câu khách hàng hỏi Baki Food nhiều nhất, trả lời ngắn gọn.</p>
+    </div>
+  </section>
+  {groups.map((g, gi) => (
+    <section class="section faq-group" aria-labelledby={`faq-g${gi}`}>
+      <div class="container">
+        <div class="section-head">
+          <h2 id={`faq-g${gi}`} class="reveal">
+            {g.title}
+          </h2>
+        </div>
+        <div class="acc reveal">
+          {g.items.map((f) => {
+            const p = parts(f);
+            return (
+              <details>
+                <summary>{f.q}</summary>
+                <div class="content">
+                  <p>
+                    {p ? (
+                      <>
+                        {p[0]}
+                        <a href={f.link?.href}>{p[1]}</a>
+                        {p[2]}
+                      </>
+                    ) : (
+                      f.a
+                    )}
+                  </p>
+                  {f.table && (
+                    <>
+                      <div class="faq-table-wrap">
+                        <table class="faq-table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Sản phẩm</th>
+                              <th scope="col">Quy cách</th>
+                              <th scope="col">Giá lẻ</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {f.table.map((r) => (
+                              <tr>
+                                <td>{r.name}</td>
+                                <td>{r.size}</td>
+                                <td>{formatVnd(r.price)}đ</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      <p>{retailNote}</p>
+                    </>
+                  )}
+                </div>
+              </details>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="section" aria-labelledby="faq-contact">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-contact" class="reveal">
+          Cần hỏi thêm? <span class="hl">Liên hệ Baki Food</span>
+        </h2>
+        <p class="lead reveal">
+          Hotline {LINKS.hotline} – {LINKS.zaloDisplay}. Baki phản hồi trong giờ làm việc.
+        </p>
+      </div>
+      <div class="quick-contact__actions">
+        <a
+          class="btn btn--zalo"
+          href={LINKS.zalo}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="click_zalo"
+          data-location="faq"
+        >
+          <span class="zalo-badge">Zalo</span>Chat Zalo {LINKS.zaloDisplay}
+        </a>
+        <a class="btn btn--primary" href={LINKS.tel} data-track="click_call" data-location="faq">
+          <Icon name="phone" />
+          Gọi {LINKS.hotline}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
