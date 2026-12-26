@@ -219,3 +219,5 @@
 - 21/12/2026: CEO: bỏ 3 ô Quy cách/Danh mục/Mùa ở đầu trang sản phẩm (quy cách đã có trong mục "Quy cách & bảo quản"); khối tải catalogue chuyển xuống dưới danh sách sản phẩm ở trang BST Set quà Tết và Bánh kẹo Tết. .vn CEO thấy ổn, không sửa. lint/check:dist/583 test đỗ. Chờ CEO đồng ý push.
 - 21/12/2026: CEO đồng ý, đã push (catalogue xuống dưới; .com bỏ ô facts), đã lên web.
 - 24/12/2026: Trang /hoi-dap/ (18 câu từ file 20 câu của sale, CEO chốt không công khai chiết khấu sỉ, link nhóm sỉ, phí ship, cách thanh toán) + FAQPage JSON-LD + link chân trang; giá lẻ cho Biscotti 360g/180g, bánh táo đỏ mè đen 240g, bơ đậu phộng 200g/100g (Nougat 240g bỏ qua: web không có SKU hộp 240g). web-developer (sonnet, việc nội dung rõ). .com c441031, .vn dbe8578. Mọi kiểm tra đỗ. Chờ CEO đồng ý push.
+
+- 2026-12-26: CEO đồng ý push nhánh dev lên GitHub để chuyển máy laptop → PC. Đã push dev (không đụng main, không deploy). Model: Opus (phiên Giám đốc).
