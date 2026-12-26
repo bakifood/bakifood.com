@@ -1,0 +1,113 @@
+<!--
+  bakifood.vn v3.2 · Trang Giới thiệu (page 49, /gioi-thieu/) · ui-ux-designer · 19/12/2026 · CHỜ CEO DUYỆT
+  Cách dán: mở trang trong UX Builder > biểu tượng </> > XOÁ TOÀN BỘ nội dung cũ > dán từ dòng [section đầu tiên trở xuống > Update.
+  Đổi mẫu trang (Page Attributes > Template) sang "Page - Full Width" giống trang Gia công, để các khối trải hết chiều ngang và đổi nền xen kẽ.
+  Ảnh dùng đường dẫn cố định (đã kiểm tra tồn tại 19/12/2026). Đổi ảnh trong Thư viện Media thì sửa đường dẫn ở đây.
+  Cần CSS motion-vn.css v3.2 (mục D7) mới hiện đúng bố cục.
+-->
+[section label="Đầu trang Giới thiệu" class="bk-hero bk-hero--page" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="row row-large align-middle bk-hero__row">
+<div class="col medium-12 small-12 large-5"><div class="col-inner"><div class="bk-hero__text">
+<p class="bk-eyebrow">Về Baki Foods</p>
+<h1 class="bk-hero__title">Bánh kẹo ít ngọt, <em>thơm ngon</em> mỗi ngày</h1>
+<p class="bk-hero__lead">Baki Foods ra đời với sứ mệnh mang đến những món bánh kẹo ít ngọt, giữ trọn hương vị thơm ngon và sự tiện lợi cho mỗi ngày.</p>
+<p class="bk-actions"><a class="button primary bk-cta" href="https://zalo.me/0777122468" target="_blank" rel="noopener"><span>Tư vấn qua Zalo</span></a><a class="button bk-ghost" href="https://bakifood.vn/cua-hang/"><span>Xem sản phẩm</span></a></p>
+</div></div></div>
+<div class="col medium-12 small-12 large-7"><div class="col-inner"><div class="bk-hero__img"><img src="https://bakifood.vn/wp-content/uploads/2026/11/16-1-1024x685.jpg" srcset="https://bakifood.vn/wp-content/uploads/2026/11/16-1-768x514.jpg 768w, https://bakifood.vn/wp-content/uploads/2026/11/16-1-1024x685.jpg 1024w, https://bakifood.vn/wp-content/uploads/2026/11/16-1-1536x1027.jpg 1536w" sizes="(max-width: 849px) 100vw, 680px" width="1024" height="685" alt="Hộp quà Baki Foods màu vàng với các hũ bánh kẹo" decoding="async"></div></div></div>
+</div>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Câu chuyện Baki" class="bk-pg" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="row row-large align-middle">
+<div class="col medium-12 small-12 large-6"><div class="col-inner"><div class="img bk-pimg bk-pimg--contain"><div class="img-inner"><img src="https://bakifood.vn/wp-content/uploads/2026/07/b67b63b2-ca65-4400-97c3-e74b6d3d0861-1024x768.png" srcset="https://bakifood.vn/wp-content/uploads/2026/07/b67b63b2-ca65-4400-97c3-e74b6d3d0861-768x576.png 768w, https://bakifood.vn/wp-content/uploads/2026/07/b67b63b2-ca65-4400-97c3-e74b6d3d0861-1024x768.png 1024w" sizes="(max-width: 849px) 100vw, 540px" width="1024" height="768" alt="Hành trình kiến tạo giá trị của Baki qua các năm" loading="lazy" decoding="async"></div></div></div></div>
+<div class="col medium-12 small-12 large-6"><div class="col-inner"><div class="bk-prose bk-rv">
+<p class="bk-eyebrow">Câu chuyện Baki</p>
+<h2 class="bk-sec-title">Hành trình từ tâm huyết đến chất lượng</h2>
+<p>Xuất phát từ niềm tin rằng <strong>món ngon bắt nguồn từ nguyên liệu</strong>, Baki Foods mang đến những sản phẩm thơm ngon, làm từ các loại nguyên liệu được tuyển chọn. Chúng tôi không đơn thuần cung cấp thực phẩm, mà còn là người đồng hành giúp bạn <strong>trao gửi những món quà ý nghĩa</strong>.</p>
+<p>Mỗi sản phẩm được chế biến từ nguồn nguyên liệu chọn lọc. Quy trình sản xuất khép kín, tuân thủ tiêu chuẩn an toàn thực phẩm, giúp giữ trọn hương vị của từng thành phần.</p>
+<ul class="bk-miles">
+<li><b>2018</b><span>Baki bắt đầu khởi nghiệp</span></li>
+<li><b>2020</b><span>Thành lập Công ty Cổ phần Thực phẩm Sức khỏe Baker Baking Food (15/09/2020)</span></li>
+</ul>
+</div></div></div>
+</div>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="ISO 22000 & HACCP" class="bk-pg" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="row row-large align-middle bk-row-rev">
+<div class="col medium-12 small-12 large-6"><div class="col-inner"><div class="bk-prose bk-rv">
+<p class="bk-eyebrow">Chứng nhận</p>
+<h2 class="bk-sec-title">ISO 22000 &amp; HACCP: quy trình sản xuất minh bạch, chuẩn chỉnh</h2>
+<p>Các chứng nhận ISO và HACCP là minh chứng cho sự nghiêm túc của Baki trong việc xây dựng và kiểm soát quy trình sản xuất. Từ lựa chọn nguyên liệu, chế biến, kiểm soát vệ sinh, chất lượng đến đóng gói thành phẩm, mỗi công đoạn đều được thực hiện theo quy trình rõ ràng và giám sát chặt chẽ.</p>
+<p>Baki minh bạch trong từng tiêu chuẩn, chuẩn chỉnh trong từng công đoạn, nhằm mang đến những sản phẩm an toàn, ổn định và đồng nhất về chất lượng khi đến tay khách hàng.</p>
+<ul class="bk-certs">
+<li><b>ISO 22000:2018</b><span>Quản lý an toàn thực phẩm</span></li>
+<li><b>HACCP</b><span>Phân tích mối nguy, điểm kiểm soát</span></li>
+</ul>
+</div></div></div>
+<div class="col medium-12 small-12 large-6"><div class="col-inner"><div class="img bk-pimg bk-pimg--contain"><div class="img-inner"><img src="https://bakifood.vn/wp-content/uploads/2026/07/Xanh-La-Vang-Do-Minh-Hoa-Ngay-Thieu-Nhi-Poster-1024x723.png" srcset="https://bakifood.vn/wp-content/uploads/2026/07/Xanh-La-Vang-Do-Minh-Hoa-Ngay-Thieu-Nhi-Poster-768x542.png 768w, https://bakifood.vn/wp-content/uploads/2026/07/Xanh-La-Vang-Do-Minh-Hoa-Ngay-Thieu-Nhi-Poster-1024x723.png 1024w" sizes="(max-width: 849px) 100vw, 540px" width="1024" height="723" alt="Giấy chứng nhận HACCP và ISO 22000:2018 của Công ty Baker Baking Food" loading="lazy" decoding="async"></div></div></div></div>
+</div>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Sản phẩm của Baki (8 ảnh)" class="bk-pg" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="bk-sec-head bk-rv">
+<p class="bk-eyebrow">Sản phẩm</p>
+<h2 class="bk-sec-title">Các sản phẩm làm nên sự đặc biệt của Baki</h2>
+</div>
+<ul class="bk-grid bk-grid--4 bk-gallery bk-rv">
+<li><img src="https://bakifood.vn/wp-content/uploads/2026/12/54-1-768x512.jpg" srcset="https://bakifood.vn/wp-content/uploads/2026/12/54-1-300x200.jpg 300w, https://bakifood.vn/wp-content/uploads/2026/12/54-1-768x512.jpg 768w" sizes="(max-width: 549px) 50vw, 270px" width="768" height="512" alt="BST Đại Việt Khai Xuân" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2026/11/25-768x512.jpg" srcset="https://bakifood.vn/wp-content/uploads/2026/11/25-300x200.jpg 300w, https://bakifood.vn/wp-content/uploads/2026/11/25-768x512.jpg 768w" sizes="(max-width: 549px) 50vw, 270px" width="768" height="512" alt="Set quà Tết Baki" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2026/11/53-768x512.jpg" srcset="https://bakifood.vn/wp-content/uploads/2026/11/53-300x200.jpg 300w, https://bakifood.vn/wp-content/uploads/2026/11/53-768x512.jpg 768w" sizes="(max-width: 549px) 50vw, 270px" width="768" height="512" alt="Set quà Tết Baki" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2026/12/25-768x512.jpg" srcset="https://bakifood.vn/wp-content/uploads/2026/12/25-300x200.jpg 300w, https://bakifood.vn/wp-content/uploads/2026/12/25-768x512.jpg 768w" sizes="(max-width: 549px) 50vw, 270px" width="768" height="512" alt="Kẹo nougat Baki trên nền đỏ" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2026/12/20-768x510.jpg" srcset="https://bakifood.vn/wp-content/uploads/2026/12/20-300x199.jpg 300w, https://bakifood.vn/wp-content/uploads/2026/12/20-768x510.jpg 768w" sizes="(max-width: 549px) 50vw, 270px" width="768" height="512" alt="Bánh kẹo Tết Baki" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2026/11/38-768x511.jpg" srcset="https://bakifood.vn/wp-content/uploads/2026/11/38-300x200.jpg 300w, https://bakifood.vn/wp-content/uploads/2026/11/38-768x511.jpg 768w" sizes="(max-width: 549px) 50vw, 270px" width="768" height="512" alt="Set quà Tết Baki" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2026/11/13-768x511.jpg" srcset="https://bakifood.vn/wp-content/uploads/2026/11/13-300x200.jpg 300w, https://bakifood.vn/wp-content/uploads/2026/11/13-768x511.jpg 768w" sizes="(max-width: 549px) 50vw, 270px" width="768" height="512" alt="Set quà Tết Baki" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2026/12/1-2-768x512.jpg" srcset="https://bakifood.vn/wp-content/uploads/2026/12/1-2-300x200.jpg 300w, https://bakifood.vn/wp-content/uploads/2026/12/1-2-768x512.jpg 768w" sizes="(max-width: 549px) 50vw, 270px" width="768" height="512" alt="Bánh kẹo Tết Baki bày trên bàn tiệc" loading="lazy" decoding="async"></li>
+</ul>
+<p class="bk-actions bk-actions--center"><a class="button primary bk-cta" href="https://zalo.me/0777122468" target="_blank" rel="noopener"><span>Liên hệ tư vấn qua Zalo</span></a><a class="button bk-ghost" href="https://bakifood.vn/cua-hang/"><span>Xem tất cả sản phẩm</span></a></p>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]

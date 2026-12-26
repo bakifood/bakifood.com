@@ -1,0 +1,6 @@
+<!-- Dán vào Flatsome > Theme Options > Blog > Blog Homepage > "Blog Homepage Header" (ô nhận HTML/shortcode). Cần CSS motion-vn.css v3.2 mục D7.2. -->
+<div class="bk-page-head">
+<p class="bk-eyebrow">Baki Foods</p>
+<h1 class="bk-page-head__title">Blog &amp; tin tức</h1>
+<p class="bk-page-head__lead">Tin tức, hướng dẫn đặt hàng và chính sách của Baki Foods.</p>
+</div>

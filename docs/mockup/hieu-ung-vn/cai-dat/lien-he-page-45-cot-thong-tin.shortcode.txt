@@ -1,0 +1,17 @@
+[ux_html]
+<h1 class="bk-contact__title">Liên hệ với Baki Food</h1>
+
+<ul class="bk-foot__list">
+<li><span>Hotline</span><a href="tel:0777333868">0777 333 868</a></li>
+<li><span>Zalo</span><a href="https://zalo.me/0777122468" target="_blank" rel="noopener">0777 122 468</a></li>
+<li><span>Email</span><a href="mailto:bakerbakingfood@gmail.com">bakerbakingfood@gmail.com</a></li>
+<li><span>Facebook</span><a href="https://www.facebook.com/bakihealthyfoods" target="_blank" rel="noopener">Fanpage Baki Foods</a></li>
+<li><span>Giờ làm việc</span>Thứ 2 - Thứ 7: 8:00 - 17:30</li>
+</ul>
+
+<ul class="bk-foot__list">
+<li><span>Văn phòng</span>Số 20 Ngõ 166 Trần Duy Hưng, Phường Yên Hòa, TP Hà Nội, Việt Nam</li>
+<li><span>Nhà xưởng</span>Cụm Công Nghiệp Lại Yên, Xã Sơn Đồng, Thành phố Hà Nội, Việt Nam</li>
+</ul>
+<p class="bk-actions"><a class="button primary bk-cta" href="https://zalo.me/0777122468" target="_blank" rel="noopener"><span>Nhắn Zalo tư vấn</span></a></p>
+[/ux_html]

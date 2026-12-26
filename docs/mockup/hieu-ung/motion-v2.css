@@ -1,0 +1,789 @@
+/* =====================================================================
+   Baki Food — Hiệu ứng chuyển động v2 (BẢN DEMO, chờ CEO duyệt)
+   Nạp SAU BaseLayout.css, chỉ ghi đè. Quy tắc:
+   - Chỉ animate transform / opacity / clip-path.
+   - Hero không bị ẩn chờ JS (LCP): ảnh luôn opacity 1, chữ chạy bằng CSS.
+   - html.rm = giảm chuyển động (demo gắn class này khi máy bật
+     prefers-reduced-motion HOẶC bấm nút trong bảng demo).
+     Site thật: viết các khối .rm thành @media (prefers-reduced-motion: reduce).
+   ===================================================================== */
+
+:root {
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1); /* expo-out: xuất hiện */
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1); /* cubic-out: mờ dần */
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1); /* vào-ra: mở màn, quét */
+  --gold-soft: #e6c98a;
+}
+
+/* ---------------------------------------------------------------------
+   1. HERO
+   --------------------------------------------------------------------- */
+/* ẢNH BÌA HERO: GIỮ NGUYÊN như site hiện tại (CEO 18/12/2026: "chỉ chỉnh hiệu ứng,
+   KHÔNG thay đổi ảnh bìa"). Không ghi đè .hero-b__media / picture / img: cùng ảnh,
+   cùng khung cắt, cùng Ken Burns 24 giây của site.css, không thêm parallax. */
+.hero-b .container {
+  will-change: transform, opacity; /* chữ hero trôi chậm + mờ khi cuộn qua (JS) */
+}
+
+/* Tiêu đề: từng dòng trồi lên sau mặt nạ, hơi nghiêng rồi đứng thẳng.
+   Mặt nạ dùng clip-path chỉ cắt cạnh dưới → dấu tiếng Việt phía trên không bị xén. */
+.hero-b h1 .line {
+  overflow: visible;
+  clip-path: inset(-0.6em -0.4em 0 -0.4em);
+  padding-bottom: 0.14em;
+  margin-bottom: -0.06em;
+}
+.hero-b h1 .line > span {
+  transform-origin: 0 100%;
+  animation: lineUp 1.3s var(--ease-lux) both;
+}
+.hero-b h1 .line:nth-child(1) > span { animation-delay: 0.2s; }
+.hero-b h1 .line:nth-child(2) > span { animation-delay: 0.34s; }
+.hero-b h1 .line:nth-child(3) > span { animation-delay: 0.48s; }
+
+/* "Dáng thon": nét vàng tự kẻ dưới chữ */
+.hero-b h1 em {
+  position: relative;
+  display: inline-block;
+}
+.hero-b h1 em::after {
+  content: '';
+  position: absolute;
+  left: 0.04em;
+  right: 0.04em;
+  bottom: 0.02em;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: drawX 1.1s var(--ease-io) 1.25s forwards;
+}
+
+.hero-b .eyebrow {
+  animation: fadeOnly 1s var(--ease-soft) 0.1s both;
+}
+.hero-b .eyebrow::before {
+  transform-origin: left;
+  animation: drawX 1s var(--ease-lux) 0.1s both;
+}
+.hero-b .lead {
+  animation: riseSoft 1.2s var(--ease-lux) 0.72s both;
+}
+.hero-b .hero-cta {
+  animation: riseSoft 1.2s var(--ease-lux) 0.86s both;
+}
+.countdown {
+  animation: riseSoft 1.2s var(--ease-lux) 1s both;
+}
+
+/* Đốm vàng lấp lánh → hạt sáng mờ (bokeh) trôi lên rất chậm, không viền sáng gắt */
+.sparkles span {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, rgba(240, 214, 160, 0.95) 0, rgba(201, 164, 92, 0.45) 35%, rgba(201, 164, 92, 0) 70%);
+  box-shadow: none;
+  opacity: 0;
+  animation: bokeh 11s linear infinite;
+}
+.sparkles span:nth-child(2) { width: 22px; height: 22px; animation-duration: 14s; }
+.sparkles span:nth-child(3) { width: 10px; height: 10px; animation-duration: 9s; }
+.sparkles span:nth-child(4) { width: 26px; height: 26px; animation-duration: 16s; }
+.sparkles span:nth-child(5) { width: 12px; height: 12px; animation-duration: 12s; }
+.sparkles span:nth-child(6) { width: 18px; height: 18px; animation-duration: 13s; }
+
+/* Gợi ý cuộn: con chuột → một sợi chỉ mảnh có vệt sáng chạy xuống */
+.scroll-hint {
+  width: 1px;
+  height: 56px;
+  border: 0;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  animation: fadeOnly 1s 1.6s both;
+}
+.scroll-hint::after {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 50%;
+  margin: 0;
+  border-radius: 0;
+  background: linear-gradient(transparent, #fff);
+  animation: hintLine 2.4s var(--ease-io) infinite;
+}
+
+/* ---------------------------------------------------------------------
+   2. NÚT
+   --------------------------------------------------------------------- */
+/* Ánh sáng lướt: vệt mảnh, mềm hơn; nút chính ở hero tự lướt 1 lần sau khi trang mở */
+.btn--primary::after {
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.6) 50%, transparent 62%);
+}
+.btn--primary:hover::after {
+  transition: transform 1s var(--ease-io);
+}
+.hero-b .btn--primary::after,
+.lux .season__actions .btn--primary::after {
+  animation: shine 1.5s var(--ease-io) 2.2s;
+}
+.lux .season__actions.is-in .btn--primary::after {
+  animation-delay: 0.9s;
+}
+/* Nút "hút" nhẹ theo chuột (desktop, JS đặt --mx/--my) */
+.btn.is-mag {
+  transform: translate3d(var(--mx, 0), var(--my, 0), 0);
+  transition: transform 0.5s var(--ease-lux), background-color var(--dur-1);
+}
+.btn.is-mag:hover {
+  transform: translate3d(var(--mx, 0), var(--my, 0), 0);
+}
+.btn .icon {
+  transition: transform 0.5s var(--ease-lux);
+}
+.btn:hover .icon {
+  transform: translateX(4px);
+}
+
+/* ---------------------------------------------------------------------
+   3. HIỆN DẦN KHI CUỘN (thay bản cũ: trượt 28px đều nhau)
+   --------------------------------------------------------------------- */
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+  transition:
+    opacity 1s var(--ease-soft),
+    transform 1.3s var(--ease-lux);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js .reveal--zoom {
+  transform: translate3d(0, 24px, 0) scale(0.97);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+/* Lưới an toàn bằng CSS: nếu file JS không chạy được (lỗi mạng, chặn script) thì
+   sau 3 giây mọi thứ đang chờ hiện tự hiện đủ. JS chạy được sẽ gắn html.motion-ready
+   và tự lo (kèm lưới an toàn sweep() trong JS). */
+.js:not(.motion-ready) .reveal,
+.js:not(.motion-ready) .split .w > span,
+.js:not(.motion-ready) .lux__media .pic,
+.js:not(.motion-ready) .lux__media picture,
+.js:not(.motion-ready) .lux__media .frame,
+.js:not(.motion-ready) .story figure picture,
+.js:not(.motion-ready) .story figure img,
+.js:not(.motion-ready) .story figure .badge-round,
+.js:not(.motion-ready) .b2b__media picture,
+.js:not(.motion-ready) .cat-card picture,
+.js:not(.motion-ready) .carousel.reveal .p-card,
+.js:not(.motion-ready) .promise.reveal i,
+.js:not(.motion-ready) .footer-word {
+  animation: safetyShow 0.6s ease 3s forwards;
+}
+@keyframes safetyShow {
+  to { opacity: 1; transform: none; clip-path: none; }
+}
+
+/* Gạch vàng trước nhãn nhỏ tự kẻ ra */
+.js .eyebrow.reveal::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s var(--ease-lux) 0.25s;
+}
+.js .eyebrow.reveal.is-in::before {
+  transform: none;
+}
+.js .ornament.reveal::before,
+.js .ornament.reveal::after {
+  transform: scaleX(0);
+  transition: transform 1.2s var(--ease-lux) 0.2s;
+}
+.js .ornament.reveal::before { transform-origin: right; }
+.js .ornament.reveal::after { transform-origin: left; }
+.js .ornament.reveal.is-in::before,
+.js .ornament.reveal.is-in::after {
+  transform: none;
+}
+
+/* Tiêu đề H2: từng chữ trồi lên sau mặt nạ (JS tách chữ, giữ nguyên em/.hl) */
+.js .split.reveal {
+  opacity: 1;
+  transform: none;
+}
+.split .w {
+  display: inline-block;
+  clip-path: inset(-0.6em -0.2em 0 -0.2em);
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+.split .w > span {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0);
+  transition: transform 1.1s var(--ease-lux);
+  transition-delay: calc(var(--wi, 0) * 45ms);
+}
+.split.is-in .w > span {
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------
+   4. ẢNH "MỞ MÀN" (clip-path) + ảnh bên trong thu từ 1,2 về 1
+   --------------------------------------------------------------------- */
+/* Ảnh vòm BST Tết */
+.js .lux__media.reveal {
+  opacity: 1;
+  transform: none;
+}
+.js .lux__media .pic {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.5s var(--ease-io);
+}
+.js .lux__media picture {
+  display: block;
+  height: 100%;
+  transform: scale(1.22);
+  transition: transform 2s var(--ease-lux);
+}
+.js .lux__media.is-in .pic { clip-path: inset(0 0 0 0); }
+.js .lux__media.is-in picture { transform: none; }
+.js .lux__media .frame {
+  opacity: 0;
+  transform: translate(0, 0);
+  transition: opacity 1s var(--ease-soft) 0.9s, transform 1.6s var(--ease-lux) 0.9s;
+}
+.js .lux__media.is-in .frame {
+  opacity: 1;
+  transform: translate(18px, 18px);
+}
+
+/* Ảnh câu chuyện + B2B: quét từ dưới lên. Ảnh câu chuyện cắt ở <picture>
+   (không cắt <figure>) để huy hiệu "Từ 2018" lòi ra mép không bị xén như bản cũ. */
+.js .clip-reveal,
+.js .clip-reveal.is-in {
+  clip-path: none;
+  transition: none;
+}
+.js .story figure picture,
+.js .b2b__media picture {
+  display: block;
+  clip-path: inset(100% 0 0 0 round var(--r-xl));
+  transition: clip-path 1.5s var(--ease-io);
+}
+.js .story figure.is-in picture,
+.js .b2b__media.is-in picture {
+  clip-path: inset(0 0 0 0 round var(--r-xl));
+}
+.js .story figure img {
+  transform: scale(1.2);
+  transition: transform 2s var(--ease-lux);
+}
+.js .story figure.is-in img { transform: none; }
+/* B2B: <img> đã có parallax (JS ghi transform) nên phóng thu đặt ở <picture> */
+.js .b2b__media picture {
+  height: 100%;
+  transform: scale(1.2);
+  transition: clip-path 1.5s var(--ease-io), transform 2s var(--ease-lux);
+}
+.js .b2b__media.is-in picture { transform: none; }
+
+/* Huy hiệu "Từ 2018": bản cũ quay cả chữ (khó đọc). v2: chữ đứng yên,
+   chỉ vòng chấm bên trong quay chậm; huy hiệu bật vào sau ảnh. */
+.story figure .badge-round {
+  animation: none;
+}
+.story figure .badge-round img {
+  animation: none;
+}
+.story figure .badge-round::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1px dashed rgba(22, 38, 10, 0.4);
+  animation: spin 40s linear infinite;
+}
+.js .story figure .badge-round {
+  opacity: 0;
+  transform: scale(0.6) rotate(-25deg);
+  transition: opacity 0.6s var(--ease-soft) 1.1s, transform 1.2s var(--ease-lux) 1.1s;
+}
+.js .story figure.is-in .badge-round {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------
+   5. DANH MỤC (bento)
+   --------------------------------------------------------------------- */
+.js .cat-card.reveal {
+  /* thẻ (phần tử được theo dõi) chỉ mờ → rõ; màn kéo nằm ở <picture> bên trong */
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.6s var(--ease-soft);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.js .cat-card.reveal.is-in {
+  opacity: 1;
+}
+.js .cat-card picture {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transform: scale(1.22);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.3s var(--ease-io), transform 1.9s var(--ease-lux);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.js .cat-card.is-in picture {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+.cat-card img {
+  transition: transform 1.6s var(--ease-lux);
+}
+.cat-card:hover img {
+  transform: scale(1.06);
+}
+.cat-card h3,
+.cat-card .count {
+  transition: transform 0.7s var(--ease-lux);
+}
+.cat-card:hover h3,
+.cat-card:hover .count {
+  transform: translateY(-4px);
+}
+
+/* ---------------------------------------------------------------------
+   6. THẺ SẢN PHẨM: nghiêng 3D theo chuột + vệt sáng theo con trỏ (desktop)
+   --------------------------------------------------------------------- */
+.p-card {
+  transform-style: flat;
+}
+.p-card.is-tilt {
+  transition:
+    transform 0.6s var(--ease-lux),
+    box-shadow 0.4s var(--ease-out),
+    border-color 0.4s,
+    opacity 1s var(--ease-soft);
+  transition-delay: 0s;
+}
+.p-card__media img {
+  transition: transform 1.4s var(--ease-lux);
+}
+.p-card:hover .p-card__media img {
+  transform: scale(1.06);
+}
+.p-card__media::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160%;
+  aspect-ratio: 1;
+  margin: -80% 0 0 -80%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 230, 0.38) 0, rgba(255, 248, 230, 0) 45%);
+  opacity: 0;
+  transform: translate3d(var(--sx, 0), var(--sy, 0), 0);
+  transition: opacity 0.5s var(--ease-soft);
+  pointer-events: none;
+  z-index: 1;
+}
+.p-card.is-tilt .p-card__media::after {
+  opacity: 1;
+}
+@media (hover: none) {
+  .p-card:active {
+    transform: scale(0.985);
+    transition: transform 0.2s var(--ease-out);
+  }
+}
+
+/* Carousel BST Tết: thẻ không tự hiện dần riêng từng cái nữa (bản cũ: vuốt sang
+   thấy thẻ trống rồi mới hiện). Cả dãy trượt vào 1 lần khi carousel lọt màn hình. */
+.js .carousel .p-card.reveal {
+  opacity: 1;
+  transform: none;
+}
+.js .carousel.reveal .p-card {
+  opacity: 0;
+  transform: translate3d(56px, 0, 0);
+  transition: opacity 0.9s var(--ease-soft), transform 1.3s var(--ease-lux);
+  transition-delay: calc(var(--ci, 0) * 90ms + 150ms);
+}
+.js .carousel.reveal.is-in .p-card {
+  opacity: 1;
+  transform: none;
+}
+.carousel__bar i {
+  transition: none; /* JS cập nhật theo khung hình, không cần trễ */
+  will-change: transform;
+}
+
+/* ---------------------------------------------------------------------
+   7. CÂU CHUYỆN, CAM KẾT
+   --------------------------------------------------------------------- */
+[data-count] {
+  font-variant-numeric: tabular-nums; /* số đếm không làm chữ bên cạnh nhảy */
+}
+.js .promise.reveal i {
+  transform: scale(0.5) rotate(-20deg);
+  opacity: 0;
+  transition: transform 1s var(--ease-lux) 0.3s, opacity 0.6s 0.3s;
+  transition-delay: calc(var(--i, 0) * 90ms + 300ms);
+}
+.js .promise.reveal.is-in i {
+  transform: none;
+  opacity: 1;
+}
+.js .promise.reveal.is-in:hover i {
+  transform: rotate(-8deg) scale(1.08);
+  transition-delay: 0s;
+}
+
+/* ---------------------------------------------------------------------
+   8. QUY TRÌNH GIA CÔNG: đường nối tự vẽ theo cuộn (JS làm mượt, không trễ 0,1s)
+   --------------------------------------------------------------------- */
+.steps::after {
+  transition: none;
+  background: linear-gradient(90deg, var(--brand), var(--gold));
+}
+.step .num::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--brand);
+  opacity: 0;
+  pointer-events: none;
+}
+.step.is-on .num::after {
+  animation: ringOnce 1s var(--ease-lux);
+}
+.step .num {
+  transition: background-color 0.5s var(--ease-soft), color 0.5s, transform 0.6s var(--ease-lux);
+}
+.step.is-on .num {
+  transform: scale(1.06);
+}
+@media (max-width: 960px) {
+  .steps::after {
+    background: linear-gradient(180deg, var(--brand), var(--gold));
+  }
+}
+
+/* ---------------------------------------------------------------------
+   9. BĂNG CHẠY: chậm dần khi rê chuột thay vì khựng (JS chỉnh tốc độ),
+      mờ hai mép rộng hơn, tự dừng khi ra khỏi màn hình (đỡ pin)
+   --------------------------------------------------------------------- */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.ribbon .marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee.is-wa:hover .marquee__track {
+  animation-play-state: running; /* JS hạ tốc độ mềm */
+}
+.marquee.is-off .marquee__track {
+  animation-play-state: paused;
+}
+.partner-tile {
+  transition: transform 0.6s var(--ease-lux), border-color 0.3s;
+}
+.partner-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+}
+
+/* ---------------------------------------------------------------------
+   10. LIÊN HỆ, FOOTER
+   --------------------------------------------------------------------- */
+.channel {
+  transition: transform 0.6s var(--ease-lux), box-shadow 0.4s var(--ease-out), border-color 0.3s;
+}
+.channel .arrow {
+  transition: transform 0.6s var(--ease-lux);
+}
+.channel:hover .arrow {
+  transform: translateX(6px);
+}
+.js .footer-word {
+  opacity: 0;
+  transform: translate3d(0, 35%, 0);
+  transition: opacity 1.4s var(--ease-soft), transform 1.8s var(--ease-lux);
+}
+.js .footer-word.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------
+   11. HOA MAI RƠI (khối BST Tết) — JS tạo 12 cánh (6 trên điện thoại),
+       0 cánh khi giảm chuyển động / tiết kiệm dữ liệu / máy yếu.
+   --------------------------------------------------------------------- */
+.lux {
+  position: relative;
+}
+.lux > .container {
+  position: relative;
+  z-index: 1;
+}
+.petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.petal {
+  position: absolute;
+  top: -40px;
+  left: var(--x, 50%);
+  animation: petalFall var(--d, 16s) linear var(--delay, 0s) infinite;
+  animation-play-state: paused;
+}
+.petal > span {
+  display: block;
+  animation: petalSway var(--sw, 4s) ease-in-out infinite alternate;
+  animation-play-state: inherit;
+}
+.petal > span > i {
+  display: block;
+  width: var(--s, 12px);
+  height: calc(var(--s, 12px) * 1.15);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 85%, #f0a640 0, #f6c94e 38%, #fbe08a 100%);
+  opacity: var(--o, 0.85);
+  animation: petalSpin var(--sp, 5s) linear infinite;
+  animation-play-state: inherit;
+}
+.petals.is-live .petal {
+  animation-play-state: running;
+}
+
+/* ---------------------------------------------------------------------
+   12. CON TRỎ "Xem / Kéo" (chỉ máy có chuột; con trỏ thật vẫn giữ nguyên)
+   --------------------------------------------------------------------- */
+.cursor-tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  pointer-events: none;
+  will-change: transform;
+}
+.cursor-tag b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(43, 29, 20, 0.86);
+  color: var(--gold-soft);
+  font: 600 0.8125rem/1 var(--font-body);
+  letter-spacing: 0.04em;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.5s var(--ease-lux), opacity 0.3s;
+}
+.cursor-tag.is-on b {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------
+   13. CHUYỂN TRANG (site thật, View Transitions API; demo mở file nên không thấy)
+   --------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vtOut 0.32s var(--ease-io) both;
+}
+::view-transition-new(root) {
+  animation: vtIn 0.6s var(--ease-lux) 0.05s both;
+}
+.site-header {
+  view-transition-name: site-header; /* header đứng yên khi chuyển trang */
+}
+
+/* ---------------------------------------------------------------------
+   14. BẢNG ĐIỀU KHIỂN DEMO (không đưa lên site thật)
+   --------------------------------------------------------------------- */
+.demo-bar {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 10px 8px 14px;
+  border-radius: 14px;
+  background: rgba(43, 29, 20, 0.92);
+  color: #fff;
+  font: 500 0.8125rem/1.3 var(--font-body);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+.demo-bar b {
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+.demo-bar button,
+.demo-bar a {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.demo-bar button[aria-pressed='true'] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+.demo-bar :focus-visible {
+  outline: 3px solid #2f6feb;
+  outline-offset: 2px;
+}
+@media (max-width: 960px) {
+  .demo-bar {
+    bottom: calc(var(--dock-h, 64px) + 12px);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   15. GIẢM CHUYỂN ĐỘNG (.rm)  — site thật: @media (prefers-reduced-motion: reduce)
+   --------------------------------------------------------------------- */
+html.rm *,
+html.rm *::before,
+html.rm *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+html.rm.js .reveal,
+html.rm.js .split .w > span,
+html.rm.js .lux__media .pic,
+html.rm.js .lux__media picture,
+html.rm.js .lux__media .frame,
+html.rm.js .story figure picture,
+html.rm.js .story figure img,
+html.rm.js .story figure .badge-round,
+html.rm.js .b2b__media.clip-reveal,
+html.rm.js .b2b__media picture,
+html.rm.js .cat-card.reveal,
+html.rm.js .cat-card picture,
+html.rm.js .carousel.reveal .p-card,
+html.rm.js .promise.reveal i,
+html.rm.js .footer-word,
+html.rm .hero-b .container {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+html.rm.js .lux__media .frame {
+  transform: translate(18px, 18px) !important;
+}
+html.rm .hero-b__media img,
+html.rm .sparkles,
+html.rm .scroll-hint,
+html.rm .petals,
+html.rm .cursor-tag {
+  animation: none !important;
+}
+html.rm .sparkles,
+html.rm .petals,
+html.rm .cursor-tag,
+html.rm .scroll-hint {
+  display: none !important;
+}
+html.rm .hero-b h1 em::after,
+html.rm .eyebrow::before,
+html.rm .ornament::before,
+html.rm .ornament::after {
+  transform: none !important;
+}
+html.rm .marquee {
+  overflow-x: auto;
+}
+html.rm .marquee__track {
+  animation: none !important;
+}
+html.rm .marquee__track[aria-hidden='true'] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------
+   16. KEYFRAMES
+   --------------------------------------------------------------------- */
+@keyframes lineUp {
+  from { transform: translate3d(0, 112%, 0) rotate(3.5deg); }
+  to { transform: none; }
+}
+@keyframes riseSoft {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fadeOnly {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes drawX {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes bokeh {
+  0% { opacity: 0; transform: translate3d(0, 30px, 0) scale(0.6); }
+  25% { opacity: 0.75; }
+  70% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate3d(12px, -90px, 0) scale(1); }
+}
+@keyframes hintLine {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(200%); }
+}
+@keyframes shine {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+@keyframes ringOnce {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
+@keyframes petalFall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--dx, 40px), var(--fall, 900px), 0); }
+}
+@keyframes petalSway {
+  from { transform: translateX(-14px); }
+  to { transform: translateX(14px); }
+}
+@keyframes petalSpin {
+  from { transform: rotate(0deg) rotateX(0deg); }
+  to { transform: rotate(360deg) rotateX(360deg); }
+}
+@keyframes vtOut {
+  to { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes vtIn {
+  from { opacity: 0; transform: translateY(14px); }
+}

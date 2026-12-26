@@ -1,0 +1,113 @@
+[section bg="181" bg_overlay="rgba(250, 255, 243, 0.552)" bg_pos="0 0" padding="60px" padding__md="30px" height="500px"]
+
+[scroll_to link="#form-contact" bullet="false"]
+
+[row h_align="center"]
+
+[col span="8" span__sm="12"]
+
+[divider align="center" width="50%" height="5px"]
+
+[ux_text font_size="2" font_size__sm="1.25" font_size__md="1.75" text_color="#7fbc41"]
+
+<h2 style="text-align: center;">LIÊN HỆ - HỢP TÁC</h2>
+[/ux_text]
+
+[/col]
+
+[/row]
+[gap height="50px"]
+
+[row h_align="center"]
+
+[col span="10" span__sm="12" padding="30px 30px 0px 30px" padding__sm="30px 10px 0px 10px" padding__md="30px 15px 0px 15px" bg_color="#7fbc41" bg_radius="8"]
+
+[ux_html]
+
+[fluentform id="3"]
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Footer" class="bk-foot" padding="0px"]
+
+[row label="Cột" class="bk-foot__cols"]
+
+[col span="3" span__sm="12" span__md="6"]
+
+[ux_image id="928" width="60" link="https://bakifood.vn/" class="bk-foot__logo"]
+
+[ux_html]
+<p class="bk-foot__slogan">Ăn ngon - Dáng thon - Sống trọn</p>
+<p class="bk-foot__intro">Baki mang đến những món bánh kẹo ít ngọt, giữ trọn hương vị thơm ngon và sự tiện lợi cho mỗi ngày.</p>
+[/ux_html]
+[follow style="outline" scale="80" facebook="https://www.facebook.com/bakihealthyfoods" instagram="https://www.instagram.com/bakifood.vn"]
+
+[/col]
+[col span="3" span__sm="12" span__md="6"]
+
+[ux_html]
+<h4 class="bk-foot__h">Liên hệ</h4>
+<ul class="bk-foot__list">
+<li><span>Hotline</span><a href="tel:0777333868">0777 333 868</a></li>
+<li><span>Zalo</span><a href="https://zalo.me/0777122468" target="_blank" rel="noopener">0777 122 468</a></li>
+<li><span>Email</span><a href="mailto:bakerbakingfood@gmail.com">bakerbakingfood@gmail.com</a></li>
+<li><span>Facebook</span><a href="https://www.facebook.com/bakihealthyfoods" target="_blank" rel="noopener">Fanpage Baki Foods</a></li>
+<li><span>Giờ làm việc</span>Thứ 2 - Thứ 7: 8:00 - 17:30</li>
+</ul>
+[/ux_html]
+
+[/col]
+[col span="3" span__sm="12" span__md="6"]
+
+[ux_html]
+<h4 class="bk-foot__h">Địa chỉ</h4>
+<ul class="bk-foot__list">
+<li><span>Văn phòng</span>Số 20 Ngõ 166 Trần Duy Hưng, Phường Yên Hòa, TP Hà Nội, Việt Nam</li>
+<li><span>Nhà xưởng</span>Cụm Công Nghiệp Lại Yên, Xã Sơn Đồng, Thành phố Hà Nội, Việt Nam</li>
+</ul>
+[/ux_html]
+
+[/col]
+[col span="3" span__sm="12" span__md="6"]
+
+[ux_html]
+<h4 class="bk-foot__h">Chính sách</h4>
+<ul class="bk-foot__links">
+<li><a href="https://bakifood.vn/dieu-khoan/">Điều khoản</a></li>
+<li><a href="https://bakifood.vn/chinh-sach-bao-mat/">Chính sách bảo mật</a></li>
+<li><a href="https://bakifood.vn/chinh-sach-thanh-toan/">Chính sách thanh toán</a></li>
+<li><a href="https://bakifood.vn/chinh-sach-giao-hang/">Chính sách giao hàng</a></li>
+<li><a href="https://bakifood.vn/chinh-sach-doi-tra-hoan-tien/">Chính sách đổi trả hoàn tiền</a></li>
+<li><a href="https://bakifood.vn/chinh-sach-kiem-hang/">Chính sách kiểm hàng</a></li>
+</ul>
+[/ux_html]
+
+[/col]
+
+[/row]
+[row label="Pháp nhân" v_align="middle" class="bk-foot__legal"]
+
+[col span="9" span__sm="12"]
+
+[ux_html]
+<p class="bk-foot__legal-text"><b>CÔNG TY CỔ PHẦN THỰC PHẨM SỨC KHỎE BAKER BAKING FOOD</b><br>Mã số doanh nghiệp: 0109342611, do Sở Tài chính Thành phố Hà Nội cấp lần đầu ngày 15/09/2020.</p>
+[/ux_html]
+
+[/col]
+[col span="3" span__sm="12" class="bk-foot__bct"]
+
+[ux_image id="799" image_size="medium" width="50" link="http://online.gov.vn/nen-tang/d7dc79d4-ea58-4366-85b7-83e0bc720d12"]
+
+[/col]
+
+[/row]
+[ux_html]
+
+[xuanmedia_contact_button]
+[/ux_html]
+
+[/section]

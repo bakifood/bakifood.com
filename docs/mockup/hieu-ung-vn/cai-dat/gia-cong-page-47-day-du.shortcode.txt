@@ -1,0 +1,209 @@
+<!--
+  bakifood.vn v3.2 · Trang Gia công & Sản xuất (page 47, /bakerbaking/) · ui-ux-designer · 19/12/2026 · CHỜ CEO DUYỆT
+  Cách dán: mở trang trong UX Builder > biểu tượng </> > XOÁ TOÀN BỘ nội dung cũ > dán từ dòng [section đầu tiên trở xuống > Update.
+  Bản này THAY CẢ TRANG (gồm luôn banner Tết đã soạn ở gia-cong-page-47-them-banner, không cần dán file đó nữa). Giữ mẫu trang (Template) "Page - Full Width" như hiện tại. Nút "Gửi yêu cầu" kéo tới form Liên hệ - Hợp tác ở chân trang (neo #form-contact có sẵn trong UX block 30).
+  Ảnh dùng đường dẫn cố định (đã kiểm tra tồn tại 19/12/2026). Đổi ảnh trong Thư viện Media thì sửa đường dẫn ở đây.
+  Cần CSS motion-vn.css v3.2 (mục D7) mới hiện đúng bố cục.
+-->
+[section label="Đầu trang: Gia công bánh kẹo Tết 2027" class="bk-hero bk-hero--page" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="row row-large align-middle bk-hero__row">
+<div class="col medium-12 small-12 large-5"><div class="col-inner"><div class="bk-hero__text">
+<p class="bk-eyebrow">Gia công &amp; Sản xuất · Tết 2027</p>
+<h1 class="bk-hero__title">Gia công bánh kẹo <em>Tết 2027</em> &amp; quà tặng doanh nghiệp theo yêu cầu</h1>
+<p class="bk-hero__lead">Baki Foods nhận gia công OEM/ODM bánh kẹo Tết theo yêu cầu: đa dạng mẫu mã, hương vị theo công thức riêng, thiết kế bao bì riêng cho thương hiệu của bạn.</p>
+<p class="bk-actions"><a class="button primary bk-cta" href="https://zalo.me/0777122468" target="_blank" rel="noopener"><span>Nhận báo giá gia công Tết</span></a><a class="button bk-ghost" href="#form-contact"><span>Gửi yêu cầu</span></a></p>
+</div></div></div>
+<div class="col medium-12 small-12 large-7"><div class="col-inner"><div class="bk-hero__img bk-hero__img--wide"><img src="https://bakifood.vn/wp-content/uploads/2026/10/Artboard-1-copy-1024x535.png" srcset="https://bakifood.vn/wp-content/uploads/2026/10/Artboard-1-copy-768x401.png 768w, https://bakifood.vn/wp-content/uploads/2026/10/Artboard-1-copy-1024x535.png 1024w, https://bakifood.vn/wp-content/uploads/2026/10/Artboard-1-copy-1536x802.png 1536w, https://bakifood.vn/wp-content/uploads/2026/10/Artboard-1-copy.png 2030w" sizes="(max-width: 849px) 100vw, 680px" width="1024" height="535" alt="Baki nhận gia công bánh kẹo Tết 2027: chất lượng đảm bảo, đa dạng sản phẩm, linh hoạt theo nhu cầu, đúng tiến độ giao hàng" decoding="async"></div></div></div>
+</div>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Vì sao gia công bánh kẹo Tết tại Baki" class="bk-pg" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="bk-sec-head bk-rv">
+<p class="bk-eyebrow">Gia công bánh kẹo Tết</p>
+<h2 class="bk-sec-title">Vì sao chọn gia công tại Baki</h2>
+<p class="bk-sec-lead">Baki Foods là thương hiệu sản xuất các sản phẩm bánh kẹo, sử dụng nguyên liệu được chọn lọc kỹ lưỡng. Hỗ trợ ODM/OEM, sản xuất theo yêu cầu với đa dạng mẫu mã, hương vị theo công thức riêng.</p>
+</div>
+<ul class="bk-grid bk-grid--4 bk-perks bk-rv">
+<li class="bk-card"><b>Công thức riêng</b><span>Đa dạng mẫu mã, hương vị, sản xuất theo công thức riêng</span></li>
+<li class="bk-card"><b>Kiểm soát chất lượng</b><span>Quy trình kiểm soát chất lượng nghiêm ngặt</span></li>
+<li class="bk-card"><b>Đúng ngân sách</b><span>Không vượt ngân sách</span></li>
+<li class="bk-card"><b>Chính sách tốt</b><span>Chính sách hỗ trợ đặc quyền, cạnh tranh, chiết khấu hấp dẫn</span></li>
+</ul>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Năng lực gia công (3 thẻ)" class="bk-pg" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="bk-sec-head bk-rv">
+<p class="bk-eyebrow">Năng lực</p>
+<h2 class="bk-sec-title">Baki gia công những gì</h2>
+</div>
+<div class="bk-grid bk-grid--3 bk-rv">
+<div class="bk-card bk-card--pad"><p class="bk-card__no">01</p><h3 class="bk-card__title">Đa dạng sản phẩm</h3>
+<ul class="bk-checks"><li>Bánh kẹo Tết: bánh quy, kẹo nougat, trái cây phủ socola</li><li>Bánh quy ít ngọt (biscotti, cracker, bánh mè đen, bánh granola…)</li><li>Snack &amp; hạt (granola, mix hạt, thanh hạt)</li><li>Quà tặng doanh nghiệp theo mùa (Tết, Trung thu, 2/9…)</li></ul></div>
+<div class="bk-card bk-card--pad"><p class="bk-card__no">02</p><h3 class="bk-card__title">Tiêu chuẩn &amp; pháp lý rõ ràng</h3>
+<ul class="bk-checks"><li>Áp dụng ISO 22000:2018, hệ thống quản lý an toàn thực phẩm quốc tế, trong toàn bộ quá trình sản xuất</li><li>Kiểm soát chất lượng từ nguyên liệu đầu vào đến thành phẩm</li><li>Hồ sơ pháp lý rõ ràng, chuẩn chỉnh</li></ul></div>
+<div class="bk-card bk-card--pad"><p class="bk-card__no">03</p><h3 class="bk-card__title">Công thức riêng, tùy chỉnh theo yêu cầu</h3>
+<ul class="bk-checks"><li>Gia công theo công thức riêng hoặc phát triển công thức mới</li><li>Thiết kế bao bì, hỗ trợ xây dựng thương hiệu cho khách hàng</li><li>Linh hoạt quy mô đặt hàng, phù hợp nhiều phân khúc thị trường</li></ul></div>
+</div>
+<ul class="bk-stats bk-rv">
+<li><b>2</b><span>Chứng nhận chất lượng<br>ISO 22000 · HACCP</span></li>
+<li><b>100+</b><span>Đối tác lâu năm</span></li>
+<li><b>200+</b><span>Loại bánh kẹo đã sản xuất</span></li>
+</ul>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Dịch vụ gia công (3 thẻ ảnh)" class="bk-pg" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="bk-sec-head bk-rv">
+<p class="bk-eyebrow">Dịch vụ</p>
+<h2 class="bk-sec-title">Baki nhận gia công</h2>
+</div>
+<div class="bk-grid bk-grid--3 bk-rv">
+<div class="bk-card bk-card--media"><div class="bk-card__img"><img src="https://bakifood.vn/wp-content/uploads/2026/02/Keo-Nougat-768x511.jpg" srcset="https://bakifood.vn/wp-content/uploads/2026/02/Keo-Nougat-768x511.jpg 768w, https://bakifood.vn/wp-content/uploads/2026/02/Keo-Nougat-1024x682.jpg 1024w" sizes="(max-width: 549px) 100vw, (max-width: 849px) 50vw, 360px" width="768" height="511" alt="Kẹo nougat Baki bày trên nền đỏ ngày Tết" loading="lazy" decoding="async"></div><div class="bk-card__body"><h3 class="bk-card__title">Bánh kẹo Tết</h3><p>Bánh quy, kẹo nougat cho khay mứt, set quà Tết của doanh nghiệp. Đang nhận đơn mùa Tết 2027.</p></div></div>
+<div class="bk-card bk-card--media"><div class="bk-card__img"><img src="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-13-768x1086.png" srcset="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-13-724x1024.png 724w, https://bakifood.vn/wp-content/uploads/2026/04/Artboard-13-768x1086.png 768w" sizes="(max-width: 549px) 100vw, (max-width: 849px) 50vw, 360px" width="768" height="1086" alt="Các mẫu hộp quà, bao bì Baki đã sản xuất" loading="lazy" decoding="async"></div><div class="bk-card__body"><h3 class="bk-card__title">Đóng gói &amp; sản xuất theo yêu cầu</h3><p>Đóng gói từ túi zip, hộp giấy đến bao bì thiết kế riêng cho thương hiệu của bạn.</p></div></div>
+<div class="bk-card bk-card--media"><div class="bk-card__img"><img src="https://bakifood.vn/wp-content/uploads/2026/04/6-768x512.jpeg" srcset="https://bakifood.vn/wp-content/uploads/2026/04/6-768x512.jpeg 768w, https://bakifood.vn/wp-content/uploads/2026/04/6-1024x682.jpeg 1024w" sizes="(max-width: 549px) 100vw, (max-width: 849px) 50vw, 360px" width="768" height="512" alt="Bánh trung thu Baki nhiều vị" loading="lazy" decoding="async"></div><div class="bk-card__body"><h3 class="bk-card__title">Bánh trung thu</h3><p>Nhận đơn gia công bánh trung thu theo mùa, đa dạng mẫu mã, hương vị.</p></div></div>
+</div>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Năng lực sản xuất & chứng nhận (hồ sơ năng lực)" class="bk-pg" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="bk-sec-head bk-rv">
+<p class="bk-eyebrow">Hồ sơ năng lực</p>
+<h2 class="bk-sec-title">Năng lực sản xuất &amp; chứng nhận chất lượng</h2>
+<p class="bk-sec-lead">Bấm vào từng trang để xem ảnh lớn.</p>
+</div>
+<ul class="bk-grid bk-grid--4 bk-docs bk-rv">
+<li><a href="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-6.png" target="_blank" rel="noopener" aria-label="Hồ sơ năng lực Baki, trang 1 (mở ảnh lớn)"><img src="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-6-725x1024.png" srcset="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-6-212x300.png 212w, https://bakifood.vn/wp-content/uploads/2026/04/Artboard-6-725x1024.png 725w" sizes="(max-width: 549px) 50vw, 260px" width="724" height="1024" alt="Hồ sơ năng lực Baki, trang 1" loading="lazy" decoding="async"></a></li>
+<li><a href="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-5.png" target="_blank" rel="noopener" aria-label="Hồ sơ năng lực Baki, trang 2 (mở ảnh lớn)"><img src="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-5-724x1024.png" srcset="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-5-212x300.png 212w, https://bakifood.vn/wp-content/uploads/2026/04/Artboard-5-724x1024.png 724w" sizes="(max-width: 549px) 50vw, 260px" width="724" height="1024" alt="Hồ sơ năng lực Baki, trang 2" loading="lazy" decoding="async"></a></li>
+<li><a href="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-18.png" target="_blank" rel="noopener" aria-label="Hồ sơ năng lực Baki, trang 3 (mở ảnh lớn)"><img src="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-18-724x1024.png" srcset="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-18-212x300.png 212w, https://bakifood.vn/wp-content/uploads/2026/04/Artboard-18-724x1024.png 724w" sizes="(max-width: 549px) 50vw, 260px" width="724" height="1024" alt="Hồ sơ năng lực Baki, trang 3" loading="lazy" decoding="async"></a></li>
+<li><a href="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-16-1.png" target="_blank" rel="noopener" aria-label="Hồ sơ năng lực Baki, trang 4 (mở ảnh lớn)"><img src="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-16-1-724x1024.png" srcset="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-16-1-212x300.png 212w, https://bakifood.vn/wp-content/uploads/2026/04/Artboard-16-1-724x1024.png 724w" sizes="(max-width: 549px) 50vw, 260px" width="724" height="1024" alt="Hồ sơ năng lực Baki, trang 4" loading="lazy" decoding="async"></a></li>
+<li><a href="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-22.png" target="_blank" rel="noopener" aria-label="Hồ sơ năng lực Baki, trang 5 (mở ảnh lớn)"><img src="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-22-724x1024.png" srcset="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-22-212x300.png 212w, https://bakifood.vn/wp-content/uploads/2026/04/Artboard-22-724x1024.png 724w" sizes="(max-width: 549px) 50vw, 260px" width="724" height="1024" alt="Hồ sơ năng lực Baki, trang 5" loading="lazy" decoding="async"></a></li>
+<li><a href="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-19-1.png" target="_blank" rel="noopener" aria-label="Hồ sơ năng lực Baki, trang 6 (mở ảnh lớn)"><img src="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-19-1-724x1024.png" srcset="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-19-1-212x300.png 212w, https://bakifood.vn/wp-content/uploads/2026/04/Artboard-19-1-724x1024.png 724w" sizes="(max-width: 549px) 50vw, 260px" width="724" height="1024" alt="Hồ sơ năng lực Baki, trang 6" loading="lazy" decoding="async"></a></li>
+<li><a href="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-20.png" target="_blank" rel="noopener" aria-label="Hồ sơ năng lực Baki, trang 7 (mở ảnh lớn)"><img src="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-20-724x1024.png" srcset="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-20-212x300.png 212w, https://bakifood.vn/wp-content/uploads/2026/04/Artboard-20-724x1024.png 724w" sizes="(max-width: 549px) 50vw, 260px" width="724" height="1024" alt="Hồ sơ năng lực Baki, trang 7" loading="lazy" decoding="async"></a></li>
+<li><a href="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-7.png" target="_blank" rel="noopener" aria-label="Hồ sơ năng lực Baki, trang 8 (mở ảnh lớn)"><img src="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-7-724x1024.png" srcset="https://bakifood.vn/wp-content/uploads/2026/04/Artboard-7-212x300.png 212w, https://bakifood.vn/wp-content/uploads/2026/04/Artboard-7-724x1024.png 724w" sizes="(max-width: 549px) 50vw, 260px" width="724" height="1024" alt="Hồ sơ năng lực Baki, trang 8" loading="lazy" decoding="async"></a></li>
+</ul>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Quy trình hợp tác (4 bước)" class="bk-pg" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="bk-sec-head bk-rv">
+<p class="bk-eyebrow">Quy trình</p>
+<h2 class="bk-sec-title">Quy trình hợp tác chuyên nghiệp</h2>
+</div>
+<ol class="bk-grid bk-grid--4 bk-steps bk-rv">
+<li class="bk-step"><span class="bk-step__no" aria-hidden="true">1</span><h3 class="bk-card__title">Tư vấn yêu cầu</h3><p>Khách hàng chia sẻ ý tưởng và yêu cầu về sản phẩm: công thức, thành phần, hương vị, bao bì, số lượng… Đội ngũ Baki tư vấn giải pháp phù hợp với thị trường và ngân sách.</p></li>
+<li class="bk-step"><span class="bk-step__no" aria-hidden="true">2</span><h3 class="bk-card__title">Nhận mẫu thử</h3><p>Dựa trên yêu cầu, Baki phát triển và gửi mẫu thử để khách hàng đánh giá, điều chỉnh công thức, kết cấu, hương vị cho đến khi đạt tiêu chuẩn mong muốn.</p></li>
+<li class="bk-step"><span class="bk-step__no" aria-hidden="true">3</span><h3 class="bk-card__title">Sản xuất và đóng gói</h3><p>Sau khi chốt công thức, Baki tiến hành sản xuất với quy trình kiểm soát chất lượng theo HACCP và ISO 22000, đóng gói theo yêu cầu.</p></li>
+<li class="bk-step"><span class="bk-step__no" aria-hidden="true">4</span><h3 class="bk-card__title">Giao hàng &amp; hỗ trợ</h3><p>Sản phẩm hoàn thiện được vận chuyển đúng tiến độ. Baki đồng hành cùng khách hàng về bảo quản, phân phối và phát triển sản phẩm lâu dài.</p></li>
+</ol>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Lời mời liên hệ" class="bk-pg bk-band" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="bk-band__inner bk-rv">
+<p class="bk-eyebrow">Mùa Tết 2027</p>
+<h2 class="bk-sec-title">Cùng Baki tạo ra những sản phẩm bánh kẹo chất lượng, phù hợp xu hướng thị trường</h2>
+<p class="bk-actions bk-actions--center"><a class="button primary bk-cta" href="https://zalo.me/0777122468" target="_blank" rel="noopener"><span>Nhận báo giá gia công Tết</span></a><a class="button bk-ghost" href="#form-contact"><span>Gửi yêu cầu</span></a></p>
+</div>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Đối tác" class="bk-pg" padding="0px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="bk-sec-head bk-rv">
+<p class="bk-eyebrow">Đối tác</p>
+<h2 class="bk-sec-title">Được tin tưởng bởi các đối tác</h2>
+</div>
+<ul class="bk-logos bk-rv">
+<li><img src="https://bakifood.vn/wp-content/uploads/2025/03/LOGO-XUAN-MEDIA-300x232.png" width="300" height="232" alt="Xuân Media" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2025/12/B5jyETIWQIFsSZxLkjnKnoDVKgmpU6nn_1698718766____1c8d79d53e05d1dace9decf4995c3f0a-300x130.png" width="300" height="130" alt="Velasboost" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2025/12/VTVcab_logo_2023_2.svg-300x76.png" width="300" height="76" alt="VTVcab" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2025/12/Asset-22.png" width="231" height="107" alt="Fruits 86" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2025/12/Asset-12-300x145.png" width="300" height="145" alt="Logo đối tác của Baki" loading="lazy" decoding="async"></li>
+<li><img src="https://bakifood.vn/wp-content/uploads/2025/12/Logo_page-0001-300x86.jpg" width="300" height="86" alt="Vua Nệm" loading="lazy" decoding="async"></li>
+</ul>
+<p class="bk-center"><a class="bk-link" href="https://bakifood.vn/gioi-thieu/">Xem thêm về Baki Foods</a></p>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[scroll_to link="#contact" bullet="false"]

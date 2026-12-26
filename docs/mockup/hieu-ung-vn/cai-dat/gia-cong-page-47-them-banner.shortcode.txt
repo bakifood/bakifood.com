@@ -1,0 +1,30 @@
+<!-- ĐÃ THAY (19/12/2026): dùng gia-cong-page-47-day-du.shortcode.txt (thay cả trang, đã gồm banner Tết). File này chỉ giữ để tham khảo. -->
+[section label="Banner Gia công bánh kẹo Tết 2027" padding="0px"]
+
+[ux_image id="974" image_size="original" link="#contact"]
+
+[/section]
+[section label="Gia công bánh kẹo Tết" padding="40px"]
+
+[row h_align="center"]
+
+[col span="8" span__sm="12" align="center"]
+
+[ux_text]
+
+<h2>Gia công bánh kẹo Tết</h2>
+<p>Baki Foods là thương hiệu sản xuất các sản phẩm bánh kẹo, sử dụng nguyên liệu được chọn lọc kỹ lưỡng. Hỗ trợ ODM/OEM, sản xuất theo yêu cầu với đa dạng mẫu mã, hương vị theo công thức riêng.</p>
+<ul>
+<li>Đa dạng mẫu mã, hương vị, sản xuất theo công thức riêng</li>
+<li>Quy trình kiểm soát chất lượng nghiêm ngặt</li>
+<li>Không vượt ngân sách</li>
+<li>Chính sách hỗ trợ đặc quyền, cạnh tranh, chiết khấu hấp dẫn</li>
+</ul>
+[/ux_text]
+[button text="Liên hệ nhận catalogue và báo giá" radius="99" link="#contact"]
+
+[/col]
+
+[/row]
+
+[/section]

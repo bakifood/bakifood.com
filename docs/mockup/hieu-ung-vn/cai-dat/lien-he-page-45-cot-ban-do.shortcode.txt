@@ -1,0 +1,6 @@
+[ux_html]
+<div class="bk-map">
+<div class="bk-map__frame"><iframe src="https://maps.google.com/maps?q=C%E1%BB%A5m%20c%C3%B4ng%20nghi%E1%BB%87p%20L%E1%BA%A1i%20Y%C3%AAn%2C%20Ho%C3%A0i%20%C4%90%E1%BB%A9c%2C%20H%C3%A0%20N%E1%BB%99i&amp;hl=vi&amp;z=16&amp;output=embed" width="600" height="450" title="Bản đồ nhà xưởng Baki Food: Cụm Công Nghiệp Lại Yên, Xã Sơn Đồng, Thành phố Hà Nội, Việt Nam" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<p class="bk-map__bar"><span class="bk-map__addr">Nhà xưởng: Cụm Công Nghiệp Lại Yên, Xã Sơn Đồng, Thành phố Hà Nội, Việt Nam</span><a class="button bk-ghost bk-map__go" href="https://www.google.com/maps/dir/?api=1&amp;destination=C%E1%BB%A5m%20c%C3%B4ng%20nghi%E1%BB%87p%20L%E1%BA%A1i%20Y%C3%AAn%2C%20Ho%C3%A0i%20%C4%90%E1%BB%A9c%2C%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener"><span>Chỉ đường</span></a></p>
+</div>
+[/ux_html]

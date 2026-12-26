@@ -1,0 +1,9 @@
+/* [DEMO] Chỉ để so sánh: nút "So với bản tối (v3.1)" gắn html.bk-cmp-dark. KHÔNG cài lên site thật. */
+html.bk-cmp-dark {
+  --bk-bg: #15201a; --bk-bg-alt: #1b2920;
+  --bk-head: #ecd39a; --bk-text: #ddd6c7; --bk-muted: #a9a393; --bk-eyebrow: #c9a24e; --bk-hi: #f3dfa6;
+  --bk-strong: #f6ead0; --bk-link: #d9b56a; --bk-accent: #c9a24e; --bk-accent-ink: #1a1408;
+  --bk-line: rgba(236, 211, 154, .22); --bk-panel: #213128; --bk-tint: rgba(255, 255, 255, .03);
+  --bk-moss: #1b2920; --bk-moss-2: #101813; --bk-footer-bar: #0e1511;
+}
+html.bk-cmp-dark .bk-hero__title em { background: linear-gradient(100deg, #c9a24e, #f6e3ae 45%, #d9b56a); -webkit-background-clip: text; background-clip: text; }

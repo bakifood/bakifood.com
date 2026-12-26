@@ -1,0 +1,382 @@
+[section label="Ảnh bìa Tết 2027" class="bk-hero" padding="0px"]
+
+[row style="large" v_align="middle" class="bk-hero__row"]
+
+[col span="5" span__sm="12" span__md="12"]
+
+[ux_html]
+<div class="bk-hero__text">
+<p class="bk-eyebrow">Baki Foods · Xuân Đinh Mùi 2027</p>
+<h1 class="bk-hero__title">Bánh kẹo Tết <em>2027</em></h1>
+<p class="bk-hero__lead">Bánh quy, kẹo nougat và trái cây phủ socola vị ít ngọt, cùng các set quà Tết đóng hộp sẵn để biếu tặng dịp đầu xuân.</p>
+<p class="bk-actions"><a class="button primary bk-cta" href="https://zalo.me/0777122468" target="_blank" rel="noopener"><span>Tư vấn quà Tết</span></a><a class="button bk-ghost" href="#bk-tet-2027"><span>Xem bánh kẹo Tết</span></a></p>
+</div>
+[/ux_html]
+
+[/col]
+[col span="7" span__sm="12" span__md="12"]
+
+[ux_image id="1025" image_size="large" class="bk-hero__img"]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Quà Tết 2027" class="bk-tet" padding="0px"]
+
+[row h_align="center"]
+
+[col span="10" span__sm="12"]
+
+[ux_html]
+<div class="bk-tet__head">
+<p class="bk-eyebrow">Xuân Đinh Mùi 2027</p>
+<h2 class="bk-tet__title" id="bk-tet-title">Bánh kẹo Tết ít ngọt</h2>
+<p class="bk-tet__lead">Kẹo nougat, bánh quy, trái cây phủ socola của Baki Foods, vị ngọt vừa phải cho khay mứt và bàn trà ngày Tết.</p>
+<p class="bk-actions"><a class="button primary bk-cta" href="https://zalo.me/0777122468" target="_blank" rel="noopener"><span>Tư vấn bánh kẹo Tết</span></a><a class="button bk-ghost" href="https://bakifood.vn/san-pham-banh-keo-tet/"><span>Xem tất cả bánh kẹo Tết</span></a></p>
+</div>
+[/ux_html]
+
+[/col]
+
+[/row]
+[ux_products type="row" columns="4" columns__md="3" columns__sm="2" col_spacing="small" ids="1059,1061,1055,1057,1045,1075,1071,1069" orderby="post__in" show_cat="0" show_rating="0" show_price="0" show_add_to_cart="0" show_quick_view="0" text_align="center"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_html]
+<div class="bk-orn" aria-hidden="true"><span></span></div>
+[/ux_html]
+
+[/col]
+
+[/row]
+[row h_align="center"]
+
+[col span="10" span__sm="12"]
+
+[ux_html]
+<div class="bk-tet__head">
+<h2 class="bk-tet__title">Set quà Tết 2027</h2>
+<p class="bk-tet__lead">Set quà biếu đóng hộp sẵn để trao tặng gia đình, đối tác và khách hàng dịp đầu xuân.</p>
+<p class="bk-actions"><a class="button primary bk-cta" href="https://zalo.me/0777122468" target="_blank" rel="noopener"><span>Liên hệ tư vấn quà Tết</span></a><a class="button bk-ghost" href="https://bakifood.vn/bst-set-qua-tet/"><span>Xem tất cả set quà Tết</span></a></p>
+</div>
+[/ux_html]
+
+[/col]
+
+[/row]
+[ux_products type="row" columns="4" columns__md="3" columns__sm="2" col_spacing="small" ids="1020,1014,986,1004,1001,980,1007,998" orderby="post__in" show_cat="0" show_rating="0" show_price="0" show_add_to_cart="0" show_quick_view="0" text_align="center"]
+
+[/section]
+[section label="Câu chuyện Baki" class="bk-story"]
+
+[row style="large" v_align="middle"]
+
+[col span="6" span__sm="12" span__md="12"]
+
+[ux_image id="1026" image_size="large" class="bk-story__img"]
+
+[/col]
+[col span="6" span__sm="12" span__md="12"]
+
+[ux_html]
+<div class="bk-story__text">
+<p class="bk-eyebrow">Câu chuyện Baki</p>
+<h2 class="bk-story__title">Món ngon bắt nguồn từ nguyên liệu</h2>
+<p class="bk-story__lead">Baki ra đời để mang đến những món bánh kẹo ít ngọt, giữ trọn hương vị thơm ngon và sự tiện lợi cho mỗi ngày.</p>
+<p>Mỗi sản phẩm được làm từ nguyên liệu chọn lọc. Quy trình khép kín theo ISO 22000 và HACCP, từ chọn nguyên liệu, chế biến, kiểm soát vệ sinh đến đóng gói, để mỗi món quà đến tay bạn có chất lượng ổn định, đồng nhất.</p>
+<ul class="bk-certs">
+<li><b>ISO 22000:2018</b><span>Quản lý an toàn thực phẩm</span></li>
+<li><b>HACCP</b><span>Phân tích mối nguy, điểm kiểm soát</span></li>
+</ul>
+<p><a class="bk-link" href="https://bakifood.vn/gioi-thieu/">Tìm hiểu về Baki</a></p>
+</div>
+[/ux_html]
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Cam kết" padding__sm="0px"]
+
+[row style="large" width="custom" custom_width="1100px" v_align="equal" class="box-shadow-col"]
+
+[col span="4" span__sm="12" padding="10px 10px 10px 10px" align="center" bg_radius="10"]
+
+[ux_text text_align="center"]
+
+<h3>Đảm bảo chất lượng</h3>
+<p>Sản phẩm <strong>Bakifood</strong> được kiểm định nghiêm ngặt, <strong>nguồn gốc xuất xứ rõ ràng</strong>, kiểm soát từ nguyên liệu đầu vào đến thành phẩm.</p>
+[/ux_text]
+
+[/col]
+[col span="4" span__sm="12" padding="10px 10px 10px 10px" align="center" bg_radius="10"]
+
+[ux_text text_align="center"]
+
+<h3>Vận chuyển toàn quốc</h3>
+<p>Giao hàng nhanh, đúng hẹn trên toàn quốc, <strong>nguyên vẹn</strong> khi đến tay khách hàng.</p>
+[/ux_text]
+
+[/col]
+[col span="4" span__sm="12" padding="10px 10px 10px 10px" align="center" bg_radius="10"]
+
+[ux_text text_align="center"]
+
+<h3>Miễn phí đổi trả</h3>
+<p>Hỗ trợ đổi trả miễn phí nếu sản phẩm lỗi hoặc hư hỏng trong quá trình vận chuyển.</p>
+[/ux_text]
+
+[/col]
+
+[/row]
+
+[/section]
+[ux_text font_size="1.5" font_size__sm="1.25" text_align="center" text_color="#fe9705"]
+
+<h2><strong>BST HỘP QUÀ TẾT "ĐẠI VIỆT KHAI XUÂN" 2027</strong></h2>
+[/ux_text]
+[section label="Media Top" bg_color="rgb(193, 193, 193)" bg_overlay="rgba(255, 255, 255, 0.85)" padding="0px"]
+
+[row style="large" h_align="center"]
+
+[col]
+
+[ux_image id="1028" link="https://bakifood.vn/bst-set-qua-tet/"]
+
+
+[/col]
+
+[/row]
+
+[/section]
+[section label="Best Sellers Images" padding="60px"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_text text_align="center"]
+
+<h2 style="text-transform:uppercase">Đối tác tiêu biểu của chúng tôi</h2>
+<div id="gtx-trans" style="position: absolute; left: 182px; top: -4.89062px;">
+<div class="gtx-trans-icon"> </div>
+</div>
+[/ux_text]
+[divider align="center" width="30%"]
+
+
+[/col]
+
+[/row]
+[ux_slider style="container" timer="2000"]
+
+[row width="full-width" v_align="middle"]
+
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="372" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="264" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="370" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="371" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="460" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="442" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="457" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="465" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="473" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="459" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="475" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="477" image_size="medium"]
+
+
+[/col]
+
+[/row]
+[row width="full-width" v_align="middle"]
+
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="372" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="371" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="370" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="264" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="369" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="425" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="475" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="462" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="463" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="477" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="468" image_size="medium"]
+
+
+[/col]
+[col span="2" span__sm="4" span__md="3" align="center"]
+
+[ux_image id="457" image_size="medium"]
+
+
+[/col]
+
+[/row]
+
+[/ux_slider]
+
+[/section]
+[section label="Sản phẩm và tin tức"]
+
+[row]
+
+[col span__sm="12"]
+
+[ux_text text_align="center"]
+
+<h2><strong>SẢN PHẨM</strong></h2>
+[/ux_text]
+[divider align="center" width="30%"]
+
+[/col]
+
+[/row]
+[row]
+
+[col span__sm="12"]
+
+[ux_products width="full-width" col_spacing="large" slider_nav_style="circle" slider_bullets="true" auto_slide="4000" show_cat="0" show_add_to_cart="0" equalize_box="true" ids="772,778,766,731,755,1073,1067,1065,1063,1053" orderby="post__in"]
+
+[/col]
+
+[/row]
+[row]
+
+[col span__sm="12"]
+
+[ux_text text_align="center"]
+
+<h2><strong>TIN TỨC</strong></h2>
+[/ux_text]
+[divider align="center" width="30%"]
+
+[/col]
+
+[/row]
+[row]
+
+[col span__sm="12"]
+
+[blog_posts style="normal" columns="3" columns__md="1" show_date="text" comments="false" image_height="56.25%"]
+
+[/col]
+
+[/row]
+
+[/section]
